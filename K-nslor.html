@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gefühlsrad</title>
+<meta name="claude:search" content="Ein interaktives Gefühlsrad mit drei Ringen, von acht Grundgefühlen bis zu feinen Nuancen, auf Schwedisch, britischem Englisch und Deutsch. Man dreht das Rad per Ziehen oder Scrollen, zoomt hinein, wählt über einen Design-Knopf eine von sechs Farbpaletten, schaltet einen Nachtmodus ein und tippt auf Wörter, um Übersetzungen, Synonyme und kurze Hinweise zu sehen. Auch bekannt als Emotionsrad, feelings wheel oder känslohjul.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gefühlsrad">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1c1b1f;--mut:#6b6a72;--line:#e3e2e8;--btn:#f3f2f5;--pop:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121317;--ink:#ecebef;--mut:#9a99a3;--line:#2b2c33;--btn:#1f2026;--pop:#1a1b20}}
+:root[data-theme=dark],html:root[data-night]{color-scheme:dark;--bg:#121317;--ink:#ecebef;--mut:#9a99a3;--line:#2b2c33;--btn:#1f2026;--pop:#1a1b20}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+button{font:inherit;font-size:15px;color:inherit;background:var(--btn);border:1px solid var(--line);border-radius:999px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,svg:focus-visible{outline:3px solid #3f78c4;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;gap:8px 14px;padding:10px 12px 0 16px;flex-wrap:wrap;position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none}
+header>*{pointer-events:auto}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:0;font-weight:700;margin-right:auto;text-shadow:0 0 8px var(--bg),0 0 3px var(--bg)}
+.ctl{display:flex;gap:6px;align-items:center}
+#dz{display:flex;align-items:center;justify-content:center;padding:0;width:44px}
+#dz .sw{width:24px;height:24px}
+.sw{display:inline-block;width:20px;height:20px;border-radius:50%;flex:none}
+#pop{position:absolute;right:12px;top:calc(100% - 2px);background:var(--pop);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 12px 32px rgb(0 0 0/.18);display:grid;gap:2px;width:min(260px,calc(100vw - 24px))}
+#pop[hidden]{display:none}
+#pop button{border:0;background:none;border-radius:10px;display:flex;align-items:center;gap:10px;text-align:start;width:100%}
+#pop button:hover{background:var(--btn)}
+#pop button[aria-checked=true]{background:var(--btn);font-weight:700}
+#pop hr{border:0;border-top:1px solid var(--line);margin:4px 6px;width:auto}
+#pop .tg{justify-content:space-between}
+#pop .tg i{font-style:normal;width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;flex:none}
+#pop .tg i::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--bg);transition:left .15s}
+#pop .tg[aria-checked=true] i{background:var(--ink)}
+#pop .tg[aria-checked=true] i::after{left:19px}
+</style>
+<header>
+<h1 id="ttl">Känslohjul</h1>
+<div class="ctl">
+<button id="dz" aria-haspopup="true" aria-expanded="false" aria-controls="pop" aria-label="Design"><span class="sw" id="dsw"></span></button>
+</div>
+<div id="pop" role="menu" hidden></div>
+</header>
+<style>
+#stage{flex:1;position:relative;min-height:0;height:100%}
+#w{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#w.drag{cursor:grabbing}
+.seg{stroke-width:1.2;cursor:pointer}
+.lb text{pointer-events:none;font-family:Figtree,system-ui,sans-serif}
+#zoom{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));right:12px;display:grid;gap:6px;z-index:2}
+#zoom button{padding:0;font-size:20px;background:var(--pop);box-shadow:0 2px 8px rgb(0 0 0/.08);display:grid;place-items:center}
+#zb{display:grid;gap:6px}#zb[hidden]{display:none}
+#zm[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+#card{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 82px));max-height:62%;z-index:2;overflow:auto;background:var(--pop);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;box-shadow:0 10px 30px rgb(0 0 0/.16)}
+#card[hidden]{display:none}
+#card .top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#path{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
+#chip{width:14px;height:14px;border-radius:50%;flex:none}
+#card dl{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:6px 10px;margin:10px 0 0;font-size:18px}
+#card dt{color:var(--mut);font-size:13px;font-weight:600;padding-top:4px}
+#card dd{margin:0;line-height:1.3}
+#card dd.cur b{font-weight:700}
+#card dd b{font-weight:500}
+#card dd.none b{color:var(--mut);font-style:italic;font-size:15px;font-weight:400}
+#card .syn{display:block;color:var(--mut);font-size:14px}
+#info{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+#x{min-height:36px;min-width:36px;padding:0;font-size:18px}
+</style>
+<div id="stage">
+<svg id="w" tabindex="0" role="img" aria-label="Känslohjul"></svg>
+<div id="zoom"><div id="zb" hidden><button id="zi" aria-label="Hineinzoomen">+</button><button id="zo" aria-label="Herauszoomen">−</button><button id="zr" aria-label="Ansicht zurücksetzen">⟲</button></div><button id="zm" aria-expanded="false" aria-controls="zb" aria-label="Zoom"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div>
+<div id="card" hidden aria-live="polite">
+<div class="top"><div id="path"><span id="chip"></span><span id="crumb"></span></div><button id="x" aria-label="Schließen">×</button></div>
+<dl id="tr"></dl>
+<p id="info" hidden></p>
+</div>
+</div>
+<script>
+{
+const L={de:0,sv:1,en:2},ORDER=['sv','en','de'];
+const UI={
+sv:{t:'Känslohjul',none:'saknar direkt motsvarighet',ctr:'tryck',d:'Utseende',syn:'Synonymer',rad:'Texten följer hjulet',night:'Nattläge',lg:'Språk',zi:'Zooma in',zo:'Zooma ut',zr:'Återställ vyn',x:'Stäng',pal:'Färgpalett',zm:'Zoomkontroller'},
+en:{t:'Emotion wheel',none:'no direct equivalent',ctr:'tap',d:'Appearance',syn:'Synonyms',rad:'Text turns with the wheel',night:'Night mode',lg:'Language',zi:'Zoom in',zo:'Zoom out',zr:'Reset view',x:'Close',pal:'Colour palette',zm:'Zoom controls'},
+de:{t:'Gefühlsrad',none:'keine direkte Entsprechung',ctr:'tippen',d:'Design',syn:'Synonyme',rad:'Schrift dreht sich mit',night:'Nachtmodus',lg:'Sprache',zi:'Hineinzoomen',zo:'Herauszoomen',zr:'Ansicht zurücksetzen',x:'Schließen',pal:'Farbpalette',zm:'Zoom-Steuerung'}};
+
+const CATS=[
+['Freude','glädje','joy',[
+ ['begeistert','entusiastisk','excited',[['euphorisch','euforisk','euphoric'],['aufgedreht','uppspelt','giddy']]],
+ ['hoffnungsvoll','hoppfull','hopeful',[['optimistisch','optimistisk','optimistic'],['erwartungsvoll','förväntansfull','expectant']]],
+ ['glücklich','lycklig','happy',[['fröhlich','glad','cheerful'],['selig','lycksalig','blissful']]],
+ ['dankbar','tacksam','grateful',[['gerührt','rörd','touched']]],
+ ['liebevoll','kärleksfull','loving',[['verliebt','förälskad','smitten'],['zärtlich','öm','tender'],['zugeneigt','tillgiven','affectionate']]],
+ ['verspielt','lekfull','playful',[['albern','flamsig','silly'],['übermütig','uppsluppen','high-spirited']]],
+ ['neugierig','nyfiken','curious',[['interessiert','intresserad','interested'],['wissbegierig','vetgirig','inquisitive']]]]],
+['Überraschung','förvåning','surprise',[
+ ['fasziniert','fascinerad','fascinated',[['gefesselt','fängslad','captivated'],['verzaubert','förtrollad','enchanted']]],
+ ['ehrfürchtig','vördnadsfull','in awe',[['ergriffen','gripen','moved']]],
+ ['erstaunt','häpen','astonished',[['verblüfft','förbluffad','amazed'],['sprachlos','mållös','speechless']]],
+ ['verwirrt','förvirrad','confused',[['ratlos','rådvill','perplexed'],['verdutzt','paff','baffled']]],
+ ['schockiert','chockad','shocked',[['bestürzt','bestört','dismayed'],['überrumpelt','överrumplad','taken aback']]],
+ ['erschrocken','förskräckt','startled',[['schreckhaft','lättskrämd','jumpy']]]]],
+['Angst','rädsla','fear',[
+ ['nervös','nervös','nervous',[['unruhig','rastlös','restless']]],
+ ['besorgt','orolig','worried',[['ängstlich','ängslig','anxious'],['beunruhigt','bekymrad','concerned']]],
+ ['unsicher','osäker','insecure',[['zögerlich','tveksam','hesitant'],['zweifelnd','tvivlande','doubtful']]],
+ ['verlegen','generad','embarrassed',[['schüchtern','blyg','shy'],['gehemmt','hämmad','self-conscious']]],
+ ['hilflos','hjälplös','helpless',[['machtlos','maktlös','powerless'],['verletzlich','sårbar','vulnerable']]],
+ ['überfordert','överväldigad','overwhelmed',[['erschöpft','utmattad','exhausted'],['ausgebrannt','utbränd','burnt out']]],
+ ['gestresst','stressad','stressed',[['angespannt','spänd','tense'],['gehetzt','jäktad','harried']]],
+ ['bedroht','hotad','threatened',[['verängstigt','skrämd','frightened'],['panisch','panikslagen','panicked']]]]],
+['Wut','ilska','anger',[
+ ['aggressiv','aggressiv','aggressive',[['feindselig','fientlig','hostile'],['rachsüchtig','hämndlysten','vengeful']]],
+ ['frustriert','frustrerad','frustrated',[['ungeduldig','otålig','impatient']]],
+ ['gereizt','irriterad','irritated',[['mürrisch','sur','grumpy'],['launisch','lynnig','moody']]],
+ ['eifersüchtig','svartsjuk','jealous',[['misstrauisch','misstänksam','suspicious']]],
+ ['neidisch','avundsjuk','envious',[['missgünstig','missunnsam','begrudging']]],
+ ['gekränkt','kränkt','offended',[['beleidigt','förolämpad','insulted'],['gedemütigt','förödmjukad','humiliated']]],
+ ['verbittert','bitter','bitter',[['nachtragend','långsint','resentful'],['zynisch','cynisk','cynical']]],
+ ['empört','upprörd','indignant',[['rasend','rasande','furious'],['zornig','vred','irate']]]]],
+['Ekel','avsky','disgust',[
+ ['entsetzt','förfärad','appalled',[['erschüttert','skakad','shaken']]],
+ ['verächtlich','föraktfull','contemptuous',[['hasserfüllt','hatfylld','hate-filled'],['herablassend','nedlåtande','condescending']]],
+ ['angeekelt','äcklad','disgusted',[['übel','illamående','nauseated']]],
+ ['missbilligend','ogillande','disapproving',[['skeptisch','skeptisk','sceptical'],['kritisch','kritisk','critical']]]]],
+['Traurigkeit','sorg','sadness',[
+ ['enttäuscht','besviken','disappointed',[['desillusioniert','desillusionerad','disillusioned'],['entmutigt','modfälld','discouraged']]],
+ ['verletzt','sårad','hurt',[['zurückgewiesen','avvisad','rejected'],['betrogen','sviken','betrayed']]],
+ ['beschämt','skamsen','ashamed',[['bloßgestellt','utlämnad','exposed'],['minderwertig','underlägsen','inferior']]],
+ ['schuldig','skyldig','guilty',[['reumütig','ångerfull','remorseful']]],
+ ['einsam','ensam','lonely',[['ausgeschlossen','utanför','left out'],['verlassen','övergiven','abandoned'],['isoliert','isolerad','isolated']]],
+ ['hoffnungslos','hopplös','hopeless',[['verzweifelt','förtvivlad','despairing'],['resigniert','uppgiven','resigned']]],
+ ['trauernd','sörjande','grieving',[['sehnsüchtig','längtansfull','yearning'],['wehmütig','vemodig','wistful']]],
+ ['niedergeschlagen','nedstämd','low',[['deprimiert','deprimerad','depressed'],['lustlos','håglös','listless'],['melancholisch','melankolisk','melancholy']]]]],
+['Ruhe','lugn','calm',[
+ ['nachdenklich','eftertänksam','thoughtful',[['grüblerisch','grubblande','brooding'],['versonnen','drömmande','dreamy']]],
+ ['erleichtert','lättad','relieved',[['unbeschwert','sorglös','carefree']]],
+ ['zufrieden','nöjd','content',[['erfüllt','uppfylld','fulfilled']]],
+ ['entspannt','avslappnad','relaxed',[['gelöst','avspänd','at ease'],['behaglich','','cosy']]],
+ ['ausgeglichen','balanserad','balanced',[['gelassen','sansad','composed'],['geerdet','jordad','grounded']]],
+ ['vertrauensvoll','tillitsfull','trusting',[['offen','öppen','open'],['angenommen','accepterad','accepted']]],
+ ['geborgen','trygg','secure',[['beschützt','skyddad','protected'],['umsorgt','omhändertagen','cared for']]]]],
+['Stärke','styrka','strength',[
+ ['wertgeschätzt','uppskattad','appreciated',[['gesehen','sedd','seen'],['gebraucht','behövd','needed']]],
+ ['respektiert','respekterad','respected',[['wichtig','viktig','important']]],
+ ['selbstbewusst','självsäker','confident',[['gestärkt','stärkt','empowered']]],
+ ['mutig','modig','brave',[['kühn','djärv','bold'],['abenteuerlustig','äventyrslysten','adventurous']]],
+ ['entschlossen','beslutsam','determined',[['motiviert','motiverad','motivated'],['fokussiert','fokuserad','focused'],['ehrgeizig','ambitiös','ambitious']]],
+ ['stolz','stolt','proud',[['triumphierend','triumferande','triumphant'],['selbstgefällig','självbelåten','smug']]],
+ ['inspiriert','inspirerad','inspired',[['kreativ','kreativ','creative'],['lebendig','levande','alive']]]]]];
+
+const INFO={
+'geborgen':{de:'Sicher und umsorgt zugleich – Englisch hat dafür kein genaues Wort.',sv:'Trygg och omhändertagen på samma gång – engelskan saknar ett exakt ord.',en:'Safe and cared for at once – English has no exact equivalent.'},
+'niedergeschlagen':{de:'Englisch meist als „feeling low“.',sv:'På engelska oftast ”feeling low”.',en:'Usually said as “feeling low”.'},
+'eifersüchtig':{de:'Angst, etwas oder jemanden zu verlieren, den man hat.',sv:'Rädsla att förlora något eller någon man har.',en:'Fear of losing something or someone you have.'},
+'neidisch':{de:'Etwas haben wollen, das ein anderer hat.',sv:'Att vilja ha något som någon annan har.',en:'Wanting something that someone else has.'},
+'verächtlich':{de:'Verachtung richtet sich gegen Menschen, nicht gegen Dinge.',sv:'Förakt riktas mot människor, inte mot saker.',en:'Contempt is aimed at people, not things.'},
+'ehrfürchtig':{de:'Englisch eine Wendung: „to be in awe of …“.',sv:'På engelska ett uttryck: ”to be in awe of …”.',en:'A phrase, not an adjective: “to be in awe of …”.'},
+'erschrocken':{de:'„Startled“ ist milder: ein kurzes Zusammenzucken.',sv:'”Startled” är mildare: att rycka till.',en:'Milder than frightened: a sudden jump.'},
+'verlegen':{de:'Nicht verwechseln: embarrassed = verlegen, ashamed = beschämt.',sv:'Förväxla inte: embarrassed = generad, ashamed = skamsen.',en:'Embarrassed is about a moment; ashamed is about yourself.'},
+'skeptisch':{de:'Britische Schreibung: sceptical (US: skeptical).',sv:'Brittisk stavning: sceptical (US: skeptical).',en:'British spelling; US English writes skeptical.'},
+'behaglich':{de:'Schwedisch sagt man „det är mysigt“ – über die Situation, nicht über sich selbst.',sv:'Som känsla saknas ordet – man säger ”det är mysigt” om situationen.',en:'Swedish says “det är mysigt” – about the situation, not yourself. British spelling: cosy.'},
+'Traurigkeit':{de:'„Sorg“ bedeutet auch Trauer; im Alltag sagt man eher „ledsen“.',sv:'”Sorg” används också om sorg vid förlust; i vardagen säger man oftare ”ledsen”.',en:'Swedish “sorg” also means grief; in everyday speech people say “ledsen”.'},
+'ausgeschlossen':{de:'Schwedisch als Wendung: „känna sig utanför“.',sv:'Används som ”känna sig utanför”.',en:'In Swedish a phrase: “känna sig utanför”.'},
+'gesehen':{de:'Englisch: „to feel seen“ – wahrgenommen und verstanden werden.',sv:'Engelskans ”to feel seen”: att bli uppmärksammad och förstådd.',en:'To feel noticed and understood.'},
+'gelöst':{de:'Englisch eine Wendung: „to feel at ease“.',sv:'På engelska ett uttryck: ”to feel at ease”.',en:'A phrase: “to feel at ease”.'}};
+
+
+Object.assign(INFO,{
+'verdutzt':{de:'„Paff“ ist schwedische Umgangssprache.',sv:'Vardagligt.',en:'“Paff” is colloquial Swedish.'},
+'geerdet':{de:'Neueres Wort aus der Achtsamkeitssprache, im Schwedischen wie im Deutschen.',sv:'Nyare ord från mindfulnessvärlden, lånat från engelskans ”grounded”.',en:'Also means sensible and down-to-earth.'},
+'verliebt':{de:'„Smitten“: frisch und heftig verliebt, eher umgangssprachlich.',sv:'”Smitten”: nyförälskad och betagen, lite vardagligt.',en:'Freshly and strongly in love; informal.'},
+'aufgedreht':{de:'„Giddy“ heißt auch „schwindlig“.',sv:'”Giddy” kan också betyda yr.',en:'Can also mean dizzy.'}});
+
+/* synonyms [de],[sv],[en] — words already in the wheel are filtered out */
+const SYN={
+'Freude':[['Glück','Fröhlichkeit'],['lycka'],['happiness','delight']],
+'Überraschung':[['Verwunderung','Erstaunen'],['överraskning'],['astonishment']],
+'Angst':[['Furcht'],['fruktan'],['fright']],
+'Wut':[['Zorn','Ärger'],['vrede'],['rage']],
+'Ekel':[['Abscheu','Widerwille'],['äckel','vämjelse'],['revulsion']],
+'Traurigkeit':[['Kummer'],['ledsenhet'],['sorrow','unhappiness']],
+'Ruhe':[['Gelassenheit'],['ro'],['peace']],
+'Stärke':[['Kraft'],['kraft'],['power']],
+'begeistert':[['enthusiastisch','hingerissen'],['förtjust','hänförd'],['enthusiastic','thrilled']],
+'euphorisch':[['überglücklich'],['överlycklig'],['elated','overjoyed']],
+'glücklich':[['froh'],[],['glad']],
+'fröhlich':[['heiter','munter'],['munter','gladlynt'],['jolly','merry']],
+'dankbar':[['erkenntlich'],[],['thankful']],
+'gerührt':[['bewegt'],['berörd'],[]],
+'verliebt':[['verschossen (ugs.)'],['kär'],['in love','infatuated']],
+'albern':[['kindisch'],['fånig','larvig'],['goofy']],
+'verwirrt':[['durcheinander'],['konfunderad','villrådig'],['puzzled','muddled']],
+'erstaunt':[['verwundert'],['förundrad'],[]],
+'schockiert':[['fassungslos'],['uppskakad'],['stunned']],
+'nervös':[['aufgeregt'],[],['jittery','on edge']],
+'besorgt':[['sorgenvoll'],[],['troubled']],
+'ängstlich':[['bange'],[],['uneasy']],
+'unsicher':[['verunsichert'],[],['unsure']],
+'verlegen':[['peinlich berührt'],['förlägen','besvärad'],['awkward']],
+'schüchtern':[['scheu'],['försagd'],['timid','bashful']],
+'überfordert':[[],[],['swamped']],
+'erschöpft':[['ausgelaugt','kaputt (ugs.)'],['slutkörd','slut (vard.)'],['drained','worn out','knackered (ugs.)']],
+'gestresst':[[],[],['under pressure']],
+'verängstigt':[[],['rädd'],['afraid','scared']],
+'gereizt':[['genervt'],[],['annoyed']],
+'mürrisch':[['grantig','missmutig'],['tvär','butter'],['grouchy','cranky']],
+'frustriert':[['entnervt'],[],['fed up']],
+'beleidigt':[['eingeschnappt'],['stött'],[]],
+'verbittert':[[],[],['embittered']],
+'empört':[['entrüstet','aufgebracht'],['harmsen','indignerad'],['outraged']],
+'rasend':[['wütend','fuchsteufelswild'],['arg','ursinnig'],['livid','fuming']],
+'entsetzt':[[],[],['horrified']],
+'angeekelt':[['angewidert'],[],['revolted','grossed out (ugs.)']],
+'übel':[[],[],['queasy','sick']],
+'verächtlich':[['geringschätzig'],[],['scornful']],
+'enttäuscht':[[],[],['let down']],
+'verletzt':[[],[],['wounded']],
+'einsam':[['allein'],[],['alone']],
+'niedergeschlagen':[['bedrückt','geknickt'],['dyster','deppig (vard.)'],['down','blue','dejected']],
+'wehmütig':[['nostalgisch'],['nostalgisk'],['nostalgic']],
+'sehnsüchtig':[[],[],['longing']],
+'nachdenklich':[['besinnlich','gedankenverloren'],['fundersam','tankfull'],['pensive','reflective']],
+'zufrieden':[[],['tillfreds'],['satisfied']],
+'entspannt':[['locker'],[],['laid-back','chilled (ugs.)']],
+'behaglich':[['gemütlich','wohlig'],[],['snug','comfortable']],
+'gelassen':[['abgeklärt'],[],['serene','unruffled']],
+'geborgen':[['behütet'],[],['safe']],
+'mutig':[['tapfer'],['tapper'],['courageous']],
+'selbstbewusst':[['selbstsicher'],[],['self-assured']],
+'inspiriert':[['beflügelt'],[],[]]};
+
+/* palettes, colours in circle order: Freude, Überraschung, Angst, Wut, Ekel, Traurigkeit, Ruhe, Stärke */
+const PAL=[
+{n:['Klassisk','Classic','Klassisch'],c:['#f2c230','#f08a3c','#8b6bc4','#df4b45','#8c9a35','#3f78c4','#3aae9f','#5db55a']},
+{n:['Nordisk','Nordic','Nordisch'],c:['#e9c46a','#e4a272','#a895c9','#d9837c','#aeb17a','#7fa0c8','#86c2b8','#9bc48d']},
+{n:['Pastell','Pastel','Pastell'],c:['#ffe08a','#ffc29a','#d3c4f2','#f7aca8','#d8dca4','#accaf1','#a9e1d7','#c2e5b3']},
+{n:['Kust','Coast','Küste'],c:['#e3c27a','#e0956a','#6f7db0','#c25e58','#8d9a62','#33658f','#5aa39b','#79a873']},
+{n:['Jordtoner','Earth tones','Erdtöne'],c:['#d9a441','#c47a3f','#8c6d8f','#a6473b','#7d7a3a','#4f6d7a','#6f9a8d','#6b8f4e']},
+{n:['För färgblinda','Colour-blind friendly','Für Farbenblinde'],c:['#f0e442','#e69f00','#cc79a7','#d55e00','#999933','#0072b2','#56b4e9','#009e73']}];
+
+const svg=document.getElementById('w'),card=document.getElementById('card'),pop=document.getElementById('pop'),dz=document.getElementById('dz');
+const R=[64,168,300,456],M=14,S=2*(R[3]+M);
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const lum=h=>{const[r,g,b]=hx(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const inkOn=h=>lum(h)<.28?'#f6f5f8':'#1c1b1f';
+const rad=d=>d*Math.PI/180,P=(r,d)=>[(r*Math.cos(rad(d))).toFixed(2),(r*Math.sin(rad(d))).toFixed(2)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+let units=0;CATS.forEach(c=>c[3].forEach(m=>units+=Math.max(1,m[3].length)));
+const U=360/units,segs=[];
+let a=0;
+CATS.forEach((c,ci)=>{const c0=a;c[3].forEach(m=>{const m0=a;m[3].forEach(k=>{segs.push({r:3,a0:a,a1:a+U,w:k,ci,par:[c,m]});a+=U});if(!m[3].length)a+=U;segs.push({r:2,a0:m0,a1:a,w:m,ci,par:[c]})});segs.push({r:1,a0:c0,a1:a,w:c,ci,par:[]})});
+segs.forEach(s=>s.c=(s.a0+s.a1)/2);
+const inWheel=[0,1,2].map(i=>new Set(segs.map(s=>s.w[i].toLowerCase())));
+
+function arc(r0,r1,a0,a1){const[x0,y0]=P(r1,a0),[x1,y1]=P(r1,a1),[x2,y2]=P(r0,a1),[x3,y3]=P(r0,a0),l=a1-a0>180?1:0;return`M${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${l} 0 ${x3} ${y3}Z`}
+const FS=[0,15,12.5,11.5],FW=[0,700,600,400];
+svg.innerHTML='<g id="rot">'+segs.map((s,i)=>`<path class="seg" data-i="${i}" d="${arc(R[s.r-1],R[s.r],s.a0,s.a1)}"/>`).join('')
++segs.map((s,i)=>{const rm=(R[s.r-1]+R[s.r])/2,[x,y]=P(rm,s.c);return`<g class="lb" data-i="${i}" data-x="${x}" data-y="${y}"><text text-anchor="middle" dominant-baseline="central" font-size="${FS[s.r]}" font-weight="${FW[s.r]}"></text></g>`}).join('')
++`</g><circle id="ctr" cx="0" cy="0" r="${R[0]-3}" style="cursor:pointer"/><text id="ctl" x="0" y="-6" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" style="pointer-events:none"></text><text id="cth" x="0" y="17" text-anchor="middle" dominant-baseline="central" font-size="12" style="pointer-events:none"></text><path id="mk" fill="currentColor" d="M${R[3]+3} 0L${R[3]+13} -7L${R[3]+13} 7Z"/>`;
+const rotG=svg.querySelector('#rot'),paths=[...svg.querySelectorAll('.seg')];
+const labels=[...svg.querySelectorAll('.lb')].map(g=>({g,t:g.firstChild,s:segs[+g.dataset.i],x:g.dataset.x,y:g.dataset.y}));
+
+let lang=ORDER.includes(store.get('gr-lang'))?store.get('gr-lang'):'sv';
+let pal=PAL.findIndex(p=>p.n[1]===store.get('gr-pal-n'));if(pal<0)pal=1;
+let night=store.get('gr-night')==='1';
+const Z0=()=>innerWidth<700?2.4:1.15;
+let radial=store.get('gr-rad')!=='0';
+let z=Z0(),rot=-segs.find(s=>s.r===1&&s.ci===0).c,open=null;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function fit(){const b=svg.getBoundingClientRect();if(!b.width)return;const ar=b.height/b.width,H=Math.max(S,S*ar)/z,W=H/ar,x=Math.max(-W/2,S/2-W);svg.setAttribute('viewBox',`${x.toFixed(1)} ${(-H/2).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`)}
+function draw(){rotG.setAttribute('transform',`rotate(${rot.toFixed(3)})`);
+ for(const o of labels){o.g.setAttribute('transform',`translate(${o.x} ${o.y}) rotate(${(radial?o.s.c:-rot).toFixed(3)})`);
+  if(o.s.r>1){const d=Math.abs((((o.s.c+rot)%360)+540)%360-180);o.g.setAttribute('opacity',d<=28?1:d>=80?.12:(1-(d-28)/52*.88).toFixed(2))}}}
+const fillOf=(p,s)=>{const b=p.c[s.ci];if(!night)return s.r===1?b:mix(b,'#ffffff',s.r===2?.38:.66);return s.r===1?b:mix(b,'#17181d',s.r===2?.5:.74)};
+function paint(){const p=PAL[pal];document.documentElement.toggleAttribute('data-night',night);const bgc=getComputedStyle(document.body).backgroundColor;
+ segs.forEach((s,i)=>{const f=fillOf(p,s);paths[i].setAttribute('fill',f);paths[i].setAttribute('stroke',bgc);labels[i].t.setAttribute('fill',inkOn(f))});
+ const ctr=svg.querySelector('#ctr');ctr.setAttribute('fill',night?'#17181d':'#ffffff');ctr.setAttribute('stroke',night?'#3a3b44':'#d9d8de');
+ svg.querySelector('#ctl').setAttribute('fill',night?'#f1f0f4':'#1c1b1f');svg.querySelector('#cth').setAttribute('fill',night?'#a6a5ae':'#6b6a72');
+ document.getElementById('dsw').style.background=swatch(p);
+ pop.querySelectorAll('button[data-p]').forEach((b,i)=>b.setAttribute('aria-checked',i===pal))}
+const swatch=p=>`conic-gradient(${p.c.map((c,j)=>`${c} ${j*45}deg ${(j+1)*45}deg`).join(',')})`;
+function words(){const k=L[lang];for(const o of labels){const w=o.s.w[k];o.t.textContent=w;if(w&&INFO[o.s.w[0]]){const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.textContent=' ⓘ';ts.setAttribute('font-size','.75em');ts.setAttribute('fill-opacity','.55');o.t.appendChild(ts)}}}
+function menu(){pop.innerHTML=PAL.map((p,i)=>`<button role="menuitemradio" aria-checked="${i===pal}" data-p="${i}"><span class="sw" style="background:${swatch(p)}"></span>${esc(p.n[ORDER.indexOf(lang)])}</button>`).join('')+`<hr><button class="tg" role="menuitemcheckbox" data-t="rad" aria-checked="${radial}">${esc(UI[lang].rad)}<i></i></button><button class="tg" role="menuitemcheckbox" data-t="night" aria-checked="${night}">${esc(UI[lang].night)}<i></i></button>`}
+function setLang(l){lang=l;store.set('gr-lang',l);document.documentElement.lang=l;const u=UI[l];
+ document.getElementById('ttl').textContent=u.t;document.title=u.t;svg.setAttribute('aria-label',u.t);
+ dz.setAttribute('aria-label',u.d);dz.title=u.d;pop.setAttribute('aria-label',u.pal);
+ for(const k of ['zi','zo','zr','x','zm'])document.getElementById(k).setAttribute('aria-label',u[k]);
+ svg.querySelector('#ctl').textContent=l.toUpperCase();svg.querySelector('#cth').textContent=u.ctr;
+ menu();words();paint();if(open!==null)show(open)}
+
+
+function show(i){open=i;const s=segs[i],p=PAL[pal],syn=SYN[s.w[0]];
+ document.getElementById('chip').style.background=p.c[s.ci];
+ document.getElementById('crumb').textContent=s.par.map(w=>w[L[lang]]||w[0]).join(' › ')||' ';
+ document.getElementById('tr').innerHTML=ORDER.map(l=>{const k=L[l],w=s.w[k],sy=syn?syn[k].filter(x=>!inWheel[k].has(x.replace(/ \(.*\)$/,'').toLowerCase())):[];
+  return`<dt>${l.toUpperCase()}</dt><dd class="${w?'':'none'} ${l===lang?'cur':''}"><b>${w?esc(w):esc(UI[lang].none)}</b>${sy.length?`<span class="syn">${esc(UI[lang].syn)}: ${esc(sy.join(', '))}</span>`:''}</dd>`}).join('');
+ const inf=INFO[s.w[0]],ip=document.getElementById('info');ip.hidden=!inf;if(inf)ip.textContent=inf[lang];card.hidden=false}
+document.getElementById('x').onclick=()=>{card.hidden=true;open=null};
+
+let raf=null;
+function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
+function turnTo(target){stop();const from=rot,t0=performance.now(),D=reduce?1:420;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;rot=from+(target-from)*e;draw();if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function pick(i){const s=segs[i],n=((((s.c+rot)%360)+540)%360)-180;turnTo(rot-n);show(i)}
+
+const pts=new Map();let st=null,last=null,lt=0,vel=0,pinch=null;
+const ang=e=>{const m=svg.getScreenCTM();return Math.atan2(e.clientY-m.f,e.clientX-m.e)*180/Math.PI};
+const dist=()=>{const[p,q]=[...pts.values()];return Math.hypot(p.x-q.x,p.y-q.y)};
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});stop();closePop();
+ if(pts.size===1){st={x:e.clientX,y:e.clientY,t:performance.now(),el:e.target,far:0};last=ang(e);lt=st.t;vel=0}
+ else if(pts.size===2){pinch={d:dist(),z};if(st)st.far=99}});
+svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size>=2&&pinch){z=Math.min(6,Math.max(.8,pinch.z*dist()/pinch.d));fit();return}
+ if(!st)return;st.far=Math.max(st.far,Math.hypot(e.clientX-st.x,e.clientY-st.y));
+ if(st.far<6)return;svg.classList.add('drag');const A=ang(e);if(last===null){last=A;return}
+ let d=A-last;d=((d+540)%360)-180;rot+=d;const t=performance.now();vel=d/Math.max(8,t-lt);last=A;lt=t;draw()});
+function end(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);svg.classList.remove('drag');
+ if(pts.size<2)pinch=null;
+ if(pts.size===1){last=null;return}
+ if(pts.size===0&&st){const quick=performance.now()-st.t<500;
+  if(st.far<6&&quick){const el=st.el;if(el.id==='ctr')setLang(ORDER[(ORDER.indexOf(lang)+1)%3]);else if(el.dataset&&el.dataset.i!==undefined)pick(+el.dataset.i)}
+  else if(!reduce&&Math.abs(vel)>.02&&performance.now()-lt<80){const spin=()=>{rot+=vel*16;vel*=.94;draw();raf=Math.abs(vel)>.004?requestAnimationFrame(spin):null};raf=requestAnimationFrame(spin)}
+  st=null}}
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+svg.addEventListener('wheel',e=>{e.preventDefault();stop();const k=e.deltaMode===1?16:1;
+ if(e.ctrlKey){z=Math.min(6,Math.max(.8,z*Math.exp(-e.deltaY*k*.01)));fit()}
+ else{rot+=(Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX)*k*.12;draw()}},{passive:false});
+svg.addEventListener('keydown',e=>{const m={ArrowDown:U,ArrowRight:U,ArrowUp:-U,ArrowLeft:-U}[e.key];
+ if(m){e.preventDefault();rot+=m;draw()}else if(e.key==='+'||e.key==='='){z=Math.min(6,z*1.25);fit()}else if(e.key==='-'){z=Math.max(.8,z/1.25);fit()}
+ else if(e.key==='Enter'){const i=segs.findIndex(s=>s.r===3&&Math.abs(((((s.c+rot)%360)+540)%360)-180)<=U/2);if(i>=0)show(i)}});
+
+function closePop(){pop.hidden=true;dz.setAttribute('aria-expanded','false')}
+dz.addEventListener('click',e=>{e.stopPropagation();const o=pop.hidden;pop.hidden=!o;dz.setAttribute('aria-expanded',String(o));if(o)pop.querySelector('[data-p][aria-checked=true]')?.focus()});
+pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='rad'){radial=!radial;store.set('gr-rad',radial?'1':'0');b.setAttribute('aria-checked',radial);draw();return}
+ if(b.dataset.t==='night'){night=!night;store.set('gr-night',night?'1':'0');b.setAttribute('aria-checked',night);paint();return}pal=+b.dataset.p;store.set('gr-pal-n',PAL[pal].n[1]);paint();if(open!==null)show(open)});
+document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&e.target!==dz)closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!pop.hidden){closePop();dz.focus()}else if(!card.hidden){card.hidden=true;open=null}}});
+const zm=document.getElementById('zm'),zb=document.getElementById('zb');
+zm.addEventListener('click',()=>{const o=zb.hidden;zb.hidden=!o;zm.setAttribute('aria-expanded',String(o))});
+document.getElementById('zi').onclick=()=>{z=Math.min(6,z*1.35);fit()};
+document.getElementById('zo').onclick=()=>{z=Math.max(.8,z/1.35);fit()};
+document.getElementById('zr').onclick=()=>{z=Z0();fit();turnTo(-segs.find(s=>s.r===1&&s.ci===0).c)};
+
+const fitObs=new ResizeObserver(fit);fitObs.observe(svg);
+new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
+setLang(lang);fit();draw();
+}
+</script>
+</body>
+</html>
