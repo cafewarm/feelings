@@ -75,7 +75,7 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #zm[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 #ib{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2;padding:0;width:44px;display:grid;place-items:center;background:var(--pop);box-shadow:0 2px 8px rgb(0 0 0/.08)}
 #ib[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.say{min-height:32px;min-width:32px;padding:0;border:0;background:none;color:var(--mut);vertical-align:-6px;margin-left:4px;display:inline-grid;place-items:center}
+.say{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;min-height:32px;min-width:32px;padding:0;border:0;background:none;color:var(--mut);vertical-align:-6px;margin-left:4px;display:inline-grid;place-items:center}
 .say:hover{color:var(--ink)}
 #pop input{font:inherit;font-size:16px;width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:4px}
 #res{display:grid;gap:2px}
@@ -88,7 +88,60 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #stage.qmin #card{bottom:calc(124px + env(safe-area-inset-bottom))}
 #quiz .top{display:flex;align-items:center;gap:10px}
 .qsc{color:var(--mut);font-size:14px;margin-left:auto}
-#qx{min-height:36px;min-width:36px;padding:0;font-size:18px}
+#qfs,#qx{min-height:36px;min-width:36px;padding:0;font-size:18px}
+.qpb{height:2px;margin:-4px 0 10px;background:var(--line);border-radius:2px;overflow:hidden;opacity:.7}
+.qpb i{display:block;height:100%;background:var(--mut);transition:width .3s}
+#quiz.full .qpb{margin:0 0 14px}
+#qau{min-height:36px;min-width:36px;padding:0}
+.qsum{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 4px;min-height:34px;padding:0 12px;border-radius:999px;font-size:14px;color:var(--mut);background:none;border:1px solid var(--line);justify-content:center}
+.qsum span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcl{min-height:32px;min-width:32px;padding:0;margin-left:auto;border:0;background:none;color:var(--mut)}
+#quiz.full .qcl{margin-left:0}
+.qhb{min-height:32px;min-width:32px;padding:0;border:0;background:none;color:var(--mut);margin-left:2px;display:inline-grid;place-items:center}
+.qhint{margin:-4px 0 12px;color:var(--mut);font-size:15px;line-height:1.45}
+.qhint b{color:var(--ink)}
+.gap{letter-spacing:1px;color:var(--ink)}
+#quiz.full .qhint{text-align:center;font-size:17px;margin:-14px auto 24px;max-width:30em}
+.qcard{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;border-radius:16px}
+.qcard.flip{cursor:grab}
+.qcard[data-dir=ok]{box-shadow:inset 0 0 0 2px #2ea05a}
+.qcard[data-dir=no]{box-shadow:inset 0 0 0 2px #d23c32}
+#quiz.full .qcard{padding:10px 0}
+.qsw{margin:10px 0 0;color:var(--mut);font-size:13px;text-align:center;opacity:.8}
+#wob{transform-box:fill-box;transform-origin:50% 50%}
+#w.dizzy #wob{animation:dizzy 2.4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes dizzy{0%,100%{transform:none;filter:none}
+10%{transform:translate(-14px,6px) rotate(-9deg) scale(.95,1.05) skewX(6deg);filter:blur(3px) hue-rotate(70deg) saturate(1.6)}
+22%{transform:translate(16px,-8px) rotate(10deg) scale(1.07,.93) skewX(-8deg);filter:blur(4px) hue-rotate(-90deg) saturate(1.8)}
+36%{transform:translate(-12px,10px) rotate(-7deg) scale(.93,1.06) skewY(5deg);filter:blur(3px) hue-rotate(120deg)}
+50%{transform:translate(10px,-6px) rotate(6deg) scale(1.05,.96) skewY(-4deg);filter:blur(2px) hue-rotate(-60deg)}
+64%{transform:translate(-7px,4px) rotate(-4deg) scale(.97,1.03);filter:blur(1.5px) hue-rotate(30deg)}
+78%{transform:translate(4px,-2px) rotate(2deg);filter:blur(.8px)}
+90%{transform:translate(-2px,1px) rotate(-1deg)}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;max-width:calc(100% - 32px);padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--pop);color:var(--ink);box-shadow:0 4px 16px rgb(0 0 0/.15);font-size:15px;text-align:center}
+#toast[hidden]{display:none}
+#qfs[aria-pressed=true]{background:var(--btn);color:var(--ink);border-color:var(--line)}
+#qfs .i-min,#quiz.full #qfs .i-max{display:none}
+#quiz.full #qfs .i-min{display:inline}
+#quiz.full{position:fixed;inset:0;width:auto;max-height:none;z-index:15;border:0;border-radius:0;box-shadow:none;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+.qin{display:flex;flex-direction:column}
+#quiz.full .qin{max-width:600px;min-height:100%;margin:0 auto}
+#quiz.full .top b{font-size:18px}
+#quiz.full .qset{justify-content:center;margin:16px 0 0}
+#quiz.full .qset label{display:flex;align-items:center;gap:6px}
+#quiz.full .qbody{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0 8px}
+#quiz.full .qask{text-align:center;font-size:15px}
+#quiz.full .qword{justify-content:center;font-size:clamp(30px,8vw,44px);margin:6px 0 28px}
+#quiz.full .qopts{gap:12px}
+#quiz.full .qopts button{min-height:64px;font-size:18px;border-radius:14px}
+#quiz.full .qfb,#quiz.full .qyou{text-align:center;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+#quiz.full .qans{justify-content:center;font-size:30px;padding-top:20px}
+#quiz.full .qact{justify-content:center;margin-top:24px;flex-wrap:wrap}
+.qact button{white-space:nowrap}
+#quiz.full .qact button{min-height:52px;min-width:120px;font-size:17px}
+#quiz.full .qact button.big{min-width:96px}
+#quiz.full #qi{font-size:22px;min-height:56px;text-align:center}
+#quiz.full .chars{justify-content:center}
 .qset{display:flex;flex-wrap:wrap;gap:8px 12px;margin:10px 0 12px;font-size:14px;color:var(--mut);align-items:center}
 .qset select{font:inherit;font-size:16px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 6px}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--btn);flex-basis:100%}
@@ -99,7 +152,7 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 .qyou{color:var(--mut);font-size:14px;margin:4px 0 0}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .qask{margin:0 0 2px;color:var(--mut);font-size:14px}
-.qword{font-size:26px;line-height:1.2;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.qword{font-size:26px;line-height:1.2;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:12px}
 .qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .qopts button{border-radius:12px;min-height:48px;font-size:16px;padding:6px 10px}
 .qopts button:disabled{cursor:default}
@@ -125,7 +178,42 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #card .syn{display:block;color:var(--mut);font-size:14px}
 #bk{min-height:36px;min-width:36px;padding:0;display:grid;place-items:center}
 #path{flex:1}
-#one{min-height:36px;min-width:36px;padding:0;display:grid;place-items:center}
+#fav,#one{min-height:36px;min-width:36px;padding:0;display:grid;place-items:center}
+#fav[aria-pressed=true]{background:var(--btn);color:var(--ink);border-color:var(--line)}
+#fav[aria-pressed=true] path{fill:currentColor}
+#pop .cnt{margin-left:auto;font-weight:400;color:var(--mut);font-size:14px}
+#card{touch-action:pan-y}
+#card.swl{animation:swl .22s ease-out}#card.swr{animation:swr .22s ease-out}
+@keyframes swl{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes swr{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}
+#favl{position:fixed;inset:0;z-index:16;background:var(--bg);color:var(--ink);overflow:auto;padding:calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+#favl[hidden]{display:none}
+#favl .fin{max-width:600px;margin:0 auto}
+#favl .top{display:flex;align-items:center;gap:10px}
+#favl .top b{font-size:18px}
+#favl .top .n{color:var(--mut);font-size:14px;margin-left:auto}
+#flx{min-height:36px;min-width:36px;padding:0;font-size:18px}
+#favl .fbar{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+#favl .fbar .seg{flex:1 1 220px}
+#fra{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;white-space:nowrap}
+#fra[aria-pressed=true]{background:var(--btn);color:var(--ink);border-color:var(--line)}
+#favl li.rd .fw{background:var(--btn)}
+#favl li.rd .fw b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.qfav{min-height:32px;min-width:32px;padding:0;border:0;background:none;color:var(--mut);margin-left:2px;display:inline-grid;place-items:center}
+.qfav[aria-pressed=true]{color:var(--ink);background:none;border-color:transparent}
+.qfav[aria-pressed=true] path{fill:currentColor}
+#favl ul{list-style:none;margin:16px 0 0;padding:0}
+#favl li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+#favl .fw{flex:1;display:flex;align-items:center;gap:12px;min-height:58px;border:0;background:none;border-radius:10px;text-align:start;padding:6px 6px;font:inherit;color:inherit}
+#favl .fw b{font-size:18px}
+#favl .fw small{color:var(--mut);font-size:14px;margin-left:auto;text-align:end}
+#favl .unf{min-height:44px;min-width:44px;padding:0;border:0;background:none;color:var(--ink);display:grid;place-items:center}
+#favl .unf path{fill:currentColor}
+#favl .unf.off path{fill:none}
+#favl .empty{color:var(--mut);text-align:center;margin:20vh auto 0;max-width:22em;line-height:1.5}
+#favl .fact{display:flex;justify-content:center;margin-top:24px}
+#favl .fact button{min-height:48px;padding:0 20px;font-size:16px}
+
 #one .i-max,#one[aria-pressed=true] .i-min{display:none}
 #one[aria-pressed=true] .i-max{display:inline}
 .cbody{display:flex;align-items:center;gap:6px}
@@ -133,6 +221,7 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #exgo{min-height:44px;min-width:36px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--mut);align-self:stretch}
 #exgo:hover{color:var(--ink)}
 #one[aria-pressed=true]{background:var(--btn);color:var(--ink);border-color:var(--line)}
+#card dd.dfn{grid-column:1/-1;margin:2px 0 0;color:var(--mut);font-size:15px;line-height:1.4;font-weight:400}
 #card.only .top,#card.only .cbody,#card.only #info,#card.only .ex .code{display:none!important}
 #card.only #exv{margin-top:0}
 #card.only .ex{grid-template-columns:minmax(0,1fr) auto;border:0;padding:0}
@@ -160,9 +249,11 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 <div id="zoom"><div id="zb" hidden><button id="zi" aria-label="Hineinzoomen">+</button><button id="zo" aria-label="Herauszoomen">−</button><button id="zr" aria-label="Ansicht zurücksetzen">⟲</button></div><button id="zm" aria-expanded="false" aria-controls="zb" aria-label="Zoom"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><g transform="rotate(45 12 12)" stroke-width="1.8" stroke-linejoin="round"><path d="M12 1.5 16.2 12H7.8z" fill="currentColor"/><path d="M7.8 12h8.4L12 22.5z"/></g></svg></button></div>
 <button id="ib" aria-pressed="false" aria-label="Informationen anzeigen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>
 <div id="quiz" hidden aria-live="polite"></div>
+<div id="toast" role="status" hidden></div>
+<div id="favl" hidden role="dialog" aria-modal="true"></div>
 <button id="qtab" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></button>
 <div id="card" hidden aria-live="polite">
-<div class="top"><button id="bk" hidden aria-label="Zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div id="path"><span id="chip"></span><span id="crumb"></span></div><button id="one" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-min" d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/><path class="i-max" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+<div class="top"><button id="bk" hidden aria-label="Zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div id="path"><span id="chip"></span><span id="crumb"></span></div><button id="fav" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></button><button id="one" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-min" d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/><path class="i-max" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
 <div class="cbody"><dl id="tr"></dl><button id="exgo" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
 <div id="exv" hidden></div>
 <p id="info" hidden></p>
@@ -172,9 +263,9 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 {
 const L={de:0,sv:1,en:2},ORDER=['sv','en','de'],CODE={sv:'SE',en:'EN',de:'DE'},BCP={sv:'sv-SE',en:'en-GB',de:'de-DE'};
 const UI={
-sv:{t:'Känslohjul',none:'saknar direkt motsvarighet',ctr:'tryck',d:'Utseende',syn:'Synonymer',rad:'Texten följer hjulet',night:'Nattläge',ex:'Exempelmening',back:'Tillbaka',one:'Visa bara ett språk',exo:'Bara exempelmeningar',all:'Visa alla språk',cb:'Mer kontrast (färgblindhet)',lg:'Språk',zi:'Zooma in',zo:'Zooma ut',zr:'Återställ vyn',x:'Stäng',pal:'Färgpalett',zm:'Zoomkontroller',lg:'Byt språk',ib:'Visa information',q:'Sök på svenska, engelska eller tyska',nores:'Inga träffar',say:'Lyssna'},
-en:{t:'Emotion wheel',none:'no direct equivalent',ctr:'tap',d:'Appearance',syn:'Synonyms',rad:'Text turns with the wheel',night:'Night mode',ex:'Example sentence',back:'Back',one:'Show one language only',exo:'Example sentences only',all:'Show all languages',cb:'More contrast (colour blindness)',lg:'Language',zi:'Zoom in',zo:'Zoom out',zr:'Reset view',x:'Close',pal:'Colour palette',zm:'Zoom controls',lg:'Change language',ib:'Show information',q:'Search in Swedish, English or German',nores:'No matches',say:'Listen'},
-de:{t:'Gefühlsrad',none:'keine direkte Entsprechung',ctr:'tippen',d:'Design',syn:'Synonyme',rad:'Schrift dreht sich mit',night:'Nachtmodus',ex:'Beispielsatz',back:'Zurück',one:'Nur eine Sprache zeigen',exo:'Nur Beispielsätze',all:'Alle Sprachen zeigen',cb:'Mehr Kontrast (Farbenblindheit)',lg:'Sprache',zi:'Hineinzoomen',zo:'Herauszoomen',zr:'Ansicht zurücksetzen',x:'Schließen',pal:'Farbpalette',zm:'Zoom-Steuerung',lg:'Sprache wechseln',ib:'Informationen anzeigen',q:'Auf Schwedisch, Englisch oder Deutsch suchen',nores:'Keine Treffer',say:'Anhören'}};
+sv:{t:'Känslohjul',none:'saknar direkt motsvarighet',ctr:'tryck',d:'Utseende',syn:'Synonymer',rad:'Texten följer hjulet',night:'Nattläge',ex:'Exempelmening',back:'Tillbaka',one:'Visa bara ett språk',exo:'Bara exempelmeningar',dizzy:'Oj, jag blir yr!',favs:'Sparade ord',save:'Spara ord',unsave:'Ta bort från sparade',mine:'Mina ord',favEmpty:'Inga sparade ord än. Tryck på ☆ i infokortet för att spara ett ord.',favQuiz:'Quiz med de här orden',sWheel:'Hjulet',sAz:'A–Ö',sNew:'Senaste',readAll:'Läs upp alla',stopRead:'Stopp',fate:'Idag är du:',nosing:'Den här enheten har ingen sångröst.',fun:'Roliga röster',all:'Visa alla språk',cb:'Mer kontrast (färgblindhet)',lg:'Språk',zi:'Zooma in',zo:'Zooma ut',zr:'Återställ vyn',x:'Stäng',fs:'Helskärm',pal:'Färgpalett',zm:'Zoomkontroller',lg:'Byt språk',ib:'Visa information',q:'Sök på svenska, engelska eller tyska',nores:'Inga träffar',say:'Lyssna'},
+en:{t:'Emotion wheel',none:'no direct equivalent',ctr:'tap',d:'Appearance',syn:'Synonyms',rad:'Text turns with the wheel',night:'Night mode',ex:'Example sentence',back:'Back',one:'Show one language only',exo:'Example sentences only',dizzy:'Whoa, I’m getting dizzy!',favs:'Saved words',save:'Save word',unsave:'Remove from saved',mine:'My words',favEmpty:'No saved words yet. Tap ☆ on the info card to save a word.',favQuiz:'Quiz these words',sWheel:'Wheel',sAz:'A–Z',sNew:'Newest',readAll:'Read all aloud',stopRead:'Stop',fate:'Today you’re feeling:',nosing:'No singing voice on this device.',fun:'Fun voices',all:'Show all languages',cb:'More contrast (colour blindness)',lg:'Language',zi:'Zoom in',zo:'Zoom out',zr:'Reset view',x:'Close',fs:'Full screen',pal:'Colour palette',zm:'Zoom controls',lg:'Change language',ib:'Show information',q:'Search in Swedish, English or German',nores:'No matches',say:'Listen'},
+de:{t:'Gefühlsrad',none:'keine direkte Entsprechung',ctr:'tippen',d:'Design',syn:'Synonyme',rad:'Schrift dreht sich mit',night:'Nachtmodus',ex:'Beispielsatz',back:'Zurück',one:'Nur eine Sprache zeigen',exo:'Nur Beispielsätze',dizzy:'Hui, mir wird schwindelig!',favs:'Merkliste',save:'Wort merken',unsave:'Von der Merkliste entfernen',mine:'Meine Wörter',favEmpty:'Noch keine Wörter gemerkt. Tippe in der Infokarte auf ☆, um ein Wort zu merken.',favQuiz:'Quiz mit diesen Wörtern',sWheel:'Rad',sAz:'A–Z',sNew:'Neueste',readAll:'Alle vorlesen',stopRead:'Stopp',fate:'Heute bist du:',nosing:'Auf diesem Gerät gibt es keine Singstimme.',fun:'Spaßstimmen',all:'Alle Sprachen zeigen',cb:'Mehr Kontrast (Farbenblindheit)',lg:'Sprache',zi:'Hineinzoomen',zo:'Herauszoomen',zr:'Ansicht zurücksetzen',x:'Schließen',fs:'Vollbild',pal:'Farbpalette',zm:'Zoom-Steuerung',lg:'Sprache wechseln',ib:'Informationen anzeigen',q:'Auf Schwedisch, Englisch oder Deutsch suchen',nores:'Keine Treffer',say:'Anhören'}};
 
 const CATS=[
 ['Freude','glädje','joy',[
@@ -339,13 +430,13 @@ const EX={
 'liebevoll':['Er ist sehr *liebevoll* mit seinen Kindern.','Han är väldigt *kärleksfull* mot sina barn.','He is very *loving* with his children.'],
 'verliebt':['Er ist in seine neue Kollegin *verliebt*.','Han är *förälskad* i sin nya kollega.','He’s *smitten* with his new colleague.'],
 'zärtlich':['Sie streichelte *zärtlich* seine Hand.','Hon smekte *ömt* hans hand.','She stroked his hand *tenderly*.'],
-'zugeneigt':['Die Katze ist ihr sehr *zugeneigt*.','Katten är väldigt *tillgiven*.','The cat is very *affectionate*.'],
-'verspielt':['Unser Hund ist noch jung und sehr *verspielt*.','Vår hund är fortfarande ung och väldigt *lekfull*.','Our dog is still young and very *playful*.'],
+'zugeneigt':['Ich fühle mich ihr sehr *zugeneigt*.','Jag känner stor *tillgivenhet* för henne.','I feel very *affectionate* towards her.'],
+'verspielt':['Am Strand war ich plötzlich *verspielt* wie ein Kind.','På stranden blev jag plötsligt *lekfull* som ett barn.','At the beach I suddenly felt as *playful* as a child.'],
 'albern':['Wir waren den ganzen Abend *albern* und haben viel gelacht.','Vi var *flamsiga* hela kvällen och skrattade mycket.','We were *silly* all evening and laughed a lot.'],
 'übermütig':['Nach dem Erfolg waren alle etwas *übermütig*.','Efter framgången var alla på *uppsluppet* humör.','After the success, everyone was in a *high-spirited* mood.'],
 'neugierig':['Ich bin *neugierig*, wie die Geschichte endet.','Jag är *nyfiken* på hur berättelsen slutar.','I’m *curious* about how the story ends.'],
 'interessiert':['Ich bin sehr *interessiert* an schwedischer Literatur.','Jag är väldigt *intresserad* av svensk litteratur.','I’m very *interested* in Swedish literature.'],
-'wissbegierig':['Unsere Tochter ist sehr *wissbegierig* und stellt ständig Fragen.','Vår dotter är väldigt *vetgirig* och ställer hela tiden frågor.','Our daughter is very *inquisitive* and asks questions all the time.'],
+'wissbegierig':['Im Museum bin ich immer total *wissbegierig*.','På museet är jag alltid väldigt *vetgirig*.','In museums I always feel really *inquisitive*.'],
 'Überraschung':['Zu meiner *Überraschung* hat sie angerufen.','Till min *förvåning* ringde hon.','To my *surprise*, she called.'],
 'fasziniert':['Ich bin *fasziniert* von Walen.','Jag är *fascinerad* av valar.','I’m *fascinated* by whales.'],
 'gefesselt':['Das Buch hat mich völlig *gefesselt*.','Boken *fängslade* mig helt.','The book completely *captivated* me.'],
@@ -362,7 +453,7 @@ const EX={
 'bestürzt':['Die Lehrerin war *bestürzt* über die Nachricht.','Läraren var *bestört* över beskedet.','The teacher was *dismayed* by the news.'],
 'überrumpelt':['Von seiner Frage war ich völlig *überrumpelt*.','Jag blev helt *överrumplad* av hans fråga.','I was completely *taken aback* by his question.'],
 'erschrocken':['Ich war *erschrocken*, als mitten in der Nacht das Telefon klingelte.','Jag blev *förskräckt* när telefonen ringde mitt i natten.','I was *startled* when the phone rang in the middle of the night.'],
-'schreckhaft':['Unsere Katze ist sehr *schreckhaft*.','Vår katt är väldigt *lättskrämd*.','Our cat is very *jumpy*.'],
+'schreckhaft':['Seit dem Einbruch bin ich ganz *schreckhaft*.','Sedan inbrottet är jag väldigt *lättskrämd*.','Since the break-in I’ve been really *jumpy*.'],
 'Angst':['Seine *Angst* vor Hunden ist groß.','Hans *rädsla* för hundar är stor.','His *fear* of dogs is huge.'],
 'nervös':['Vor der Prüfung bin ich immer *nervös*.','Jag är alltid *nervös* inför provet.','I’m always *nervous* before the exam.'],
 'unruhig':['Ich bin heute so *unruhig* und kann nicht stillsitzen.','Jag är så *rastlös* idag och kan inte sitta still.','I’m so *restless* today and can’t sit still.'],
@@ -376,35 +467,35 @@ const EX={
 'schüchtern':['Als Kind war ich sehr *schüchtern*.','Som barn var jag väldigt *blyg*.','As a child, I was very *shy*.'],
 'gehemmt':['Wenn ich Schwedisch spreche, fühle ich mich manchmal *gehemmt*.','När jag pratar svenska känner jag mig ibland *hämmad*.','When I speak Swedish, I sometimes feel *self-conscious*.'],
 'hilflos':['Ohne Internet fühlte ich mich völlig *hilflos*.','Utan internet kände jag mig helt *hjälplös*.','Without the internet, I felt completely *helpless*.'],
-'machtlos':['Gegen das Wetter sind wir *machtlos*.','Mot vädret är vi *maktlösa*.','We’re *powerless* against the weather.'],
+'machtlos':['Ich fühlte mich *machtlos*, weil ich nichts tun konnte.','Jag kände mig *maktlös* eftersom jag inte kunde göra något.','I felt *powerless* because there was nothing I could do.'],
 'verletzlich':['Nach der Trennung war sie sehr *verletzlich*.','Efter separationen var hon väldigt *sårbar*.','After the break-up, she was very *vulnerable*.'],
 'überfordert':['Mit dem Umzug und der Arbeit bin ich total *überfordert*.','Med flytten och jobbet känner jag mig helt *överväldigad*.','With the move and work, I feel completely *overwhelmed*.'],
 'erschöpft':['Nach der Wanderung war ich *erschöpft*.','Efter vandringen var jag *utmattad*.','After the hike, I was *exhausted*.'],
 'ausgebrannt':['Nach zwei Jahren ohne Urlaub war er *ausgebrannt*.','Efter två år utan semester var han *utbränd*.','After two years without a holiday, he was *burnt out*.'],
 'gestresst':['Im Dezember bin ich immer *gestresst*.','I december är jag alltid *stressad*.','I’m always *stressed* in December.'],
-'angespannt':['Die Stimmung im Büro war *angespannt*.','Stämningen på kontoret var *spänd*.','The atmosphere in the office was *tense*.'],
+'angespannt':['Vor dem Gespräch war ich sehr *angespannt*.','Före samtalet var jag väldigt *spänd*.','I was very *tense* before the meeting.'],
 'gehetzt':['Morgens bin ich oft *gehetzt*.','På morgnarna är jag ofta *jäktad*.','In the mornings, I’m often *harried*.'],
 'bedroht':['Sie fühlte sich von dem Mann *bedroht*.','Hon kände sig *hotad* av mannen.','She felt *threatened* by the man.'],
 'verängstigt':['Das *verängstigte* Kind suchte seine Mutter.','Det *skrämda* barnet letade efter sin mamma.','The *frightened* child was looking for her mum.'],
 'panisch':['Als das Feuer ausbrach, wurden alle *panisch*.','När branden bröt ut blev alla *panikslagna*.','When the fire broke out, everyone *panicked*.'],
 'Wut':['Seine *Wut* war nicht zu übersehen.','Hans *ilska* gick inte att ta miste på.','His *anger* was impossible to miss.'],
-'aggressiv':['Der Hund wurde plötzlich *aggressiv*.','Hunden blev plötsligt *aggressiv*.','The dog suddenly became *aggressive*.'],
+'aggressiv':['Wenn ich Hunger habe, werde ich schnell *aggressiv*.','När jag är hungrig blir jag lätt *aggressiv*.','When I’m hungry I get *aggressive* easily.'],
 'feindselig':['Die Nachbarn waren uns gegenüber *feindselig*.','Grannarna var *fientliga* mot oss.','The neighbours were *hostile* towards us.'],
 'rachsüchtig':['Nach dem Streit war er *rachsüchtig*.','Efter bråket var han *hämndlysten*.','After the argument, he was *vengeful*.'],
 'frustriert':['Ich bin *frustriert*, weil der Computer schon wieder abstürzt.','Jag är *frustrerad* för att datorn kraschar igen.','I’m *frustrated* because the computer keeps crashing.'],
 'ungeduldig':['Im Stau werde ich schnell *ungeduldig*.','I bilkö blir jag snabbt *otålig*.','I get *impatient* quickly in traffic jams.'],
 'gereizt':['Wenn ich müde bin, bin ich schnell *gereizt*.','När jag är trött blir jag lätt *irriterad*.','When I’m tired, I get *irritated* easily.'],
 'mürrisch':['Vor dem ersten Kaffee ist er immer *mürrisch*.','Innan första kaffet är han alltid *sur*.','He’s always *grumpy* before his first coffee.'],
-'launisch':['Teenager können sehr *launisch* sein.','Tonåringar kan vara väldigt *lynniga*.','Teenagers can be very *moody*.'],
+'launisch':['Heute bin ich *launisch* – erst lache ich, dann bin ich genervt.','Idag är jag *lynnig* – först skrattar jag, sen är jag irriterad.','I’m *moody* today – one minute I’m laughing, the next I’m annoyed.'],
 'eifersüchtig':['Er wird *eifersüchtig*, wenn sie mit anderen tanzt.','Han blir *svartsjuk* när hon dansar med andra.','He gets *jealous* when she dances with other people.'],
 'misstrauisch':['Nach der Lüge war ich *misstrauisch*.','Efter lögnen var jag *misstänksam*.','After the lie, I was *suspicious*.'],
 'neidisch':['Ich bin ein bisschen *neidisch* auf deinen Urlaub.','Jag är lite *avundsjuk* på din semester.','I’m a bit *envious* of your holiday.'],
-'missgünstig':['Sie ist *missgünstig* und gönnt niemandem Erfolg.','Hon är *missunnsam* och unnar ingen framgång.','She *begrudges* everyone their success.'],
+'missgünstig':['Als er befördert wurde, wurde ich *missgünstig*.','När han blev befordrad blev jag *missunnsam*.','When he got promoted, I *begrudged* him his success.'],
 'gekränkt':['Sie fühlte sich durch die Bemerkung über ihr Aussehen *gekränkt*.','Hon kände sig *kränkt* av kommentaren om hennes utseende.','She felt *offended* by the comment about her appearance.'],
 'beleidigt':['Er war *beleidigt*, weil ich sein Essen nicht mochte.','Han blev *förolämpad* när jag inte tyckte om hans mat.','He felt *insulted* when I didn’t like his food.'],
 'gedemütigt':['Vor der ganzen Klasse fühlte sie sich *gedemütigt*.','Hon kände sig *förödmjukad* inför hela klassen.','She felt *humiliated* in front of the whole class.'],
 'verbittert':['Nach der Kündigung wurde er *verbittert*.','Efter uppsägningen blev han *bitter*.','After losing his job, he became *bitter*.'],
-'nachtragend':['Sie ist nicht *nachtragend* und verzeiht schnell.','Hon är inte *långsint* och förlåter snabbt.','She isn’t *resentful* and forgives quickly.'],
+'nachtragend':['Ich bin immer noch *nachtragend*, weil er mich angelogen hat.','Jag är fortfarande *långsint* för att han ljög för mig.','I still feel *resentful* because he lied to me.'],
 'zynisch':['Nach vielen Enttäuschungen ist er *zynisch* geworden.','Efter många besvikelser har han blivit *cynisk*.','After many disappointments, he has become *cynical*.'],
 'empört':['Die Eltern waren *empört* über die Entscheidung.','Föräldrarna var *upprörda* över beslutet.','The parents were *indignant* about the decision.'],
 'rasend':['Als er den Kratzer am Auto sah, war er *rasend*.','När han såg repan på bilen blev han *rasande*.','When he saw the scratch on the car, he was *furious*.'],
@@ -413,13 +504,13 @@ const EX={
 'entsetzt':['Wir waren *entsetzt* über die Zustände im Tierheim.','Vi var *förfärade* över förhållandena på djurhemmet.','We were *appalled* by the conditions at the animal shelter.'],
 'erschüttert':['Nach dem Unfall war sie sichtlich *erschüttert*.','Efter olyckan var hon synbart *skakad*.','After the accident, she was visibly *shaken*.'],
 'verächtlich':['Er warf mir einen *verächtlichen* Blick zu.','Han gav mig en *föraktfull* blick.','He gave me a *contemptuous* look.'],
-'hasserfüllt':['Im Netz gibt es viele *hasserfüllte* Kommentare.','På nätet finns det många *hatfyllda* kommentarer.','There are lots of *hate-filled* comments online.'],
+'hasserfüllt':['Er warf seinem Rivalen einen *hasserfüllten* Blick zu.','Han gav sin rival en *hatfylld* blick.','He gave his rival a *hate-filled* look.'],
 'herablassend':['Sein *herablassender* Ton ärgert mich.','Hans *nedlåtande* ton irriterar mig.','His *condescending* tone annoys me.'],
 'angeekelt':['Ich war *angeekelt* vom Geruch im Kühlschrank.','Jag blev *äcklad* av lukten i kylskåpet.','I was *disgusted* by the smell in the fridge.'],
-'übel':['Auf der Fähre wurde mir *übel*.','Jag blev *illamående* på färjan.','I felt *nauseated* on the ferry.'],
+'übel':['Beim Gedanken an die Rede wird mir *übel*.','Jag blir *illamående* när jag tänker på talet.','Thinking about the speech makes me feel *nauseated*.'],
 'missbilligend':['Meine Oma schüttelte *missbilligend* den Kopf.','Mormor skakade *ogillande* på huvudet.','My gran shook her head *disapprovingly*.'],
 'skeptisch':['Ich bin *skeptisch*, ob das funktioniert.','Jag är *skeptisk* till att det fungerar.','I’m *sceptical* that it will work.'],
-'kritisch':['Sie ist neuen Ideen gegenüber sehr *kritisch*.','Hon är väldigt *kritisk* till nya idéer.','She’s very *critical* of new ideas.'],
+'kritisch':['Bei dem Angebot bin ich *kritisch* geblieben.','Jag förblev *kritisk* till erbjudandet.','I stayed *critical* of the offer.'],
 'Traurigkeit':['Eine tiefe *Traurigkeit* lag über dem Haus.','En djup *sorg* vilade över huset.','A deep *sadness* hung over the house.'],
 'enttäuscht':['Ich bin *enttäuscht*, dass du nicht kommst.','Jag är *besviken* över att du inte kommer.','I’m *disappointed* that you’re not coming.'],
 'desillusioniert':['Nach ein paar Jahren im Job war sie *desillusioniert*.','Efter några år på jobbet var hon *desillusionerad*.','After a few years in the job, she was *disillusioned*.'],
@@ -436,7 +527,7 @@ const EX={
 'ausgeschlossen':['Auf der Party fühlte ich mich *ausgeschlossen*.','På festen kände jag mig *utanför*.','At the party, I felt *left out*.'],
 'verlassen':['Nachdem alle gegangen waren, fühlte er sich *verlassen*.','När alla hade gått kände han sig *övergiven*.','After everyone had left, he felt *abandoned*.'],
 'isoliert':['Im Homeoffice fühle ich mich manchmal *isoliert*.','När jag jobbar hemifrån känner jag mig ibland *isolerad*.','Working from home, I sometimes feel *isolated*.'],
-'hoffnungslos':['Die Lage schien *hoffnungslos*.','Läget verkade *hopplöst*.','The situation seemed *hopeless*.'],
+'hoffnungslos':['Nach der zehnten Absage fühlte ich mich *hoffnungslos*.','Efter det tionde avslaget kände jag mig *hopplös*.','After the tenth rejection I felt *hopeless*.'],
 'verzweifelt':['Sie war *verzweifelt*, weil sie keine Wohnung fand.','Hon var *förtvivlad* eftersom hon inte hittade någon lägenhet.','She was *despairing* because she couldn’t find a flat.'],
 'resigniert':['Er zuckte *resigniert* mit den Schultern.','Han ryckte *uppgivet* på axlarna.','He shrugged, *resigned*.'],
 'trauernd':['Die *trauernde* Familie dankte allen für ihre Anteilnahme.','Den *sörjande* familjen tackade alla för deras deltagande.','The *grieving* family thanked everyone for their sympathy.'],
@@ -460,7 +551,7 @@ const EX={
 'ausgeglichen':['Seit ich Yoga mache, bin ich *ausgeglichener*.','Sedan jag började med yoga är jag mer *balanserad*.','Since I started doing yoga, I feel more *balanced*.'],
 'gelassen':['Trotz des Chaos blieb sie *gelassen*.','Trots kaoset förblev hon *sansad*.','Despite the chaos, she remained *composed*.'],
 'geerdet':['Nach einem Spaziergang im Wald fühle ich mich *geerdet*.','Efter en promenad i skogen känner jag mig *jordad*.','After a walk in the forest, I feel *grounded*.'],
-'vertrauensvoll':['Das Kind ist sehr *vertrauensvoll*.','Barnet är väldigt *tillitsfullt*.','The child is very *trusting*.'],
+'vertrauensvoll':['*Vertrauensvoll* erzählte sie mir ihr Geheimnis.','*Tillitsfullt* berättade hon sin hemlighet för mig.','Feeling *trusting*, she told me her secret.'],
 'offen':['Ich bin *offen* für neue Erfahrungen.','Jag är *öppen* för nya erfarenheter.','I’m *open* to new experiences.'],
 'angenommen':['In der neuen Gruppe fühle ich mich *angenommen*.','I den nya gruppen känner jag mig *accepterad*.','In the new group, I feel *accepted*.'],
 'geborgen':['Bei meiner Familie fühle ich mich *geborgen*.','Hos min familj känner jag mig *trygg*.','With my family, I feel *secure*.'],
@@ -474,19 +565,185 @@ const EX={
 'wichtig':['Bei dem Projekt fühlte ich mich *wichtig*.','I projektet kände jag mig *viktig*.','On the project, I felt *important*.'],
 'selbstbewusst':['Beim Vorstellungsgespräch war ich *selbstbewusst*.','På anställningsintervjun var jag *självsäker*.','At the job interview, I was *confident*.'],
 'gestärkt':['Nach dem Kurs fühle ich mich *gestärkt*.','Efter kursen känner jag mig *stärkt*.','After the course, I feel *empowered*.'],
-'mutig':['Es war *mutig*, alleine nach Schweden zu ziehen.','Det var *modigt* att flytta ensam till Sverige.','It was *brave* to move to Sweden on your own.'],
-'kühn':['Das ist ein *kühner* Plan.','Det är en *djärv* plan.','That’s a *bold* plan.'],
+'mutig':['Heute fühle ich mich *mutig* und spreche nur Schwedisch.','Idag känner jag mig *modig* och pratar bara svenska.','Today I feel *brave* and only speak Swedish.'],
+'kühn':['Nach dem ersten Erfolg fühlte ich mich *kühn* genug für mehr.','Efter den första framgången kände jag mig *djärv* nog att våga mer.','After the first success I felt *bold* enough to try more.'],
 'abenteuerlustig':['Im Urlaub bin ich immer *abenteuerlustig*.','På semestern är jag alltid *äventyrslysten*.','On holiday, I’m always *adventurous*.'],
-'entschlossen':['Sie ist ein *entschlossener* Mensch und erreicht immer ihre Ziele.','Hon är en *beslutsam* person som alltid når sina mål.','She’s a *determined* person who always reaches her goals.'],
+'entschlossen':['Ich bin *entschlossen*, die Prüfung zu bestehen.','Jag känner mig *beslutsam* inför provet.','I’m *determined* to pass the exam.'],
 'motiviert':['Nach dem Urlaub bin ich wieder *motiviert*.','Efter semestern är jag *motiverad* igen.','After the holiday, I’m *motivated* again.'],
 'fokussiert':['In der Bibliothek bin ich viel *fokussierter*.','På biblioteket är jag mycket mer *fokuserad*.','In the library, I’m much more *focused*.'],
-'ehrgeizig':['Sie ist sehr *ehrgeizig* und will Ärztin werden.','Hon är väldigt *ambitiös* och vill bli läkare.','She’s very *ambitious* and wants to become a doctor.'],
+'ehrgeizig':['Vor der neuen Ausbildung bin ich richtig *ehrgeizig*.','Inför den nya utbildningen känner jag mig *ambitiös*.','I feel *ambitious* about the new course.'],
 'stolz':['Ich bin *stolz* auf dich!','Jag är *stolt* över dig!','I’m *proud* of you!'],
 'triumphierend':['*Triumphierend* hielt er den Pokal hoch.','*Triumferande* höll han upp pokalen.','He held up the trophy *triumphantly*.'],
 'selbstgefällig':['Er lächelte *selbstgefällig*.','Han log *självbelåtet*.','He smiled *smugly*.'],
 'inspiriert':['Nach der Ausstellung war ich total *inspiriert*.','Efter utställningen var jag helt *inspirerad*.','After the exhibition, I felt really *inspired*.'],
 'kreativ':['Abends bin ich am *kreativsten*.','På kvällarna är jag som mest *kreativ*.','I’m at my most *creative* in the evenings.'],
 'lebendig':['Beim Tanzen fühle ich mich *lebendig*.','När jag dansar känner jag mig *levande*.','When I dance, I feel *alive*.']};
+/* short explanations [de,sv,en], shown in single-language view */
+const DEF={
+'Freude':['Ein warmes, helles Gefühl, wenn etwas Schönes passiert.','En varm, ljus känsla när något fint händer.','A warm, bright feeling when something good happens.'],
+'begeistert':['Voller Energie und Feuer für etwas, das dich mitreißt.','Full av energi och glöd för något som rycker med dig.','Full of energy and fire for something that sweeps you along.'],
+'euphorisch':['Ein überschäumendes Hochgefühl, fast wie ein Rausch.','En översvallande lyckokänsla, nästan som ett rus.','An overflowing high, almost like a rush.'],
+'aufgedreht':['Aufgekratzt und zappelig vor Vorfreude oder Aufregung.','Uppspelt och sprattlig av förväntan eller iver.','Fizzy and fidgety with excitement.'],
+'hoffnungsvoll':['Du glaubst, dass sich etwas zum Guten wendet.','Du tror att något kommer att vända till det bättre.','You believe things will turn out well.'],
+'optimistisch':['Du rechnest grundsätzlich damit, dass es gut ausgeht.','Du räknar i grunden med att det går bra.','You generally expect things to go well.'],
+'erwartungsvoll':['Gespannt auf etwas, das gleich kommt.','Spänd inför något som snart ska hända.','Eagerly waiting for something about to happen.'],
+'glücklich':['Ein tiefes, stimmiges Gefühl: Gerade ist alles gut.','En djup, hel känsla av att allt är bra just nu.','A deep, whole feeling that everything is good right now.'],
+'fröhlich':['Leicht und gut gelaunt, oft mit einem Lächeln.','Lätt till sinnes och på gott humör, ofta med ett leende.','Light and in a good mood, often with a smile.'],
+'selig':['Vollkommen und still glücklich, wie im Himmel.','Fullkomligt och stilla lycklig, som i himlen.','Perfectly and quietly happy, as if in heaven.'],
+'dankbar':['Du spürst, dass dir etwas Gutes geschenkt wurde.','Du känner att du har fått något gott.','You feel that you have been given something good.'],
+'gerührt':['Etwas berührt dich so, dass dir fast die Tränen kommen.','Något berör dig så att du nästan får tårar i ögonen.','Something moves you so much you almost cry.'],
+'liebevoll':['Voller Wärme und Zuneigung für jemanden.','Full av värme och omtanke om någon.','Full of warmth and care for someone.'],
+'verliebt':['Kribbeln im Bauch: Du denkst ständig an eine Person.','Pirr i magen – du tänker hela tiden på en person.','Butterflies: you can’t stop thinking about someone.'],
+'zärtlich':['Sanft und behutsam in deiner Zuneigung.','Mjuk och varsam i din kärlek.','Gentle and soft in your affection.'],
+'zugeneigt':['Du magst jemanden und fühlst dich ihm nah.','Du tycker om någon och känner dig nära.','You like someone and feel close to them.'],
+'verspielt':['Lust auf Spaß, Unsinn und Ausprobieren.','Lust att busa, leka och prova saker.','In the mood for fun, nonsense and trying things.'],
+'albern':['Kindisch-lustig, du lachst über Quatsch.','Fnissig och barnslig, du skrattar åt dumheter.','Childishly funny, laughing at nonsense.'],
+'übermütig':['So gut gelaunt, dass du leichtsinnig wirst.','Så uppåt att du blir lite vårdslös.','So high-spirited that you get a bit reckless.'],
+'neugierig':['Du willst unbedingt wissen, was dahintersteckt.','Du vill gärna veta vad som ligger bakom.','You really want to know what’s behind it.'],
+'interessiert':['Etwas zieht deine Aufmerksamkeit an.','Något fångar din uppmärksamhet.','Something draws your attention.'],
+'wissbegierig':['Hungrig darauf, Neues zu lernen.','Hungrig på att lära dig nya saker.','Hungry to learn new things.'],
+'Überraschung':['Ein kurzer Ruck, wenn etwas Unerwartetes passiert.','En kort ryckning när något oväntat händer.','A brief jolt when something unexpected happens.'],
+'fasziniert':['Etwas zieht dich ganz in seinen Bann.','Något drar dig helt till sig.','Something completely draws you in.'],
+'gefesselt':['So gepackt, dass du nicht wegsehen kannst.','Så fångad att du inte kan titta bort.','So gripped you can’t look away.'],
+'verzaubert':['Wie von einem Zauber berührt – alles wirkt magisch.','Som rörd av en förtrollning – allt känns magiskt.','As if under a spell – everything feels magical.'],
+'ehrfürchtig':['Klein und still vor etwas Großem oder Erhabenem.','Liten och stilla inför något stort och mäktigt.','Small and silent before something vast or sublime.'],
+'ergriffen':['Tief im Innersten bewegt.','Djupt berörd innerst inne.','Stirred deep inside.'],
+'erstaunt':['Du staunst, weil du das nicht erwartet hast.','Du häpnar för att du inte väntade dig det.','You marvel because you didn’t expect it.'],
+'verblüfft':['So überrascht, dass du kurz nicht weiterweißt.','Så överraskad att du inte vet vad du ska säga.','So surprised you’re briefly stuck.'],
+'sprachlos':['Dir fehlen schlicht die Worte.','Du saknar helt enkelt ord.','You simply have no words.'],
+'verwirrt':['In deinem Kopf passt gerade nichts zusammen.','I huvudet går ingenting ihop just nu.','Nothing in your head fits together right now.'],
+'ratlos':['Du weißt nicht, was du tun sollst.','Du vet inte vad du ska göra.','You don’t know what to do.'],
+'verdutzt':['Kurz verdattert, weil etwas völlig unerwartet kam.','Lite ställd för att något kom helt oväntat.','Briefly stumped because something came out of nowhere.'],
+'schockiert':['Ein harter Schlag: Etwas Schlimmes trifft dich unvorbereitet.','Ett hårt slag – något hemskt träffar dig oförberedd.','A hard blow: something bad hits you unprepared.'],
+'bestürzt':['Erschüttert und traurig über eine schlechte Nachricht.','Skakad och ledsen över ett dåligt besked.','Shaken and saddened by bad news.'],
+'überrumpelt':['Erwischt, bevor du dich vorbereiten konntest.','Tagen på sängen innan du hann förbereda dig.','Caught before you could get ready.'],
+'erschrocken':['Ein plötzlicher Schreck fährt dir in die Glieder.','En plötslig skräck far genom kroppen.','A sudden fright shoots through you.'],
+'schreckhaft':['Du zuckst schon bei kleinen Geräuschen zusammen.','Du hoppar till redan vid små ljud.','You flinch at the slightest sound.'],
+'Angst':['Dein Körper warnt dich vor einer Gefahr.','Kroppen varnar dig för en fara.','Your body warns you of danger.'],
+'nervös':['Kribbelig und angespannt vor etwas Wichtigem.','Pirrig och spänd inför något viktigt.','Jittery and tense before something important.'],
+'unruhig':['Du kannst nicht stillsitzen, etwas treibt dich um.','Du kan inte sitta still, något oroar dig.','You can’t sit still; something is nagging at you.'],
+'besorgt':['Du machst dir Gedanken, dass etwas schiefgeht.','Du oroar dig för att något ska gå snett.','You’re thinking something might go wrong.'],
+'ängstlich':['Eine leise, anhaltende Furcht vor dem, was kommt.','En tyst, ihållande rädsla för det som ska komma.','A quiet, lingering fear of what’s coming.'],
+'beunruhigt':['Etwas lässt dich nicht los und macht dich unsicher.','Något släpper inte taget och gör dig osäker.','Something won’t let go and unsettles you.'],
+'unsicher':['Du zweifelst an dir oder weißt nicht, woran du bist.','Du tvivlar på dig själv eller vet inte var du står.','You doubt yourself or don’t know where you stand.'],
+'zögerlich':['Du traust dich noch nicht ganz.','Du vågar inte riktigt än.','You don’t quite dare yet.'],
+'zweifelnd':['Du bist nicht sicher, ob es stimmt.','Du är inte säker på att det stämmer.','You’re not sure it’s true.'],
+'verlegen':['Peinlich berührt, oft mit roten Wangen.','Generad, ofta med röda kinder.','Awkward and flustered, often with red cheeks.'],
+'schüchtern':['Zurückhaltend und still bei anderen Menschen.','Tillbakadragen och tyst bland andra.','Reserved and quiet around others.'],
+'gehemmt':['Etwas bremst dich, frei zu sein.','Något hindrar dig från att vara fri.','Something holds you back from being yourself.'],
+'hilflos':['Du kannst dir selbst nicht helfen.','Du kan inte hjälpa dig själv.','You can’t help yourself.'],
+'machtlos':['Du hast keinen Einfluss auf das, was passiert.','Du kan inte påverka det som händer.','You have no say in what happens.'],
+'verletzlich':['Offen und ungeschützt, leicht zu verletzen.','Öppen och oskyddad, lätt att såra.','Open and unprotected, easily hurt.'],
+'überfordert':['Es ist mehr, als du gerade schaffen kannst.','Det är mer än du klarar just nu.','It’s more than you can manage right now.'],
+'erschöpft':['Körper und Kopf sind völlig leer.','Kropp och huvud är helt tomma.','Body and mind are completely drained.'],
+'ausgebrannt':['Nach langer Überlastung ist keine Kraft mehr übrig.','Efter lång överbelastning finns ingen kraft kvar.','After long strain, there’s no strength left.'],
+'gestresst':['Zu viel auf einmal, zu wenig Zeit.','För mycket på en gång, för lite tid.','Too much at once, too little time.'],
+'angespannt':['Alles in dir ist auf Abwehr gestellt.','Allt i dig är på helspänn.','Everything in you is on edge.'],
+'gehetzt':['Du rennst von einer Sache zur nächsten.','Du springer från en sak till nästa.','You rush from one thing to the next.'],
+'bedroht':['Du spürst, dass dir jemand schaden könnte.','Du känner att någon kan skada dig.','You sense that someone could harm you.'],
+'verängstigt':['Voller Angst und eingeschüchtert.','Full av rädsla och skrämd.','Full of fear and intimidated.'],
+'panisch':['Die Angst übernimmt, du kannst kaum klar denken.','Rädslan tar över, du kan knappt tänka klart.','Fear takes over; you can barely think.'],
+'Wut':['Heiße Energie, wenn eine Grenze verletzt wird.','Het energi när en gräns blir överskriden.','Hot energy when a boundary is crossed.'],
+'aggressiv':['Du willst angreifen oder etwas kaputtmachen.','Du vill gå till angrepp eller slå sönder något.','You want to attack or break something.'],
+'feindselig':['Du stellst dich innerlich gegen jemanden.','Du ställer dig inombords emot någon.','You turn against someone inside.'],
+'rachsüchtig':['Du willst, dass der andere dafür bezahlt.','Du vill att den andra ska få betala.','You want the other person to pay for it.'],
+'frustriert':['Du kommst nicht weiter, obwohl du dich bemühst.','Du kommer ingenstans fast du försöker.','You’re stuck despite trying.'],
+'ungeduldig':['Es geht dir alles zu langsam.','Allt går för långsamt för dig.','Everything is too slow for you.'],
+'gereizt':['Kleinigkeiten bringen dich schnell auf die Palme.','Småsaker får dig lätt att brusa upp.','Little things set you off quickly.'],
+'mürrisch':['Schlecht gelaunt und wortkarg.','På dåligt humör och fåordig.','Bad-tempered and short with people.'],
+'launisch':['Deine Stimmung schwankt schnell hin und her.','Ditt humör svänger snabbt fram och tillbaka.','Your mood swings back and forth.'],
+'eifersüchtig':['Angst, jemanden Wichtiges an andere zu verlieren.','Rädsla att förlora någon viktig till någon annan.','Fear of losing someone important to someone else.'],
+'misstrauisch':['Du traust jemandem nicht über den Weg.','Du litar inte på någon.','You don’t trust someone.'],
+'neidisch':['Du willst haben, was ein anderer hat.','Du vill ha det som någon annan har.','You want what someone else has.'],
+'missgünstig':['Du gönnst anderen ihr Glück nicht.','Du unnar inte andra deras lycka.','You resent others their good fortune.'],
+'gekränkt':['Etwas hat dich in deinem Stolz getroffen.','Något har sårat din stolthet.','Something has wounded your pride.'],
+'beleidigt':['Verletzt und eingeschnappt durch Worte oder Verhalten.','Sårad och stött av ord eller beteende.','Hurt and huffy because of words or actions.'],
+'gedemütigt':['Vor anderen klein gemacht und beschämt.','Förminskad och skämd inför andra.','Made small and shamed in front of others.'],
+'verbittert':['Alte Enttäuschungen haben dich hart gemacht.','Gamla besvikelser har gjort dig hård.','Old disappointments have made you hard.'],
+'nachtragend':['Du kannst eine Kränkung nicht loslassen.','Du kan inte släppa en oförrätt.','You can’t let go of a wrong.'],
+'zynisch':['Du glaubst nicht mehr an das Gute und spottest darüber.','Du tror inte längre på det goda och hånar det.','You no longer believe in good and mock it.'],
+'empört':['Etwas ist ungerecht, und das macht dich wütend.','Något är orättvist, och det gör dig arg.','Something is unfair, and it makes you angry.'],
+'rasend':['Eine Wut, die kaum noch zu bremsen ist.','En ilska som knappt går att hejda.','Rage that can hardly be stopped.'],
+'zornig':['Heftig und anhaltend wütend.','Starkt och ihållande arg.','Intensely and lastingly angry.'],
+'Ekel':['Ein Abwehrreflex: Das will ich nicht in meiner Nähe.','En reflex som stöter bort – det vill jag inte ha nära mig.','A reflex of rejection: I don’t want that near me.'],
+'entsetzt':['Erschüttert und abgestoßen von etwas Schrecklichem.','Skakad och upprörd av något fruktansvärt.','Shocked and repelled by something terrible.'],
+'erschüttert':['Etwas hat dich bis ins Mark getroffen.','Något har skakat dig ända in i märgen.','Something has shaken you to the core.'],
+'verächtlich':['Du schaust auf jemanden herab.','Du ser ner på någon.','You look down on someone.'],
+'hasserfüllt':['Voller Hass auf jemanden oder etwas.','Full av hat mot någon eller något.','Full of hatred towards someone or something.'],
+'herablassend':['Du fühlst dich anderen überlegen und zeigst es.','Du känner dig överlägsen andra och visar det.','You feel superior to others and show it.'],
+'angeekelt':['Etwas widert dich körperlich an.','Något äcklar dig fysiskt.','Something revolts you physically.'],
+'übel':['Dir wird schlecht, oft vor Ekel oder Angst.','Du mår illa, ofta av äckel eller rädsla.','You feel sick, often from disgust or fear.'],
+'missbilligend':['Du findest etwas nicht in Ordnung.','Du tycker att något inte är okej.','You think something isn’t right.'],
+'skeptisch':['Du bist vorsichtig und glaubst nicht sofort alles.','Du är försiktig och tror inte på allt direkt.','You’re cautious and don’t believe everything at once.'],
+'kritisch':['Du prüfst genau und siehst die Schwächen.','Du granskar noga och ser svagheterna.','You look closely and see the weaknesses.'],
+'Traurigkeit':['Ein schweres Gefühl, wenn etwas verloren ist.','En tung känsla när något har gått förlorat.','A heavy feeling when something is lost.'],
+'enttäuscht':['Etwas war nicht so, wie du gehofft hast.','Något blev inte som du hade hoppats.','Something wasn’t what you hoped for.'],
+'desillusioniert':['Deine schönen Vorstellungen sind zerplatzt.','Dina fina föreställningar har spruckit.','Your hopeful ideas have burst.'],
+'entmutigt':['Dir fehlt der Mut, weiterzumachen.','Du saknar modet att fortsätta.','You’ve lost the courage to keep going.'],
+'verletzt':['Jemand hat dir innerlich wehgetan.','Någon har gjort dig illa inombords.','Someone has hurt you inside.'],
+'zurückgewiesen':['Du wurdest nicht gewollt oder abgelehnt.','Du blev inte önskad eller fick nej.','You weren’t wanted or were turned down.'],
+'betrogen':['Jemand hat dein Vertrauen gebrochen.','Någon har svikit ditt förtroende.','Someone has broken your trust.'],
+'beschämt':['Du schämst dich für das, was du getan hast.','Du skäms över det du har gjort.','You feel ashamed of what you did.'],
+'bloßgestellt':['Etwas Privates wurde vor anderen sichtbar.','Något privat blev synligt för andra.','Something private was laid bare in front of others.'],
+'minderwertig':['Du fühlst dich weniger wert als andere.','Du känner dig mindre värd än andra.','You feel worth less than others.'],
+'schuldig':['Du glaubst, du hast etwas falsch gemacht.','Du tror att du har gjort något fel.','You believe you’ve done something wrong.'],
+'reumütig':['Du bereust ehrlich und willst es wiedergutmachen.','Du ångrar dig ärligt och vill gottgöra det.','You sincerely regret it and want to make amends.'],
+'einsam':['Du sehnst dich nach Nähe und Verbindung.','Du längtar efter närhet och gemenskap.','You long for closeness and connection.'],
+'ausgeschlossen':['Die anderen gehören dazu, du nicht.','De andra hör till, men inte du.','Everyone else belongs, but you don’t.'],
+'verlassen':['Jemand Wichtiges ist nicht mehr da.','Någon viktig finns inte längre där.','Someone important is no longer there.'],
+'isoliert':['Abgeschnitten von anderen Menschen.','Avskuren från andra människor.','Cut off from other people.'],
+'hoffnungslos':['Du siehst keinen Ausweg mehr.','Du ser ingen utväg längre.','You can’t see a way out any more.'],
+'verzweifelt':['Du weißt nicht weiter und hältst es kaum aus.','Du vet inte vad du ska göra och står knappt ut.','You’re at a loss and can barely bear it.'],
+'resigniert':['Du hast aufgegeben, etwas ändern zu wollen.','Du har gett upp att försöka ändra något.','You’ve given up trying to change things.'],
+'trauernd':['Du verarbeitest einen großen Verlust.','Du bearbetar en stor förlust.','You’re working through a great loss.'],
+'sehnsüchtig':['Du vermisst etwas, das weit weg ist.','Du saknar något som är långt borta.','You miss something far away.'],
+'wehmütig':['Eine süß-traurige Erinnerung an früher.','En söt och sorglig känsla när du minns förr.','A bittersweet longing for the past.'],
+'niedergeschlagen':['Bedrückt und ohne Schwung.','Nedstämd och utan ork.','Down and without energy.'],
+'deprimiert':['Eine anhaltende Schwere, die alles grau macht.','En ihållande tyngd som gör allt grått.','A lasting heaviness that turns everything grey.'],
+'lustlos':['Dir fehlt die Lust zu allem.','Du har inte lust med någonting.','You don’t feel like doing anything.'],
+'melancholisch':['Eine leise, nachdenkliche Traurigkeit.','En stilla, tankfull sorgsenhet.','A quiet, thoughtful sadness.'],
+'Ruhe':['Innen ist es still, nichts drängt dich.','Inombords är det stilla, inget stressar dig.','Inside it’s still; nothing is pushing you.'],
+'nachdenklich':['Du denkst in Ruhe über etwas nach.','Du tänker lugnt på något.','You’re quietly thinking something over.'],
+'grüblerisch':['Deine Gedanken kreisen schwer um dasselbe.','Tankarna kretsar tungt kring samma sak.','Your thoughts circle heavily around the same thing.'],
+'versonnen':['Verträumt und in Gedanken versunken.','Drömsk och försjunken i tankar.','Dreamy and lost in thought.'],
+'erleichtert':['Eine Last fällt von dir ab.','En börda faller från dig.','A weight falls off your shoulders.'],
+'unbeschwert':['Leicht, ohne Sorgen im Gepäck.','Lätt, utan bekymmer i bagaget.','Light, with no worries to carry.'],
+'zufrieden':['Es ist gut so, wie es ist.','Det är bra som det är.','Things are good the way they are.'],
+'erfüllt':['Du spürst, dass dein Tun Sinn hat.','Du känner att det du gör har mening.','You feel that what you do has meaning.'],
+'entspannt':['Körper und Kopf sind locker.','Kropp och huvud är avslappnade.','Body and mind are loose and easy.'],
+'gelöst':['Die Anspannung ist weg, du bist ganz du selbst.','Spänningen är borta, du är helt dig själv.','The tension is gone; you’re fully yourself.'],
+'behaglich':['Warm, gemütlich und rundum wohl.','Varmt, mysigt och skönt på alla sätt.','Warm, snug and comfortable all round.'],
+'ausgeglichen':['Innerlich im Gleichgewicht.','I balans inombords.','In balance inside.'],
+'gelassen':['Ruhig, auch wenn um dich herum Trubel ist.','Lugn, även när det är kaos runt dig.','Calm even when there’s chaos around you.'],
+'geerdet':['Fest verwurzelt und bei dir.','Stadigt förankrad och närvarande.','Firmly rooted and present.'],
+'vertrauensvoll':['Du verlässt dich darauf, dass es gut gemeint ist.','Du litar på att det är välment.','You rely on things being well meant.'],
+'offen':['Bereit, Neues und andere hereinzulassen.','Redo att släppa in nya saker och andra människor.','Ready to let new things and people in.'],
+'angenommen':['Du darfst so sein, wie du bist.','Du får vara som du är.','You’re allowed to be just as you are.'],
+'geborgen':['Sicher und gehalten, wie in einem warmen Nest.','Trygg och omsluten, som i ett varmt bo.','Safe and held, like in a warm nest.'],
+'beschützt':['Jemand oder etwas hält Gefahr von dir fern.','Någon eller något håller faran borta.','Someone or something keeps danger away.'],
+'umsorgt':['Jemand kümmert sich liebevoll um dich.','Någon tar kärleksfullt hand om dig.','Someone lovingly looks after you.'],
+'Stärke':['Das Gefühl, aus eigener Kraft bestehen zu können.','Känslan av att klara sig av egen kraft.','The sense that you can stand on your own strength.'],
+'wertgeschätzt':['Andere erkennen an, was du gibst.','Andra uppskattar det du ger.','Others recognise what you give.'],
+'gesehen':['Jemand nimmt dich wirklich wahr.','Någon ser dig på riktigt.','Someone truly notices you.'],
+'gebraucht':['Du spürst, dass es auf dich ankommt.','Du känner att det hänger på dig.','You feel that you make a difference.'],
+'respektiert':['Andere nehmen dich ernst.','Andra tar dig på allvar.','Others take you seriously.'],
+'wichtig':['Du hast das Gefühl, eine Rolle zu spielen.','Du känner att du spelar roll.','You feel that you matter.'],
+'selbstbewusst':['Du vertraust auf dich und dein Können.','Du litar på dig själv och din förmåga.','You trust yourself and your abilities.'],
+'gestärkt':['Du hast neue Kraft und Rückenwind bekommen.','Du har fått ny kraft och medvind.','You’ve gained new strength and a tailwind.'],
+'mutig':['Du hast Angst und tust es trotzdem.','Du är rädd men gör det ändå.','You’re afraid and do it anyway.'],
+'kühn':['Bereit, ein großes Wagnis einzugehen.','Redo att ta en stor risk.','Ready to take a big risk.'],
+'abenteuerlustig':['Lust auf Unbekanntes und Neues.','Lust att upptäcka det okända.','Eager for the unknown.'],
+'entschlossen':['Du hast dich entschieden und ziehst es durch.','Du har bestämt dig och genomför det.','You’ve made up your mind and follow through.'],
+'motiviert':['Du hast Lust und Antrieb, loszulegen.','Du har lust och driv att sätta igång.','You have the drive to get started.'],
+'fokussiert':['Deine Aufmerksamkeit ist ganz bei einer Sache.','All din uppmärksamhet är på en sak.','All your attention is on one thing.'],
+'ehrgeizig':['Du willst unbedingt etwas erreichen.','Du vill verkligen uppnå något.','You really want to achieve something.'],
+'stolz':['Freude über etwas, das du geschafft hast.','Glädje över något du har klarat.','Joy about something you’ve achieved.'],
+'triumphierend':['Siegesfreude nach einem Kampf.','Segerglädje efter en kamp.','The joy of victory after a struggle.'],
+'selbstgefällig':['Zu zufrieden mit dir selbst.','För nöjd med dig själv.','Too pleased with yourself.'],
+'inspiriert':['Ein Funke springt über – du hast neue Ideen.','En gnista tänds – du får nya idéer.','A spark catches – you have new ideas.'],
+'kreativ':['Ideen fließen und du willst etwas erschaffen.','Idéerna flödar och du vill skapa något.','Ideas flow and you want to make something.'],
+'lebendig':['Du spürst dich mit allen Sinnen.','Du känner dig levande med alla sinnen.','You feel yourself with every sense.'],
+};
 
 let exView=null,oneLang=false,exOnly=false;
 const PAL=[
@@ -512,10 +769,12 @@ const inWheel=[0,1,2].map(i=>new Set(segs.map(s=>s.w[i].toLowerCase())));
 
 function arc(r0,r1,a0,a1){const[x0,y0]=P(r1,a0),[x1,y1]=P(r1,a1),[x2,y2]=P(r0,a1),[x3,y3]=P(r0,a0),l=a1-a0>180?1:0;return`M${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${l} 0 ${x3} ${y3}Z`}
 const FS=[0,15,12.5,11.5],FW=[0,700,600,400];
-svg.innerHTML='<g id="rot">'+segs.map((s,i)=>`<path class="seg" data-i="${i}" d="${arc(R[s.r-1],R[s.r],s.a0,s.a1)}"/>`).join('')
+svg.innerHTML='<g id="wob"><g id="rot">'+segs.map((s,i)=>`<path class="seg" data-i="${i}" d="${arc(R[s.r-1],R[s.r],s.a0,s.a1)}"/>`).join('')
 +'<path id="hl" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-opacity=".75" pointer-events="none"/>'+segs.map((s,i)=>{const rm=(R[s.r-1]+R[s.r])/2,[x,y]=P(rm,s.c);return`<g class="lb" data-i="${i}" data-x="${x}" data-y="${y}"><text text-anchor="middle" dominant-baseline="central" font-size="${FS[s.r]}" font-weight="${FW[s.r]}"></text></g>`}).join('')
-+`</g><circle id="ctr" cx="0" cy="0" r="${R[0]-3}" style="cursor:pointer"/><text id="ctl" x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" style="pointer-events:none"></text><text id="cth" x="0" y="17" text-anchor="middle" dominant-baseline="central" font-size="12" style="pointer-events:none"></text><path id="mk" fill="currentColor" d="M${R[3]+3} 0L${R[3]+13} -7L${R[3]+13} 7Z"/>`;
++`</g><circle id="ctr" cx="0" cy="0" r="${R[0]-3}" style="cursor:pointer"/><text id="ctl" x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" style="pointer-events:none"></text><text id="cth" x="0" y="17" text-anchor="middle" dominant-baseline="central" font-size="12" style="pointer-events:none"></text></g><path id="mk" fill="currentColor" d="M${R[3]+3} 0L${R[3]+13} -7L${R[3]+13} 7Z"/>`;
 const rotG=svg.querySelector('#rot'),paths=[...svg.querySelectorAll('.seg')],hl=svg.querySelector('#hl');
+const favs=new Set((store.get('gr-fav')||'').split('|').filter(Boolean));
+function saveFavs(){store.set('gr-fav',[...favs].join('|'));if(typeof menu==='function'&&pop.hidden)menu()}
 let sel=null,infoOn=store.get('gr-info')==='1';oneLang=store.get('gr-one')==='1';exOnly=store.get('gr-exo')==='1';
 const labels=[...svg.querySelectorAll('.lb')].map(g=>({g,t:g.firstChild,s:segs[+g.dataset.i],x:g.dataset.x,y:g.dataset.y}));
 
@@ -528,7 +787,7 @@ let z=Z0(),rot=-segs.find(s=>s.r===1&&s.ci===0).c,open=null;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 function fit(){const b=svg.getBoundingClientRect();if(!b.width)return;const ar=b.height/b.width,H=Math.max(S,S*ar)/z,W=H/ar,x=Math.max(-W/2,S/2-W);svg.setAttribute('viewBox',`${x.toFixed(1)} ${(-H/2).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`)}
-function draw(){rotG.setAttribute('transform',`rotate(${rot.toFixed(3)})`);
+function draw(){rotG.setAttribute('transform',`rotate(${rot.toFixed(3)})`);egg(rot);
  for(const o of labels){o.g.setAttribute('transform',`translate(${o.x} ${o.y}) rotate(${(radial?o.s.c:-rot).toFixed(3)})`);
   if(o.s.r>1){const d=Math.abs((((o.s.c+rot)%360)+540)%360-180);o.g.setAttribute('opacity',d<=28?1:d>=80?.12:(1-(d-28)/52*.88).toFixed(2))}}}
 const fillOf=(p,s)=>{const b=p.c[s.ci];if(!night)return s.r===1?b:mix(b,'#ffffff',s.r===2?.38:.66);return s.r===1?b:mix(b,'#17181d',s.r===2?.5:.74)};
@@ -540,8 +799,8 @@ function paint(){const p=PAL[pal];document.documentElement.toggleAttribute('data
  pop.querySelectorAll('button[data-p]').forEach((b,i)=>b.setAttribute('aria-checked',i===pal))}
 const swatch=p=>`conic-gradient(${p.c.map((c,j)=>`${c} ${j*45}deg ${(j+1)*45}deg`).join(',')})`;
 function words(){const k=L[lang];for(const o of labels){const w=o.s.w[k];o.t.textContent=w;if(w&&INFO[o.s.w[0]]){const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.textContent=' ⓘ';ts.setAttribute('font-size','.75em');ts.setAttribute('fill-opacity','.55');o.t.appendChild(ts)}}}
-function menu(){const u=UI[lang];pop.innerHTML=`<input id="q" type="search" autocomplete="off" placeholder="${esc(u.q)}" aria-label="${esc(u.q)}"><div id="res"></div><button class="qbtn" data-quiz="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>${esc(u.quiz)}</button><hr><button class="tg" role="menuitemcheckbox" data-t="exo" aria-checked="${exOnly}">${esc(u.exo)}<i></i></button><button class="tg" role="menuitemcheckbox" data-t="cb" aria-checked="${cb}">${esc(u.cb)}<i></i></button><button class="tg" role="menuitemcheckbox" data-t="night" aria-checked="${night}">${esc(u.night)}<i></i></button>`}
-function setLang(l){lang=l;store.set('gr-lang',l);document.documentElement.lang=l;const u=UI[l];
+function menu(){const u=UI[lang];pop.innerHTML=`<input id="q" type="search" autocomplete="off" placeholder="${esc(u.q)}" aria-label="${esc(u.q)}"><div id="res"></div><button class="qbtn" data-quiz="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>${esc(u.quiz)}</button><button class="qbtn" data-favs="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>${esc(u.favs)}${favs.size?` <span class="cnt">${favs.size}</span>`:''}</button><hr><button class="tg" role="menuitemcheckbox" data-t="exo" aria-checked="${exOnly}">${esc(u.exo)}<i></i></button>${canSay?`<button class="tg" role="menuitemcheckbox" data-t="fun" aria-checked="${funV}">${esc(u.fun)}<i></i></button>`:''}<button class="tg" role="menuitemcheckbox" data-t="cb" aria-checked="${cb}">${esc(u.cb)}<i></i></button><button class="tg" role="menuitemcheckbox" data-t="night" aria-checked="${night}">${esc(u.night)}<i></i></button>`}
+function setLang(l){lang=l;if(typeof favl!=='undefined'&&!favl.hidden)setTimeout(renderFavs);store.set('gr-lang',l);document.documentElement.lang=l;const u=UI[l];
  document.getElementById('ttl').textContent=u.t;document.title=u.t;svg.setAttribute('aria-label',u.t);
  dz.setAttribute('aria-label',u.d);dz.title=u.d;pop.setAttribute('aria-label',u.pal);
  for(const k of ['zi','zo','zr','zm','lg','ib'])document.getElementById(k).setAttribute('aria-label',u[k]);
@@ -557,22 +816,42 @@ function show(i){open=i;const s=segs[i],p=PAL[pal],syn=SYN[s.w[0]],ex=EX[s.w[0]]
  document.getElementById('chip').style.background=p.c[s.ci];
  document.getElementById('crumb').textContent=s.par.map(w=>w[L[lang]]||w[0]).join(' › ')||' ';
  const LS=oneLang?[lang]:ORDER;
+ const df=oneLang&&DEF[s.w[0]]?`<dd class="dfn">${esc(DEF[s.w[0]][L[lang]])}</dd>`:'';
  document.getElementById('tr').innerHTML=LS.map(l=>{const k=L[l],w=s.w[k],sy=syn?syn[k].filter(x=>!inWheel[k].has(x.replace(/ \(.*\)$/,'').toLowerCase())):[];
-  return`<dt>${CODE[l]}</dt><dd class="${w?'':'none'} ${l===lang?'cur':''}"><b>${w?esc(w):esc(UI[lang].none)}</b>${w&&canSay?`<button class="say" data-l="${l}" data-w="${esc(w)}" aria-label="${esc(UI[lang].say)}: ${esc(w)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`:''}${sy.length?`<span class="syn">${esc(UI[lang].syn)}: ${esc(sy.join(', '))}</span>`:''}</dd>`}).join('');
+  return`<dt>${CODE[l]}</dt><dd class="${w?'':'none'} ${l===lang?'cur':''}"><b>${w?esc(w):esc(UI[lang].none)}</b>${w&&canSay?`<button class="say" data-l="${l}" data-w="${esc(w)}" aria-label="${esc(UI[lang].say)}: ${esc(w)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`:''}${sy.length?`<span class="syn">${esc(UI[lang].syn)}: ${esc(sy.join(', '))}</span>`:''}</dd>`}).join('')+df;
  const inf=INFO[s.w[0]],ip=document.getElementById('info');ip.hidden=!inf||!!exView;if(inf)ip.textContent=inf[lang];
  const exv=document.getElementById('exv'),tr=document.getElementById('tr'),bk=document.getElementById('bk');
  exv.hidden=!exView;tr.hidden=!!exView;bk.hidden=!exView;bk.setAttribute('aria-label',UI[lang].back);
  const eg=document.getElementById('exgo'),one=document.getElementById('one');eg.hidden=!ex||!!exView;eg.setAttribute('aria-label',UI[lang].ex);eg.title=UI[lang].ex;
- one.setAttribute('aria-pressed',String(oneLang));one.setAttribute('aria-label',oneLang?UI[lang].all:UI[lang].one);one.title=one.getAttribute('aria-label');
+ one.setAttribute('aria-pressed',String(oneLang));{const f=document.getElementById('fav'),on=favs.has(s.w[0]);f.setAttribute('aria-pressed',String(on));f.setAttribute('aria-label',on?UI[lang].unsave:UI[lang].save);f.title=f.getAttribute('aria-label')}one.setAttribute('aria-label',oneLang?UI[lang].all:UI[lang].one);one.title=one.getAttribute('aria-label');
  if(exView){const fmt=t=>esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>'),plain=t=>t.replace(/\*/g,'');
   exv.innerHTML=LS.map(l=>{const t=ex[L[l]];return`<div class="ex${l===lang?' main':''}"><span class="code">${CODE[l]}</span><p>${fmt(t)}</p>${sayBtn(plain(t),l)}</div>`}).join('')}
  card.hidden=false}
 document.getElementById('bk').addEventListener('click',()=>{exView=null;if(open!==null)show(open)});
 document.getElementById('exv').addEventListener('click',e=>{const b=e.target.closest('.say');if(b)say(b.dataset.w,b.dataset.l)});
 const canSay='speechSynthesis' in window;
-function say(w,l){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang=BCP[l];const vs=speechSynthesis.getVoices();u.voice=vs.find(v=>v.lang.replace('_','-')===BCP[l])||vs.find(v=>v.lang.startsWith(l))||null;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+let funV=store.get('gr-fun')==='1',VS=[];
+const FUN=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Ralph|Fred|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i,
+ GOOD={sv:/^(Alva|Klara|Oskar)\b/,en:/^(Daniel|Kate|Serena|Arthur|Martha|Stephanie|Oliver)\b/,de:/^(Anna|Petra|Markus|Yannick|Helena|Viktor)\b/};
+function loadV(){try{VS=speechSynthesis.getVoices()}catch(e){}}
+if(canSay){loadV();try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}}
+const isFun=v=>FUN.test(v.name)||/eloquence|speech\.synthesis\.voice/i.test(v.voiceURI||'');
+function pickV(l){if(!VS.length)loadV();const b=BCP[l],ln=v=>(v.lang||'').replace('_','-');
+ let c=VS.filter(v=>ln(v)===b);if(!c.length)c=VS.filter(v=>ln(v).toLowerCase().startsWith(l));if(!c.length)return null;
+ if(funV){const f=c.filter(isFun);if(f.length)return f[Math.floor(Math.random()*f.length)]}
+ const n=c.filter(v=>!isFun(v));if(!n.length)return null;
+ const sc=v=>{const t=v.name+' '+(v.voiceURI||'');return(/premium/i.test(t)?40:0)+(/enhanced|erweitert|förbättrad/i.test(t)?30:0)+(/siri/i.test(t)?25:0)+(/natural|neural/i.test(t)?20:0)+(GOOD[l].test(v.name)?15:0)+(/google/i.test(t)?8:0)+(v.localService?2:0)+(v.default?1:0)};
+ return n.sort((a,b)=>sc(b)-sc(a))[0]}
+let muteT=0,toastT=0;
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,4500)}
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+function say(w,l){try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang=BCP[l];const v=pickV(l);if(v)u.voice=v;u.rate=.9;
+ let st=false;u.onstart=()=>{st=true};clearTimeout(muteT);muteT=setTimeout(()=>{if(!st)toast(UI[lang].mute)},2000);
+ if(IOS&&store.get('gr-mutetip')!=='1'){store.set('gr-mutetip','1');toast(UI[lang].mute)}
+ speechSynthesis.speak(u)}catch(e){}}
 document.getElementById('tr').addEventListener('click',e=>{const b=e.target.closest('.say');if(b)say(b.dataset.w,b.dataset.l)});
 document.getElementById('exgo').addEventListener('click',()=>{exView=true;show(open)});
+document.getElementById('fav').addEventListener('click',()=>{if(open===null)return;const k=segs[open].w[0];favs.has(k)?favs.delete(k):favs.add(k);saveFavs();show(open);if(quizOpen)renderQuiz()});
 document.getElementById('one').addEventListener('click',()=>{oneLang=!oneLang;store.set('gr-one',oneLang?'1':'0');show(open)});
 function select(i){sel=i;const s=segs[i];hl.setAttribute('d',arc(R[s.r-1],R[s.r],s.a0,s.a1));if(infoOn&&!qVis())show(i)}
 const ib=document.getElementById('ib');
@@ -581,7 +860,7 @@ ib.addEventListener('click',()=>{if(qVis()){minQuiz();setInfo(true)}else setInfo
 
 let raf=null;
 const dbg=/[?&]debug/.test(location.search)?document.body.appendChild(Object.assign(document.createElement('div'),{style:'position:fixed;left:8px;bottom:8px;z-index:9;font:12px/1.3 monospace;background:#000c;color:#fff;padding:6px 8px;border-radius:8px'})):null;
-if(dbg)dbg.textContent='v13 · debug';
+if(dbg)dbg.textContent='v14 · debug';
 function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
 function turnTo(target,D=420){stop();const from=rot,t0=performance.now();if(reduce)D=1;
  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;rot=from+(target-from)*e;draw();raf=k<1?requestAnimationFrame(step):null};raf=requestAnimationFrame(step)}
@@ -589,13 +868,19 @@ const off=s=>((((s.c+rot)%360)+540)%360)-180;
 function pick(i){turnTo(rot-off(segs[i]));select(i)}
 function snap(){let bi=-1,bn=1e9;segs.forEach((s,i)=>{if(s.r===3){const n=Math.abs(off(s));if(n<bn){bn=n;bi=i}}});if(bi<0)return;turnTo(rot-off(segs[bi]),260);select(bi)}
 
+let lpT=0,fortuneOn=false;
+function fortune(){stop();const c=segs.map((s,i)=>i).filter(i=>segs[i].r===3&&segs[i].w[L[lang]]),i=c[Math.random()*c.length|0];
+ try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+ const from=rot,target=rot-off(segs[i])-360*(4+(Math.random()*3|0)),D=reduce?1:4600,t0=performance.now();fortuneOn=true;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**4;rot=from+(target-from)*e;draw();if(k<1)raf=requestAnimationFrame(step);else{raf=null;fortuneOn=false;select(i);toast(UI[lang].fate+' '+segs[i].w[L[lang]])}};raf=requestAnimationFrame(step)}
 const pts=new Map();let st=null,last=null,lt=0,vel=0,pinch=null,smp=[];
 const ang=e=>{const m=svg.getScreenCTM();return Math.atan2(e.clientY-m.f,e.clientX-m.e)*180/Math.PI};
 const dist=()=>{const[p,q]=[...pts.values()];return Math.hypot(p.x-q.x,p.y-q.y)};
 svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});stop();closePop();
- if(pts.size===1){st={x:e.clientX,y:e.clientY,t:performance.now(),el:e.target,far:0};last=ang(e);lt=st.t;vel=0;smp=[{t:st.t,r:rot}]}
+ clearTimeout(lpT);if(pts.size===1){st={x:e.clientX,y:e.clientY,t:performance.now(),el:e.target,far:0};{const me=st;lpT=setTimeout(()=>{if(st===me&&me.far<6&&pts.size===1){me.lp=true;fortune()}},650)}last=ang(e);lt=st.t;vel=0;smp=[{t:st.t,r:rot}]}
  else if(pts.size===2){pinch={d:dist(),z};if(st)st.far=99}});
 svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size>=2)clearTimeout(lpT);
  if(pts.size>=2&&pinch){z=Math.min(6,Math.max(.8,pinch.z*dist()/pinch.d));fit();return}
  if(!st)return;st.far=Math.max(st.far,Math.hypot(e.clientX-st.x,e.clientY-st.y));
  if(st.far<6)return;svg.classList.add('drag');const A=ang(e);if(last===null){last=A;return}
@@ -603,10 +888,11 @@ svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e
 function end(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);svg.classList.remove('drag');
  if(pts.size<2)pinch=null;
  if(pts.size===1){last=null;return}
+ clearTimeout(lpT);if(pts.size===0&&st&&st.lp){st=null;return}
  if(pts.size===0&&st){const quick=performance.now()-st.t<500;
   if(st.far<6&&quick){const el=st.el;if(el.id==='ctr')setLang(ORDER[(ORDER.indexOf(lang)+1)%3]);else if(el.dataset&&el.dataset.i!==undefined)pick(+el.dataset.i)}
   else{const now=performance.now();vel=0;if(smp.length>1){const s0=smp[0];vel=Math.max(-2.5,Math.min(2.5,(rot-s0.r)/Math.max(16,lt-s0.t)))}
-   if(dbg)dbg.textContent=`v13 · ${e.type}/${e.pointerType} · gap ${Math.round(now-lt)}ms · n ${smp.length} · v ${vel.toFixed(3)} · rm ${reduce?1:0}`;
+   if(dbg)dbg.textContent=`v14 · ${e.type}/${e.pointerType} · gap ${Math.round(now-lt)}ms · n ${smp.length} · v ${vel.toFixed(3)} · rm ${reduce?1:0}`;
    if(now-lt<250&&smp.length>1&&Math.abs(vel)>.01){let tp=now;const spin=t=>{const dt=Math.min(50,Math.max(0,t-tp));tp=t;rot+=vel*dt;vel*=Math.pow(.965,dt/16);draw();if(Math.abs(vel)>.012)raf=requestAnimationFrame(spin);else{raf=null;snap()}};raf=requestAnimationFrame(spin)}
    else snap()}
   st=null}}
@@ -623,7 +909,8 @@ svg.addEventListener('keydown',e=>{const m={ArrowDown:U,ArrowRight:U,ArrowUp:-U,
 
 function closePop(){pop.hidden=true;dz.setAttribute('aria-expanded','false')}
 dz.addEventListener('click',e=>{e.stopPropagation();const o=pop.hidden;pop.hidden=!o;dz.setAttribute('aria-expanded',String(o));if(o)pop.querySelector('[data-p][aria-checked=true]')?.focus()});
-pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s!==undefined){closePop();pick(+b.dataset.s);return}if(b.dataset.quiz){closePop();openQuiz();return}
+pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s!==undefined){closePop();pick(+b.dataset.s);return}if(b.dataset.quiz){closePop();openQuiz();return}if(b.dataset.favs){closePop();openFavs();return}
+ if(b.dataset.t==='fun'){funV=!funV;store.set('gr-fun',funV?'1':'0');b.setAttribute('aria-checked',funV);return}
  if(b.dataset.t==='exo'){exOnly=!exOnly;store.set('gr-exo',exOnly?'1':'0');b.setAttribute('aria-checked',exOnly);if(open!==null)show(open);return}
  if(b.dataset.t==='cb'){cb=!cb;pal=cb?1:0;store.set('gr-cb',cb?'1':'0');b.setAttribute('aria-checked',cb);paint();if(open!==null)show(open);if(quizOpen)renderQuiz();return}
  if(b.dataset.t==='night'){night=!night;store.set('gr-night',night?'1':'0');b.setAttribute('aria-checked',night);paint();return}});
@@ -634,7 +921,7 @@ pop.addEventListener('input',e=>{if(e.target.id!=='q')return;const q=norm(e.targ
  hits.sort((a,b)=>a.best-b.best||a.r-b.r);
  res.innerHTML=hits.slice(0,8).map(h=>{const s=segs[h.i],cur=s.w[k]||h.mw;return`<button data-s="${h.i}"><span class="sw" style="background:${PAL[pal].c[s.ci]};width:12px;height:12px"></span>${esc(cur)}${cur!==h.mw?`<small>${esc(h.mw)}</small>`:''}</button>`}).join('')||`<p>${esc(UI[lang].nores)}</p>`});
 pop.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'){const b=document.querySelector('#res button');if(b)b.click()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!pop.hidden){closePop();dz.focus()}else if(qVis())closeQuiz();else if(infoOn)setInfo(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!favl.hidden){closeFavs();return}if(e.key==='Escape'){if(!pop.hidden){closePop();dz.focus()}else if(qVis()){if(qfull)setFull(false);else closeQuiz()}else if(infoOn)setInfo(false)}});
 const zm=document.getElementById('zm'),zb=document.getElementById('zb');
 document.getElementById('lg').addEventListener('click',()=>{closePop();setLang(ORDER[(ORDER.indexOf(lang)+1)%3])});
 zm.addEventListener('click',()=>{const o=zb.hidden;zb.hidden=!o;zm.setAttribute('aria-expanded',String(o))});
@@ -648,26 +935,36 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
 
 /* ---------- quiz ---------- */
 const LN={sv:{sv:'svenska',en:'engelska',de:'tyska'},en:{sv:'Swedish',en:'English',de:'German'},de:{sv:'Schwedisch',en:'Englisch',de:'Deutsch'}};
-Object.assign(UI.sv,{write:'Skriv',check:'Kolla',give:'Visa svar',ph:'Ditt svar',synOk:'Rätt! I hjulet står:',almost:'Nästan rätt – det stavas:',ansIs:'Svaret är:',you:'Ditt svar:',quiz:'Quiz',mc:'Flerval',cards:'Kort',from:'Från',to:'Till',scope:'Urval',all:'Alla ord',next:'Nästa',flip:'Vänd',again:'Igen',knew:'Kunde det',right:'Rätt!',wrong:'Inte riktigt – rätt svar:',done:'Klart! Du har gått igenom alla ord.',restart:'Börja om',ask:x=>`Vad heter det på ${x}?`,score:(a,b)=>`${a} av ${b} rätt`});
-Object.assign(UI.en,{write:'Write',check:'Check',give:'Show answer',ph:'Your answer',synOk:'Correct! The wheel says:',almost:'Almost – it is spelled:',ansIs:'The answer is:',you:'Your answer:',quiz:'Quiz',mc:'Multiple choice',cards:'Cards',from:'From',to:'To',scope:'Words',all:'All words',next:'Next',flip:'Turn over',again:'Again',knew:'Got it',right:'Correct!',wrong:'Not quite – the answer is:',done:'Done! You have been through every word.',restart:'Start again',ask:x=>`What is it in ${x}?`,score:(a,b)=>`${a} of ${b} correct`});
-Object.assign(UI.de,{write:'Schreiben',check:'Prüfen',give:'Lösung zeigen',ph:'Deine Antwort',synOk:'Richtig! Im Rad steht:',almost:'Fast richtig – geschrieben:',ansIs:'Die Lösung ist:',you:'Deine Antwort:',quiz:'Quiz',mc:'Multiple Choice',cards:'Karten',from:'Von',to:'Nach',scope:'Auswahl',all:'Alle Wörter',next:'Weiter',flip:'Umdrehen',again:'Nochmal',knew:'Gewusst',right:'Richtig!',wrong:'Nicht ganz – richtig ist:',done:'Fertig! Du bist alle Wörter durchgegangen.',restart:'Neu starten',ask:x=>`Wie heißt das auf ${x}?`,score:(a,b)=>`${a} von ${b} richtig`});
+Object.assign(UI.sv,{write:'Skriv',check:'Kolla',give:'Visa svar',ph:'Ditt svar',synOk:'Rätt! I hjulet står:',almost:'Nästan rätt – det stavas:',ansIs:'Svaret är:',you:'Ditt svar:',quiz:'Quiz',mc:'Flerval',cards:'Kort',from:'Från',to:'Till',scope:'Urval',all:'Alla ord',next:'Nästa',flip:'Vänd',again:'Igen',knew:'Kunde det',right:'Rätt!',wrong:'Inte riktigt – rätt svar:',done:'Klart! Du har gått igenom alla ord.',restart:'Börja om',wrongOnly:'Öva bara fel ord',hint:'Ledtråd',auto:'Läs upp automatiskt',settings:'Inställningar',swipe:'← igen · kunde det →',mute:'Inget ljud? Kontrollera att enheten inte är på ljudlöst.',ask:x=>`Vad heter det på ${x}?`,score:(a,b)=>`${a} av ${b} rätt`});
+Object.assign(UI.en,{write:'Write',check:'Check',give:'Show answer',ph:'Your answer',synOk:'Correct! The wheel says:',almost:'Almost – it is spelled:',ansIs:'The answer is:',you:'Your answer:',quiz:'Quiz',mc:'Multiple choice',cards:'Cards',from:'From',to:'To',scope:'Words',all:'All words',next:'Next',flip:'Turn over',again:'Again',knew:'Got it',right:'Correct!',wrong:'Not quite – the answer is:',done:'Done! You have been through every word.',restart:'Start again',wrongOnly:'Practise mistakes only',hint:'Hint',auto:'Read aloud automatically',settings:'Settings',swipe:'← again · got it →',mute:'No sound? Check that your device isn’t on silent.',ask:x=>`What is it in ${x}?`,score:(a,b)=>`${a} of ${b} correct`});
+Object.assign(UI.de,{write:'Schreiben',check:'Prüfen',give:'Lösung zeigen',ph:'Deine Antwort',synOk:'Richtig! Im Rad steht:',almost:'Fast richtig – geschrieben:',ansIs:'Die Lösung ist:',you:'Deine Antwort:',quiz:'Quiz',mc:'Multiple Choice',cards:'Karten',from:'Von',to:'Nach',scope:'Auswahl',all:'Alle Wörter',next:'Weiter',flip:'Umdrehen',again:'Nochmal',knew:'Gewusst',right:'Richtig!',wrong:'Nicht ganz – richtig ist:',done:'Fertig! Du bist alle Wörter durchgegangen.',restart:'Neu starten',wrongOnly:'Nur falsche Wörter üben',hint:'Tipp',auto:'Automatisch vorlesen',settings:'Einstellungen',swipe:'← nochmal · gewusst →',mute:'Kein Ton? Prüfe, ob das Gerät auf lautlos steht.',ask:x=>`Wie heißt das auf ${x}?`,score:(a,b)=>`${a} von ${b} richtig`});
 let Q={mode:'mc',from:'de',to:'sv',scope:-1};try{Object.assign(Q,JSON.parse(store.get('gr-quiz')||'{}'))}catch(e){}
-let qmin=false,quizOpen=false,started=false,deck=[],cur=null,opts=[],ans=null,flipped=false,score={ok:0,n:0};
+let autoColl=true,qauto=store.get('gr-qau')==='1',total=0,wrong=new Set(),hint=false,setOpen=true,qfull=store.get('gr-qfull')==='1',qmin=false,quizOpen=false,started=false,deck=[],cur=null,opts=[],ans=null,flipped=false,score={ok:0,n:0};
 const qz=document.getElementById('quiz');
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const sayBtn=(w,l)=>canSay?`<button class="say" data-l="${l}" data-w="${esc(w)}" aria-label="${esc(UI[lang].say)}: ${esc(w)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`:'';
-function pool(){const f=L[Q.from],t=L[Q.to];return segs.map((s,i)=>i).filter(i=>{const s=segs[i];return s.r>1&&s.w[f]&&s.w[t]&&(Q.scope<0||s.ci===Q.scope)})}
-function newDeck(){started=true;deck=shuffle(pool());score={ok:0,n:0};nextQ()}
-function nextQ(){ans=null;flipped=false;cur=deck.length?deck.shift():null;
+function pool(){const f=L[Q.from],t=L[Q.to];return segs.map((s,i)=>i).filter(i=>{const s=segs[i];return s.r>1&&s.w[f]&&s.w[t]&&(Q.scope===-2?favs.has(s.w[0]):Q.scope<0||s.ci===Q.scope)})}
+function newDeck(list){started=true;autoColl=true;deck=list||shuffle(pool());total=deck.length;wrong=new Set();score={ok:0,n:0};nextQ()}
+function aSay(w,l){if(qauto&&w)say(w,l)}
+function ansWord(){return cur===null?'':segs[cur].w[L[Q.to]]}
+function nextQ(){if(autoColl&&score.n>0){setOpen=false;autoColl=false}ans=null;flipped=false;hint=false;cur=deck.length?deck.shift():null;
  if(cur!==null&&Q.mode==='mc'){const t=L[Q.to],s=segs[cur],cand=segs.map((x,i)=>i).filter(i=>i!==cur&&segs[i].r>1&&segs[i].w[t]&&segs[i].w[t]!==s.w[t]);
   const near=shuffle(cand.filter(i=>segs[i].ci===s.ci)),far=shuffle(cand.filter(i=>segs[i].ci!==s.ci));opts=shuffle([cur,...near.concat(far).slice(0,3)])}
- renderQuiz()}
+ renderQuiz();if(cur!==null)aSay(segs[cur].w[L[Q.from]],Q.from)}
+const IC_HP=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
+ IC_FS=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-min" d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/><path class="i-max" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`,
+ IC_SL=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>`,
+ IC_UP=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>`,
+ IC_BULB=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>`;
+function exOf(s){const e=EX[s.w[0]];return e?e[L[Q.to]]:null}
+function hintBtn(s){return exOf(s)&&!ans&&!flipped&&!hint?`<button class="qhb" id="qhb" aria-label="${esc(UI[lang].hint)}" title="${esc(UI[lang].hint)}">${IC_BULB}</button>`:''}
+function hintTxt(s){const e=exOf(s);if(!e)return'';const done=ans||flipped;if(!hint&&!done)return'';if(!hint&&done)return'';return`<p class="qhint" lang="${BCP[Q.to]}">${done?esc(e).replace(/\*([^*]+)\*/g,'<b>$1</b>'):esc(e).replace(/\*([^*]+)\*/g,'<span class="gap">___</span>')}</p>`}
 function renderQuiz(){const u=UI[lang],k=L[lang],langs=ORDER.map(l=>[l,CODE[l]]);
  const dd=(id,v,list)=>`<select id="${id}">${list.map(([val,lab])=>`<option value="${val}"${String(val)===String(v)?' selected':''}>${esc(lab)}</option>`).join('')}</select>`;
  let body='';
- if(cur===null)body=`<p class="qfb">${esc(u.done)}</p><div class="qact"><button id="qre" class="pri">${esc(u.restart)}</button></div>`;
+ if(cur===null)body=`<p class="qfb">${esc(u.done)}</p><div class="qact">${wrong.size?`<button id="qwr">${esc(u.wrongOnly)} (${wrong.size})</button>`:''}<button id="qre" class="pri">${esc(u.restart)}</button></div>`;
  else{const s=segs[cur],w=s.w[L[Q.from]],a=s.w[L[Q.to]];
-  body=`<p class="qask">${esc(u.ask(LN[lang][Q.to]))}</p><div class="qword"><span class="sw" style="background:${PAL[pal].c[s.ci]};width:12px;height:12px"></span>${esc(w)}${sayBtn(w,Q.from)}</div>`;
+  body=`<p class="qask">${esc(u.ask(LN[lang][Q.to]))}</p><div class="qword"><span class="sw" style="background:${PAL[pal].c[s.ci]};width:12px;height:12px"></span>${esc(w)}${sayBtn(w,Q.from)}${hintBtn(s)}<button class="qfav" id="qfv" aria-pressed="${favs.has(s.w[0])}" aria-label="${esc(favs.has(s.w[0])?u.unsave:u.save)}" title="${esc(favs.has(s.w[0])?u.unsave:u.save)}">${STAR}</button></div>${hintTxt(s)}`;
   if(Q.mode==='mc'){body+=`<div class="qopts">${opts.map(i=>{const t=segs[i].w[L[Q.to]],c=ans?(i===cur?'ok':i===ans.pick?'no':''):'';return`<button data-o="${i}" class="${c}"${ans?' disabled':''}>${esc(t)}${c==='ok'?' ✓':c==='no'?' ✗':''}</button>`}).join('')}</div>`;
    if(ans)body+=`<p class="qfb">${esc(ans.ok?u.right:u.wrong+' '+a)}${sayBtn(a,Q.to)}</p><div class="qact"><button id="qnx" class="pri">${esc(u.next)}</button></div>`}
   else if(Q.mode==='write'){
@@ -675,20 +972,22 @@ function renderQuiz(){const u=UI[lang],k=L[lang],langs=ORDER.map(l=>[l,CODE[l]])
     body+=`<form id="qw"><input id="qi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${BCP[Q.to]}" placeholder="${esc(u.ph)}" aria-label="${esc(u.ph)}">${ch.length?`<div class="chars">${ch.map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join('')}</div>`:''}<div class="qact"><button type="button" id="qgv">${esc(u.give)}</button><button type="submit" class="pri">${esc(u.check)}</button></div></form>`}
    else{const m={ok:u.right,syn:u.synOk+' '+a,almost:u.almost+' '+a,no:u.wrong+' '+a,give:u.ansIs+' '+a}[ans.k];
     body+=`<p class="qfb">${ans.ok?'✓ ':'✗ '}${esc(m)}${sayBtn(a,Q.to)}</p>${ans.val&&ans.k!=='ok'?`<p class="qyou">${esc(u.you)} ${esc(ans.val)}</p>`:''}<div class="qact"><button id="qnx" class="pri">${esc(u.next)}</button></div>`}}
-  else if(!flipped)body+=`<div class="qact"><button id="qfl" class="pri">${esc(u.flip)}</button></div>`;
-  else body+=`<div class="qans">${esc(a)}${sayBtn(a,Q.to)}</div><div class="qact"><button id="qag" class="big" aria-label="${esc(u.again)}" title="${esc(u.again)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button id="qok" class="pri big" aria-label="${esc(u.knew)}" title="${esc(u.knew)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`}
- qz.innerHTML=`<div class="top"><b>${esc(u.quiz)}</b><span class="qsc">${esc(u.score(score.ok,score.n))}</span><button id="qx" aria-label="${esc(u.x)}">×</button></div>
-<div class="qset"><div class="seg">${[['mc',u.mc],['cards',u.cards],['write',u.write]].map(([m,l])=>`<button data-m="${m}" aria-pressed="${Q.mode===m}">${esc(l)}</button>`).join('')}</div>
+  else if(!flipped)body=`<div class="qcard" id="qcd">${body}</div><div class="qact"><button id="qfl" class="pri">${esc(u.flip)}</button></div>`;
+  else body=`<div class="qcard flip" id="qcd">${body}<div class="qans">${esc(a)}${sayBtn(a,Q.to)}</div></div><p class="qsw">${esc(u.swipe)}</p><div class="qact"><button id="qag" class="big" aria-label="${esc(u.again)}" title="${esc(u.again)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button id="qok" class="pri big" aria-label="${esc(u.knew)}" title="${esc(u.knew)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`}
+ const prog=total?Math.max(0,Math.min(1,1-(deck.length+(cur!==null?1:0))/total)):0,sum=[{mc:u.mc,cards:u.cards,write:u.write}[Q.mode],CODE[Q.from]+' → '+CODE[Q.to],Q.scope===-2?'★ '+u.mine:Q.scope<0?u.all:CATS[Q.scope][k]].join(' · ');
+ qz.innerHTML=`<div class="qin"><div class="qpb" aria-hidden="true"><i style="width:${(prog*100).toFixed(1)}%"></i></div><div class="top"><b>${esc(u.quiz)}</b><span class="qsc">${esc(u.score(score.ok,score.n))}</span>${canSay?`<button id="qau" aria-label="${esc(u.auto)}" title="${esc(u.auto)}" aria-pressed="${qauto}">${IC_HP}</button>`:''}<button id="qfs" aria-label="${esc(u.fs)}" title="${esc(u.fs)}" aria-pressed="${qfull}">${IC_FS}</button><button id="qx" aria-label="${esc(u.x)}">×</button></div>
+${setOpen?`<div class="qset"><div class="seg">${[['mc',u.mc],['cards',u.cards],['write',u.write]].map(([m,l])=>`<button data-m="${m}" aria-pressed="${Q.mode===m}">${esc(l)}</button>`).join('')}</div>
 <label>${esc(u.from)} ${dd('qf',Q.from,langs)}</label><label>${esc(u.to)} ${dd('qt',Q.to,langs)}</label>
-<label>${esc(u.scope)} ${dd('qs',Q.scope,[[-1,u.all],...CATS.map((c,i)=>[i,c[k]])])}</label></div>${body}`;
+<label>${esc(u.scope)} ${dd('qs',Q.scope,[[-1,u.all],...(favs.size||Q.scope===-2?[[-2,'★ '+u.mine]]:[]),...CATS.map((c,i)=>[i,c[k]])])}</label>${started?`<button id="qst" class="qcl" aria-label="${esc(u.settings)}" aria-expanded="true">${IC_UP}</button>`:''}</div>`:`<button id="qst" class="qsum" aria-label="${esc(u.settings)}" aria-expanded="false">${IC_SL}<span>${esc(sum)}</span></button>`}<div class="qbody">${body}</div></div>`;
  const qi=document.getElementById('qi');if(qi)qi.focus({preventScroll:true});else document.getElementById('qnx')?.focus({preventScroll:true})}
 const qtab=document.getElementById('qtab'),stage=document.getElementById('stage');
 let heart=store.get('gr-heart')==='1';
 function setHeart(h){heart=h;store.set('gr-heart',h?'1':'0');document.getElementById('ttl').hidden=h;document.getElementById('heart').style.display=h?'block':'none';document.getElementById('ttb').setAttribute('aria-pressed',String(h))}
 document.getElementById('ttb').addEventListener('click',()=>setHeart(!heart));
 function qVis(){return quizOpen&&!qmin}
+function setFull(f){qfull=f;store.set('gr-qfull',f?'1':'0');qz.classList.toggle('full',f);const b=document.getElementById('qfs');if(b)b.setAttribute('aria-pressed',String(f))}
 function setMin(m){qmin=m;qtab.hidden=!(quizOpen&&m);stage.classList.toggle('qmin',quizOpen&&m);qz.hidden=!qVis()}
-function openQuiz(){quizOpen=true;setMin(false);card.hidden=true;open=null;if(!started)newDeck();else renderQuiz()}
+function openQuiz(){quizOpen=true;qz.classList.toggle('full',qfull);setMin(false);card.hidden=true;open=null;if(!started)newDeck();else renderQuiz()}
 function minQuiz(){setMin(true)}
 function closeQuiz(){quizOpen=false;setMin(false);if(infoOn&&sel!==null)show(sel)}
 qtab.addEventListener('click',openQuiz);
@@ -696,18 +995,88 @@ const saveQ=()=>store.set('gr-quiz',JSON.stringify(Q));
 qz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.classList.contains('say'))return say(b.dataset.w,b.dataset.l);
  if(b.id==='qx')return closeQuiz();
+ if(b.id==='qfs')return setFull(!qfull);
+ if(b.id==='qau'){qauto=!qauto;store.set('gr-qau',qauto?'1':'0');b.setAttribute('aria-pressed',String(qauto));if(qauto&&cur!==null)say(segs[cur].w[L[Q.from]],Q.from);return}
+ if(b.id==='qst'){setOpen=!setOpen;return renderQuiz()}
+ if(b.id==='qhb'){hint=true;return renderQuiz()}
+ if(b.id==='qfv'){const key=segs[cur].w[0];favs.has(key)?favs.delete(key):favs.add(key);saveFavs();if(open!==null)show(open);const on=favs.has(key);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?UI[lang].unsave:UI[lang].save);b.title=b.getAttribute('aria-label');return}
+ if(b.id==='qwr'){setOpen=false;return newDeck(shuffle([...wrong]))}
  if(b.dataset.ch){const qi=document.getElementById('qi'),p=qi.selectionStart??qi.value.length,q2=qi.selectionEnd??p;qi.value=qi.value.slice(0,p)+b.dataset.ch+qi.value.slice(q2);qi.focus();qi.setSelectionRange(p+1,p+1);return}
- if(b.id==='qgv'){ans={k:'give',val:document.getElementById('qi').value.trim(),ok:false};score.n++;pick(cur);return renderQuiz()}
+ if(b.id==='qgv'){ans={k:'give',val:document.getElementById('qi').value.trim(),ok:false};score.n++;wrong.add(cur);pick(cur);renderQuiz();return aSay(ansWord(),Q.to)}
  if(b.dataset.m){Q.mode=b.dataset.m;saveQ();return newDeck()}
- if(b.dataset.o!==undefined&&!ans){const i=+b.dataset.o;ans={pick:i,ok:i===cur};score.n++;if(ans.ok)score.ok++;pick(cur);return renderQuiz()}
+ if(b.dataset.o!==undefined&&!ans){const i=+b.dataset.o;ans={pick:i,ok:i===cur};score.n++;if(ans.ok)score.ok++;else wrong.add(cur);pick(cur);renderQuiz();return aSay(ansWord(),Q.to)}
  if(b.id==='qnx'||b.id==='qre')return b.id==='qre'?newDeck():nextQ();
- if(b.id==='qfl'){flipped=true;pick(cur);return renderQuiz()}
- if(b.id==='qag'){score.n++;deck.splice(Math.min(3,deck.length),0,cur);return nextQ()}
- if(b.id==='qok'){score.n++;score.ok++;return nextQ()}});
+ if(b.id==='qfl')return flip();
+ if(b.id==='qag')return cardAns(false);
+ if(b.id==='qok')return cardAns(true)});
+function flip(){flipped=true;pick(cur);renderQuiz();aSay(ansWord(),Q.to)}
+function cardAns(ok){score.n++;if(ok)score.ok++;else{wrong.add(cur);deck.splice(Math.min(3,deck.length),0,cur)}nextQ()}
+{let sx=null,sy=0,dx=0,el=null,pid=null;
+ qz.addEventListener('pointerdown',e=>{const c=e.target.closest('#qcd');if(!c||e.target.closest('button'))return;el=c;sx=e.clientX;sy=e.clientY;dx=0;pid=e.pointerId});
+ qz.addEventListener('pointermove',e=>{if(el===null||e.pointerId!==pid)return;dx=e.clientX-sx;if(!flipped)return;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-sy)){el.style.transition='none';el.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`;el.dataset.dir=dx>40?'ok':dx<-40?'no':''}});
+ const end=e=>{if(el===null||e.pointerId!==pid)return;const c=el;el=null;
+  if(!flipped){if(Math.abs(dx)<10)flip();return}
+  if(Math.abs(dx)>90){const ok=dx>0;c.style.transition='transform .2s ease-out,opacity .2s';c.style.transform=`translateX(${ok?'120%':'-120%'}) rotate(${ok?8:-8}deg)`;c.style.opacity='0';setTimeout(()=>cardAns(ok),180)}
+  else{c.style.transition='transform .2s';c.style.transform='';c.dataset.dir=''}};
+ qz.addEventListener('pointerup',end);qz.addEventListener('pointercancel',end)}
+/* ---------- easter eggs ---------- */
+let eggHist=[],eggLast=null,eggCool=0;
+function egg(r){const t=performance.now();if(fortuneOn){eggLast=r;eggHist=[];return}if(eggLast!==null){const d=Math.abs(r-eggLast);if(d<90)eggHist.push([t,d])}eggLast=r;
+ while(eggHist.length&&t-eggHist[0][0]>2000)eggHist.shift();
+ if(t>eggCool&&eggHist.reduce((a,x)=>a+x[1],0)>1440){eggCool=t+12000;eggHist=[];
+  toast('🌀 '+UI[lang].dizzy);if(!matchMedia('(prefers-reduced-motion:reduce)').matches){svg.classList.remove('dizzy');void svg.getBoundingClientRect();svg.classList.add('dizzy');setTimeout(()=>svg.classList.remove('dizzy'),2500)}}}
+/* long-press a speaker with fun voices on: sing */
+{let t=0,b=null,fired=false;
+ document.addEventListener('pointerdown',e=>{const x=e.target.closest('.say');if(!x||!funV||!canSay)return;b=x;fired=false;clearTimeout(t);t=setTimeout(()=>{fired=true;sing(b.dataset.w)},550)},true);
+ const cl=()=>{clearTimeout(t)};document.addEventListener('pointerup',cl,true);document.addEventListener('pointercancel',cl,true);
+ document.addEventListener('click',e=>{if(fired&&e.target.closest('.say')){e.stopPropagation();e.preventDefault();fired=false}},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('.say')&&funV)e.preventDefault()},true)}
+function sing(w){if(!VS.length)loadV();const v=['Good News','Cellos','Bells','Organ','Bad News'].map(n=>VS.find(v=>v.name.startsWith(n))).find(Boolean);
+ if(!v){toast(UI[lang].nosing);return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}catch(e){}}
+/* ---------- saved words ---------- */
+const favl=document.getElementById('favl');let favUndo=new Set();
+function openFavs(){favUndo=new Set();renderFavs();favl.hidden=false;document.getElementById('flx')?.focus({preventScroll:true})}
+function closeFavs(){stopRead();favl.hidden=true;favUndo=new Set()}
+let fsort=store.get('gr-fsort')||'wheel',reading=null;
+function favList(){const k=L[lang],all=segs.map((s,i)=>i).filter(i=>(favs.has(segs[i].w[0])||favUndo.has(segs[i].w[0])));
+ if(fsort==='az')return all.sort((a,b)=>(segs[a].w[k]||segs[a].w[0]).localeCompare(segs[b].w[k]||segs[b].w[0],BCP[lang]));
+ if(fsort==='new'){const ord=[...favs,...favUndo];return all.sort((a,b)=>ord.lastIndexOf(segs[b].w[0])-ord.lastIndexOf(segs[a].w[0]))}
+ return all.sort((a,b)=>segs[a].c-segs[b].c||segs[a].r-segs[b].r)}
+function renderFavs(){const u=UI[lang],k=L[lang],list=favList();
+ const oth=s=>ORDER.filter(l=>l!==lang&&s.w[L[l]]).map(l=>s.w[L[l]]).join(' · ');
+ favl.innerHTML=`<div class="fin"><div class="top"><b>${esc(u.favs)}</b><span class="n">${favs.size}</span><button id="flx" aria-label="${esc(u.x)}">×</button></div>
+ ${list.length?`<div class="fbar"><div class="seg">${[['wheel',u.sWheel],['az',u.sAz],['new',u.sNew]].map(([m,l])=>`<button data-fs="${m}" aria-pressed="${fsort===m}">${esc(l)}</button>`).join('')}</div>${canSay?`<button id="fra" aria-pressed="${!!reading}">${reading?IC_STOP:IC_PLAY}${esc(reading?u.stopRead:u.readAll)}</button>`:''}</div>
+ <ul>${list.map(i=>{const s=segs[i],on=favs.has(s.w[0]);return`<li${reading&&reading.cur===i?' class="rd"':''}><button class="fw" data-i="${i}"><span class="sw" style="background:${PAL[pal].c[s.ci]};width:12px;height:12px"></span><b>${esc(s.w[k]||s.w[0])}</b><small>${esc(oth(s))}</small></button><button class="unf${on?'':' off'}" data-k="${esc(s.w[0])}" aria-pressed="${on}" aria-label="${esc(on?u.unsave:u.save)}">${STAR}</button></li>`}).join('')}</ul>${favs.size>=2?`<div class="fact"><button id="flq" class="pri">${esc(u.favQuiz)}</button></div>`:''}`:`<p class="empty">${esc(u.favEmpty)}</p>`}</div>`}
+const IC_PLAY='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',IC_STOP='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+function stopRead(){if(!reading)return;clearTimeout(reading.t);reading=null;try{speechSynthesis.cancel()}catch(e){}if(!favl.hidden)renderFavs()}
+function readAll(){const l=lang,q=favList().filter(i=>favs.has(segs[i].w[0])&&segs[i].w[L[l]]);if(!q.length)return;reading={q,n:0,cur:null,t:0};
+ const next=()=>{if(!reading)return;if(reading.n>=reading.q.length){stopRead();return}const i=reading.q[reading.n++];reading.cur=i;renderFavs();
+  favl.querySelector('li.rd')?.scrollIntoView({block:'nearest',behavior:'smooth'});
+  let done=false;const go=()=>{if(done||!reading)return;done=true;clearTimeout(reading.t);reading.t=setTimeout(next,900)};
+  try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(segs[i].w[L[l]]);u.lang=BCP[l];const v=pickV(l);if(v)u.voice=v;u.rate=.9;u.onend=go;u.onerror=go;speechSynthesis.speak(u)}catch(e){}
+  reading.t=setTimeout(go,4000)};
+ next()}
+const STAR=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>`;
+favl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='flx')return closeFavs();
+ if(b.dataset.fs){fsort=b.dataset.fs;store.set('gr-fsort',fsort);return renderFavs()}
+ if(b.id==='fra'){if(reading)stopRead();else readAll();return}
+ if(b.classList.contains('unf')){const key=b.dataset.k;if(favs.has(key)){favs.delete(key);favUndo.add(key)}else favs.add(key);saveFavs();renderFavs();if(open!==null)show(open);return}
+ if(b.id==='flq'){closeFavs();Q.scope=-2;saveQ();setOpen=true;openQuiz();newDeck();return}
+ if(b.dataset.i!==undefined&&b.classList.contains('fw')){const i=+b.dataset.i;closeFavs();if(qVis())setMin(true);if(!infoOn)setInfo(true);pick(i)}});
+/* swipe the info card to the neighbouring word */
+{let sx=null,sy=0,pid=null;
+ card.addEventListener('pointerdown',e=>{if(e.target.closest('button')||open===null)return;sx=e.clientX;sy=e.clientY;pid=e.pointerId});
+ const up=e=>{if(sx===null||e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)<50||Math.abs(dx)<1.5*Math.abs(dy))return;const s=segs[open],ring=segs.map((x,i)=>i).filter(i=>segs[i].r===s.r).sort((a,b)=>segs[a].c-segs[b].c),p=ring.indexOf(open),n=ring[(p+(dx<0?1:-1)+ring.length)%ring.length];
+  card.classList.remove('swl','swr');void card.offsetWidth;card.classList.add(dx<0?'swl':'swr');exView=null;pick(n)};
+ card.addEventListener('pointerup',up);card.addEventListener('pointercancel',()=>{sx=null});
+ card.addEventListener('animationend',()=>card.classList.remove('swl','swr'))}
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 function grade(v){const s=segs[cur],t=L[Q.to],a=s.w[t].toLowerCase(),x=v.trim().toLowerCase().replace(/\s+/g,' '),syn=((SYN[s.w[0]]||[])[t]||[]).map(y=>y.replace(/ \(.*\)$/,'').toLowerCase());
  if(x===a)return'ok';if(syn.includes(x))return'syn';if(norm(x)===norm(a)||(a.length>=5&&lev(x,a)<=1))return'almost';return'no'}
-qz.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('qi').value;if(!v.trim())return;const k=grade(v);ans={k,val:v.trim(),ok:k!=='no'};score.n++;if(ans.ok)score.ok++;pick(cur);renderQuiz()});
+qz.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('qi').value;if(!v.trim())return;const k=grade(v);ans={k,val:v.trim(),ok:k!=='no'};score.n++;if(ans.ok)score.ok++;else wrong.add(cur);pick(cur);renderQuiz();aSay(ansWord(),Q.to)});
 qz.addEventListener('pointerdown',e=>{if(e.target.closest('[data-ch]'))e.preventDefault()});
 qz.addEventListener('change',e=>{const t=e.target;
  if(t.id==='qf'){if(t.value===Q.to)Q.to=Q.from;Q.from=t.value}
