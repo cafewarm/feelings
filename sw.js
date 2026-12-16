@@ -1,5 +1,5 @@
 // Version bei jeder Änderung an index.html erhöhen → Nutzer sehen „Neue Version – neu laden“.
-const VERSION = 'v14';
+const VERSION = 'v15';
 const CACHE = 'gefuehlsrad-' + VERSION;
 const CORE = ['./', './index.html', './manifest.json', './icon.svg'];
 
