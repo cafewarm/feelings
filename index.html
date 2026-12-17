@@ -95,7 +95,7 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #quiz[hidden]{display:none}
 #qtab{position:fixed;right:64px;top:calc(10px + env(safe-area-inset-top));z-index:4;height:44px;padding:0;width:44px;display:grid;place-items:center;background:var(--pop);box-shadow:0 2px 8px rgb(0 0 0/.08)}
 #qtab[hidden]{display:none}
-#stage.qmin #card{bottom:calc(124px + env(safe-area-inset-bottom))}
+#stage
 #quiz .top{display:flex;align-items:center;gap:10px}
 .qsc{color:var(--mut);font-size:14px;margin-left:auto}
 #qfs,#qx{min-height:36px;min-width:36px;padding:0;font-size:18px}
@@ -180,7 +180,7 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 .big{width:64px;padding:0;display:grid;place-items:center}
 .pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .qbtn{font-weight:600}
-#card{position:absolute;left:12px;bottom:calc(68px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 82px));max-height:62%;z-index:2;overflow:auto;background:var(--pop);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;box-shadow:0 10px 30px rgb(0 0 0/.16)}
+#card{position:absolute;left:12px;right:12px;margin:0 auto;bottom:calc(68px + env(safe-area-inset-bottom));width:auto;max-width:640px;max-height:62%;z-index:2;overflow:auto;background:var(--pop);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;box-shadow:0 10px 30px rgb(0 0 0/.16)}
 #card[hidden]{display:none}
 #card .top{display:flex;align-items:center;gap:10px;justify-content:space-between}
 #path{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
@@ -272,7 +272,7 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 <div id="quiz" hidden aria-live="polite"></div>
 <div id="toast" role="status" hidden></div>
 <div id="favl" hidden role="dialog" aria-modal="true"></div>
-<button id="qtab" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></button>
+<button id="qtab" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.604 7.197l7.138-3.109a.96.96 0 0 1 1.27.527l4.924 11.902a1 1 0 0 1-.514 1.304l-7.137 3.109a.96.96 0 0 1-1.271-.527L3.09 8.5a1 1 0 0 1 .514-1.304z"/><path d="M15 4h1a1 1 0 0 1 1 1v3.5"/><path d="M20 6c.264.112.52.217.768.315a1 1 0 0 1 .53 1.311L19 13"/></svg></button>
 <div id="card" hidden aria-live="polite">
 <div class="top"><button id="bk" hidden aria-label="Zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div id="path"><span id="chip"></span><span id="crumb"></span></div><button id="fav" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></button><button id="one" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-min" d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/><path class="i-max" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
 <div class="cbody"><dl id="tr"></dl><button id="exgo" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
@@ -823,7 +823,7 @@ function paint(){const p=PAL[pal];document.documentElement.toggleAttribute('data
  pop.querySelectorAll('button[data-p]').forEach((b,i)=>b.setAttribute('aria-checked',i===pal))}
 const swatch=p=>`conic-gradient(${p.c.map((c,j)=>`${c} ${j*45}deg ${(j+1)*45}deg`).join(',')})`;
 function words(){const k=L[lang];for(const o of labels){const w=o.s.w[k];o.t.textContent=w;if(w&&INFO[o.s.w[0]]){const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.textContent=' ⓘ';ts.setAttribute('font-size','.75em');ts.setAttribute('fill-opacity','.55');o.t.appendChild(ts)}}}
-function menu(){const u=UI[lang];pop.innerHTML=`<input id="q" type="search" autocomplete="off" placeholder="${esc(u.q)}" aria-label="${esc(u.q)}"><div id="res"></div><button class="qbtn" data-quiz="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>${esc(u.quiz)}</button><button class="qbtn" data-favs="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>${esc(u.favs)}${favs.size?` <span class="cnt">${favs.size}</span>`:''}</button><hr><button class="tg" role="menuitemcheckbox" data-t="exo" aria-checked="${exOnly}">${esc(u.exo)}<i></i></button>${canSay?`<button class="tg" role="menuitemcheckbox" data-t="fun" aria-checked="${funV}">${esc(u.fun)}<i></i></button>`:''}<button class="tg" role="menuitemcheckbox" data-t="cb" aria-checked="${cb}">${esc(u.cb)}<i></i></button><button class="tg" role="menuitemcheckbox" data-t="night" aria-checked="${night}">${esc(u.night)}<i></i></button><div class="lic"><button class="licb" aria-expanded="false" aria-controls="licx" aria-label="Lizenz">©</button><div class="licx" id="licx"><div>© cafewarm · Code: <a href="https://github.com/cafewarm/feelings/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · ${esc(u.content)}: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br><a href="https://github.com/cafewarm/feelings" target="_blank" rel="noopener">GitHub</a></div></div></div>`}
+function menu(){const u=UI[lang];pop.innerHTML=`<input id="q" type="search" autocomplete="off" placeholder="${esc(u.q)}" aria-label="${esc(u.q)}"><div id="res"></div><button class="qbtn" data-quiz="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.604 7.197l7.138-3.109a.96.96 0 0 1 1.27.527l4.924 11.902a1 1 0 0 1-.514 1.304l-7.137 3.109a.96.96 0 0 1-1.271-.527L3.09 8.5a1 1 0 0 1 .514-1.304z"/><path d="M15 4h1a1 1 0 0 1 1 1v3.5"/><path d="M20 6c.264.112.52.217.768.315a1 1 0 0 1 .53 1.311L19 13"/></svg>${esc(u.quiz)}</button><button class="qbtn" data-favs="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>${esc(u.favs)}${favs.size?` <span class="cnt">${favs.size}</span>`:''}</button><hr><button class="tg" role="menuitemcheckbox" data-t="exo" aria-checked="${exOnly}">${esc(u.exo)}<i></i></button>${canSay?`<button class="tg" role="menuitemcheckbox" data-t="fun" aria-checked="${funV}">${esc(u.fun)}<i></i></button>`:''}<button class="tg" role="menuitemcheckbox" data-t="cb" aria-checked="${cb}">${esc(u.cb)}<i></i></button><button class="tg" role="menuitemcheckbox" data-t="night" aria-checked="${night}">${esc(u.night)}<i></i></button><div class="lic"><button class="licb" aria-expanded="false" aria-controls="licx" aria-label="Lizenz">©</button><div class="licx" id="licx"><div>© cafewarm · Code: <a href="https://github.com/cafewarm/feelings/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · ${esc(u.content)}: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br><a href="https://github.com/cafewarm/feelings" target="_blank" rel="noopener">GitHub</a></div></div></div>`}
 function setLang(l){lang=l;if(typeof favl!=='undefined'&&!favl.hidden)setTimeout(renderFavs);store.set('gr-lang',l);document.documentElement.lang=l;const u=UI[l];
  document.getElementById('ttl').textContent=u.t;document.title=u.t;svg.setAttribute('aria-label',u.t);
  dz.setAttribute('aria-label',u.d);dz.title=u.d;pop.setAttribute('aria-label',u.pal);
@@ -887,7 +887,7 @@ new MutationObserver(()=>ib.setAttribute('aria-pressed',String(!card.hidden))).o
 
 let raf=null;
 const dbg=/[?&]debug/.test(location.search)?document.body.appendChild(Object.assign(document.createElement('div'),{style:'position:fixed;left:8px;bottom:8px;z-index:9;font:12px/1.3 monospace;background:#000c;color:#fff;padding:6px 8px;border-radius:8px'})):null;
-if(dbg){dbg.textContent='v18 · debug';const vl=()=>{try{const V=speechSynthesis.getVoices();dbg.style.maxHeight='60vh';dbg.style.overflow='auto';dbg.style.whiteSpace='pre';dbg.textContent='v18 · '+V.length+' voices\n'+V.filter(v=>/^(de|sv|en)/i.test(v.lang)).map(v=>v.lang+' | '+v.name+' | '+v.voiceURI).join('\n')}catch(e){}};setTimeout(vl,800);try{speechSynthesis.addEventListener('voiceschanged',vl)}catch(e){}}
+if(dbg){dbg.textContent='v19 · debug';const vl=()=>{try{const V=speechSynthesis.getVoices();dbg.style.maxHeight='60vh';dbg.style.overflow='auto';dbg.style.whiteSpace='pre';dbg.textContent='v19 · '+V.length+' voices\n'+V.filter(v=>/^(de|sv|en)/i.test(v.lang)).map(v=>v.lang+' | '+v.name+' | '+v.voiceURI).join('\n')}catch(e){}};setTimeout(vl,800);try{speechSynthesis.addEventListener('voiceschanged',vl)}catch(e){}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
 function turnTo(target,D=420){stop();const from=rot,t0=performance.now();if(reduce)D=1;
  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;rot=from+(target-from)*e;draw();raf=k<1?requestAnimationFrame(step):null};raf=requestAnimationFrame(step)}
@@ -919,7 +919,7 @@ function end(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);svg.clas
  if(pts.size===0&&st){const quick=performance.now()-st.t<500;
   if(st.far<6&&quick){const el=st.el;if(el.id==='ctr')setLang(ORDER[(ORDER.indexOf(lang)+1)%3]);else if(el.dataset&&el.dataset.i!==undefined)pick(+el.dataset.i)}
   else{const now=performance.now();vel=0;if(smp.length>1){const s0=smp[0];vel=Math.max(-2.5,Math.min(2.5,(rot-s0.r)/Math.max(16,lt-s0.t)))}
-   if(dbg)dbg.textContent=`v18 · ${e.type}/${e.pointerType} · gap ${Math.round(now-lt)}ms · n ${smp.length} · v ${vel.toFixed(3)} · rm ${reduce?1:0}`;
+   if(dbg)dbg.textContent=`v19 · ${e.type}/${e.pointerType} · gap ${Math.round(now-lt)}ms · n ${smp.length} · v ${vel.toFixed(3)} · rm ${reduce?1:0}`;
    if(now-lt<250&&smp.length>1&&Math.abs(vel)>.01){eggFling(Math.abs(vel),now);let tp=now;const spin=t=>{const dt=Math.min(50,Math.max(0,t-tp));tp=t;rot+=vel*dt;vel*=Math.pow(.965,dt/16);draw();if(Math.abs(vel)>.012)raf=requestAnimationFrame(spin);else{raf=null;snap()}};raf=requestAnimationFrame(spin)}
    else snap()}
   st=null}}
@@ -935,8 +935,9 @@ svg.addEventListener('keydown',e=>{const m={ArrowDown:U,ArrowRight:U,ArrowUp:-U,
  else if(e.key==='Enter'||e.key==='i'){setInfo(!infoOn)}});
 
 let guard=null;
-function guardOn(){if(guard)return;guard={q:typeof quizOpen!=='undefined'&&quizOpen&&!qmin&&!qz.classList.contains('full'),c:!card.hidden};if(guard.q)qz.classList.add('aside');if(guard.c)card.classList.add('aside')}
-function guardOff(){if(!guard||!pop.hidden||!zb.hidden)return;guard=null;qz.classList.remove('aside');card.classList.remove('aside')}
+function syncTab(){qtab.hidden=!(quizOpen&&qmin)||!pop.hidden}
+function guardOn(){qtab.hidden=true;if(guard)return;guard={q:typeof quizOpen!=='undefined'&&quizOpen&&!qmin&&!qz.classList.contains('full'),c:!card.hidden};if(guard.q)qz.classList.add('aside');if(guard.c)card.classList.add('aside')}
+function guardOff(){if(pop.hidden)syncTab();if(!guard||!pop.hidden||!zb.hidden)return;guard=null;qz.classList.remove('aside');card.classList.remove('aside')}
 function guardClose(){if(!pop.hidden)closePop();if(!zb.hidden){zb.hidden=true;zm.setAttribute('aria-expanded','false');guardOff()}}
 function closePop(){pop.hidden=true;dz.setAttribute('aria-expanded','false');guardOff()}
 dz.addEventListener('click',e=>{e.stopPropagation();const o=pop.hidden;if(o)guardOn();pop.hidden=!o;dz.setAttribute('aria-expanded',String(o));if(!o)guardOff();if(o)pop.querySelector('[data-p][aria-checked=true]')?.focus()});
@@ -1017,7 +1018,7 @@ function setHeart(h){heart=h;store.set('gr-heart',h?'1':'0');document.getElement
 document.getElementById('ttb').addEventListener('click',()=>setHeart(!heart));
 function qVis(){return quizOpen&&!qmin}
 function setFull(f){qfull=f;store.set('gr-qfull',f?'1':'0');qz.classList.toggle('full',f);moveWheel();const b=document.getElementById('qfs');if(b)b.setAttribute('aria-pressed',String(f))}
-function setMin(m){if(qmin&&!m)qFromTab=true;qmin=m;qtab.hidden=!(quizOpen&&m);stage.classList.toggle('qmin',quizOpen&&m);qShow(qVis())}
+function setMin(m){if(qmin&&!m)qFromTab=true;qmin=m;qtab.hidden=!(quizOpen&&m)||!pop.hidden;stage.classList.toggle('qmin',quizOpen&&m);qShow(qVis())}
 function flyKF(el,t){const r=el.getBoundingClientRect(),b=t.getBoundingClientRect();return `translate(${(b.left+b.width/2-r.left-r.width/2).toFixed(0)}px,${(b.top+b.height/2-r.top-r.height/2).toFixed(0)}px) scale(${Math.max(.06,b.width/r.width).toFixed(3)})`}
 function flyTo(el,t,done){if(reduce||!el.animate||el.hidden){done&&done();return}const a=el.animate([{transform:'none',opacity:1},{transform:flyKF(el,t),opacity:0}],{duration:300,easing:'cubic-bezier(.5,0,.75,0)'});a.onfinish=()=>{done&&done()}}
 function flyFrom(el,t){if(reduce||!el.animate||el.hidden)return;el.animate([{transform:flyKF(el,t),opacity:0},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1)'})}
