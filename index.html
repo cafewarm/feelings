@@ -50,6 +50,8 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #pop button:hover{background:var(--btn)}
 #pop button[aria-checked=true]{background:var(--btn);font-weight:700}
 #pop .lic{margin:4px 10px 2px;font-size:12px;line-height:1.5;color:var(--mut)}
+#pop .licr{display:flex;gap:2px}
+#pop .hlpb{min-height:28px;min-width:28px;padding:0;border:1.3px solid currentColor;border-radius:50%;background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:700;width:20px;height:20px;min-width:0;min-height:0;margin:4px}
 #pop .licb{min-height:28px;min-width:28px;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:15px;display:grid;place-items:center}
 #pop .licx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
 #pop .licx>div{overflow:hidden;opacity:0;transition:opacity .25s}
@@ -205,6 +207,17 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #quiz,#card{transition:transform .38s cubic-bezier(.3,.8,.3,1),height .3s ease}
 #quiz.aside,#card.aside{transform:translateX(calc(-100% + 64px)) scale(.92);cursor:pointer}
 #quiz.aside>*,#card.aside>*{pointer-events:none;opacity:.4;transition:opacity .3s}
+#help{position:fixed;inset:0;z-index:16;background:var(--bg);color:var(--ink);overflow:auto;padding:calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+#help[hidden]{display:none}
+#help .fin{max-width:620px;margin:0 auto}
+#help .top{display:flex;align-items:center;gap:10px;position:sticky;top:-14px;background:var(--bg);padding:6px 0;z-index:1}
+#help .top b{font-size:20px;margin-right:auto}
+#hlx{min-height:36px;min-width:36px;padding:0;font-size:18px}
+#help h3{font-size:16px;margin:22px 0 6px;display:flex;align-items:center;gap:10px}
+#help h3::before{content:'';width:4px;height:1em;border-radius:2px;background:var(--c,var(--mut))}
+#help ul{margin:0;padding:0 0 0 14px;list-style:none}
+#help li{margin:0 0 8px;line-height:1.5;color:var(--ink);position:relative}
+#help li::before{content:'–';position:absolute;left:-14px;color:var(--mut)}
 #favl{position:fixed;inset:0;z-index:16;background:var(--bg);color:var(--ink);overflow:auto;padding:calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
 #favl[hidden]{display:none}
 #favl .fin{max-width:600px;margin:0 auto}
@@ -272,6 +285,7 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 <div id="quiz" hidden aria-live="polite"></div>
 <div id="toast" role="status" hidden></div>
 <div id="favl" hidden role="dialog" aria-modal="true"></div>
+<div id="help" hidden role="dialog" aria-modal="true"></div>
 <button id="qtab" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.604 7.197l7.138-3.109a.96.96 0 0 1 1.27.527l4.924 11.902a1 1 0 0 1-.514 1.304l-7.137 3.109a.96.96 0 0 1-1.271-.527L3.09 8.5a1 1 0 0 1 .514-1.304z"/><path d="M15 4h1a1 1 0 0 1 1 1v3.5"/><path d="M20 6c.264.112.52.217.768.315a1 1 0 0 1 .53 1.311L19 13"/></svg></button>
 <div id="card" hidden aria-live="polite">
 <div class="top"><button id="bk" hidden aria-label="Zurück"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div id="path"><span id="chip"></span><span id="crumb"></span></div><button id="fav" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></button><button id="one" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-min" d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/><path class="i-max" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
@@ -823,8 +837,8 @@ function paint(){const p=PAL[pal];document.documentElement.toggleAttribute('data
  pop.querySelectorAll('button[data-p]').forEach((b,i)=>b.setAttribute('aria-checked',i===pal))}
 const swatch=p=>`conic-gradient(${p.c.map((c,j)=>`${c} ${j*45}deg ${(j+1)*45}deg`).join(',')})`;
 function words(){const k=L[lang];for(const o of labels){const w=o.s.w[k];o.t.textContent=w;if(w&&INFO[o.s.w[0]]){const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.textContent=' ⓘ';ts.setAttribute('font-size','.75em');ts.setAttribute('fill-opacity','.55');o.t.appendChild(ts)}}}
-function menu(){const u=UI[lang];pop.innerHTML=`<input id="q" type="search" autocomplete="off" placeholder="${esc(u.q)}" aria-label="${esc(u.q)}"><div id="res"></div><button class="qbtn" data-quiz="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.604 7.197l7.138-3.109a.96.96 0 0 1 1.27.527l4.924 11.902a1 1 0 0 1-.514 1.304l-7.137 3.109a.96.96 0 0 1-1.271-.527L3.09 8.5a1 1 0 0 1 .514-1.304z"/><path d="M15 4h1a1 1 0 0 1 1 1v3.5"/><path d="M20 6c.264.112.52.217.768.315a1 1 0 0 1 .53 1.311L19 13"/></svg>${esc(u.quiz)}</button><button class="qbtn" data-favs="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>${esc(u.favs)}${favs.size?` <span class="cnt">${favs.size}</span>`:''}</button><hr><button class="tg" role="menuitemcheckbox" data-t="exo" aria-checked="${exOnly}">${esc(u.exo)}<i></i></button>${canSay?`<button class="tg" role="menuitemcheckbox" data-t="fun" aria-checked="${funV}">${esc(u.fun)}<i></i></button>`:''}<button class="tg" role="menuitemcheckbox" data-t="cb" aria-checked="${cb}">${esc(u.cb)}<i></i></button><button class="tg" role="menuitemcheckbox" data-t="night" aria-checked="${night}">${esc(u.night)}<i></i></button><div class="lic"><button class="licb" aria-expanded="false" aria-controls="licx" aria-label="Lizenz">©</button><div class="licx" id="licx"><div>© cafewarm · Code: <a href="https://github.com/cafewarm/feelings/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · ${esc(u.content)}: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br><a href="https://github.com/cafewarm/feelings" target="_blank" rel="noopener">GitHub</a></div></div></div>`}
-function setLang(l){lang=l;if(typeof favl!=='undefined'&&!favl.hidden)setTimeout(renderFavs);store.set('gr-lang',l);document.documentElement.lang=l;const u=UI[l];
+function menu(){const u=UI[lang];pop.innerHTML=`<input id="q" type="search" autocomplete="off" placeholder="${esc(u.q)}" aria-label="${esc(u.q)}"><div id="res"></div><button class="qbtn" data-quiz="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.604 7.197l7.138-3.109a.96.96 0 0 1 1.27.527l4.924 11.902a1 1 0 0 1-.514 1.304l-7.137 3.109a.96.96 0 0 1-1.271-.527L3.09 8.5a1 1 0 0 1 .514-1.304z"/><path d="M15 4h1a1 1 0 0 1 1 1v3.5"/><path d="M20 6c.264.112.52.217.768.315a1 1 0 0 1 .53 1.311L19 13"/></svg>${esc(u.quiz)}</button><button class="qbtn" data-favs="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>${esc(u.favs)}${favs.size?` <span class="cnt">${favs.size}</span>`:''}</button><hr><button class="tg" role="menuitemcheckbox" data-t="exo" aria-checked="${exOnly}">${esc(u.exo)}<i></i></button>${canSay?`<button class="tg" role="menuitemcheckbox" data-t="fun" aria-checked="${funV}">${esc(u.fun)}<i></i></button>`:''}<button class="tg" role="menuitemcheckbox" data-t="cb" aria-checked="${cb}">${esc(u.cb)}<i></i></button><button class="tg" role="menuitemcheckbox" data-t="night" aria-checked="${night}">${esc(u.night)}<i></i></button><div class="lic"><div class="licr"><button class="licb" aria-expanded="false" aria-controls="licx" aria-label="Lizenz">©</button><button class="hlpb" aria-label="${esc(HELP[lang].t)}" title="${esc(HELP[lang].t)}">?</button></div><div class="licx" id="licx"><div>© cafewarm · Code: <a href="https://github.com/cafewarm/feelings/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · ${esc(u.content)}: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br><a href="https://github.com/cafewarm/feelings" target="_blank" rel="noopener">GitHub</a></div></div></div>`}
+function setLang(l){lang=l;if(typeof helpEl!=='undefined'&&!helpEl.hidden)setTimeout(renderHelp);if(typeof favl!=='undefined'&&!favl.hidden)setTimeout(renderFavs);store.set('gr-lang',l);document.documentElement.lang=l;const u=UI[l];
  document.getElementById('ttl').textContent=u.t;document.title=u.t;svg.setAttribute('aria-label',u.t);
  dz.setAttribute('aria-label',u.d);dz.title=u.d;pop.setAttribute('aria-label',u.pal);
  for(const k of ['zi','zo','zr','zm','lg','ib'])document.getElementById(k).setAttribute('aria-label',u[k]);
@@ -887,7 +901,7 @@ new MutationObserver(()=>ib.setAttribute('aria-pressed',String(!card.hidden))).o
 
 let raf=null;
 const dbg=/[?&]debug/.test(location.search)?document.body.appendChild(Object.assign(document.createElement('div'),{style:'position:fixed;left:8px;bottom:8px;z-index:9;font:12px/1.3 monospace;background:#000c;color:#fff;padding:6px 8px;border-radius:8px'})):null;
-if(dbg){dbg.textContent='v19 · debug';const vl=()=>{try{const V=speechSynthesis.getVoices();dbg.style.maxHeight='60vh';dbg.style.overflow='auto';dbg.style.whiteSpace='pre';dbg.textContent='v19 · '+V.length+' voices\n'+V.filter(v=>/^(de|sv|en)/i.test(v.lang)).map(v=>v.lang+' | '+v.name+' | '+v.voiceURI).join('\n')}catch(e){}};setTimeout(vl,800);try{speechSynthesis.addEventListener('voiceschanged',vl)}catch(e){}}
+if(dbg){dbg.textContent='v20 · debug';const vl=()=>{try{const V=speechSynthesis.getVoices();dbg.style.maxHeight='60vh';dbg.style.overflow='auto';dbg.style.whiteSpace='pre';dbg.textContent='v20 · '+V.length+' voices\n'+V.filter(v=>/^(de|sv|en)/i.test(v.lang)).map(v=>v.lang+' | '+v.name+' | '+v.voiceURI).join('\n')}catch(e){}};setTimeout(vl,800);try{speechSynthesis.addEventListener('voiceschanged',vl)}catch(e){}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
 function turnTo(target,D=420){stop();const from=rot,t0=performance.now();if(reduce)D=1;
  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;rot=from+(target-from)*e;draw();raf=k<1?requestAnimationFrame(step):null};raf=requestAnimationFrame(step)}
@@ -919,7 +933,7 @@ function end(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);svg.clas
  if(pts.size===0&&st){const quick=performance.now()-st.t<500;
   if(st.far<6&&quick){const el=st.el;if(el.id==='ctr')setLang(ORDER[(ORDER.indexOf(lang)+1)%3]);else if(el.dataset&&el.dataset.i!==undefined)pick(+el.dataset.i)}
   else{const now=performance.now();vel=0;if(smp.length>1){const s0=smp[0];vel=Math.max(-2.5,Math.min(2.5,(rot-s0.r)/Math.max(16,lt-s0.t)))}
-   if(dbg)dbg.textContent=`v19 · ${e.type}/${e.pointerType} · gap ${Math.round(now-lt)}ms · n ${smp.length} · v ${vel.toFixed(3)} · rm ${reduce?1:0}`;
+   if(dbg)dbg.textContent=`v20 · ${e.type}/${e.pointerType} · gap ${Math.round(now-lt)}ms · n ${smp.length} · v ${vel.toFixed(3)} · rm ${reduce?1:0}`;
    if(now-lt<250&&smp.length>1&&Math.abs(vel)>.01){eggFling(Math.abs(vel),now);let tp=now;const spin=t=>{const dt=Math.min(50,Math.max(0,t-tp));tp=t;rot+=vel*dt;vel*=Math.pow(.965,dt/16);draw();if(Math.abs(vel)>.012)raf=requestAnimationFrame(spin);else{raf=null;snap()}};raf=requestAnimationFrame(spin)}
    else snap()}
   st=null}}
@@ -941,7 +955,7 @@ function guardOff(){if(pop.hidden)syncTab();if(!guard||!pop.hidden||!zb.hidden)r
 function guardClose(){if(!pop.hidden)closePop();if(!zb.hidden){zb.hidden=true;zm.setAttribute('aria-expanded','false');guardOff()}}
 function closePop(){pop.hidden=true;dz.setAttribute('aria-expanded','false');guardOff()}
 dz.addEventListener('click',e=>{e.stopPropagation();const o=pop.hidden;if(o)guardOn();pop.hidden=!o;dz.setAttribute('aria-expanded',String(o));if(!o)guardOff();if(o)pop.querySelector('[data-p][aria-checked=true]')?.focus()});
-pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('licb')){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));b.parentNode.classList.toggle('open',o);return}if(b.dataset.s!==undefined){closePop();pick(+b.dataset.s);return}if(b.dataset.quiz){closePop();openQuiz();return}if(b.dataset.favs){closePop();openFavs();return}
+pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('hlpb')){closePop();openHelp();return}if(b.classList.contains('licb')){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));b.parentNode.classList.toggle('open',o);return}if(b.dataset.s!==undefined){closePop();pick(+b.dataset.s);return}if(b.dataset.quiz){closePop();openQuiz();return}if(b.dataset.favs){closePop();openFavs();return}
  if(b.dataset.t==='fun'){funV=!funV;store.set('gr-fun',funV?'1':'0');b.setAttribute('aria-checked',funV);if(funV){const n=funOf(lang).length||funOf('en').length,u=UI[lang];toast(n?u.funOk(n):u.funNone)}return}
  if(b.dataset.t==='exo'){exOnly=!exOnly;store.set('gr-exo',exOnly?'1':'0');b.setAttribute('aria-checked',exOnly);if(open!==null)show(open);return}
  if(b.dataset.t==='cb'){cb=!cb;pal=cb?1:0;store.set('gr-cb',cb?'1':'0');b.setAttribute('aria-checked',cb);paint();if(open!==null)show(open);if(quizOpen)renderQuiz();return}
@@ -953,7 +967,7 @@ pop.addEventListener('input',e=>{if(e.target.id!=='q')return;const q=norm(e.targ
  hits.sort((a,b)=>a.best-b.best||a.r-b.r);
  res.innerHTML=hits.slice(0,8).map(h=>{const s=segs[h.i],cur=s.w[k]||h.mw;return`<button data-s="${h.i}"><span class="sw bar" style="background:${PAL[pal].c[s.ci]}"></span>${esc(cur)}${cur!==h.mw?`<small>${esc(h.mw)}</small>`:''}</button>`}).join('')||`<p>${esc(UI[lang].nores)}</p>`});
 pop.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'){const b=document.querySelector('#res button');if(b)b.click()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!favl.hidden){closeFavs();return}if(e.key==='Escape'){if(!pop.hidden){closePop();dz.focus()}else if(qVis()){if(qfull)setFull(false);else closeQuiz()}else if(infoOn)setInfo(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!helpEl.hidden){closeHelp();return}if(e.key==='Escape'&&!favl.hidden){closeFavs();return}if(e.key==='Escape'){if(!pop.hidden){closePop();dz.focus()}else if(qVis()){if(qfull)setFull(false);else closeQuiz()}else if(infoOn)setInfo(false)}});
 const zm=document.getElementById('zm'),zb=document.getElementById('zb');
 document.getElementById('lg').addEventListener('click',()=>{closePop();setLang(ORDER[(ORDER.indexOf(lang)+1)%3])});
 zm.addEventListener('click',()=>{const o=zb.hidden;if(o)guardOn();zb.hidden=!o;zm.setAttribute('aria-expanded',String(o));if(!o)guardOff()});
@@ -1121,6 +1135,123 @@ favl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   card.classList.remove('swl','swr');void card.offsetWidth;card.classList.add(dx<0?'swl':'swr');exView=null;pick(n)};
  card.addEventListener('pointerup',up);card.addEventListener('pointercancel',()=>{sx=null});
  card.addEventListener('animationend',()=>card.classList.remove('swl','swr'))}
+const HELP={
+de:{t:'So funktioniert’s',s:[
+['Das Rad',[
+'Drehen: wischen, scrollen oder Pfeiltasten. Das Rad rastet ein, und das Wort am <b>Pfeil rechts</b> ist ausgewählt.',
+'Tippen auf ein Wort wählt es direkt aus.',
+'Innen die acht Grundgefühle, nach außen immer feinere Nuancen. Benachbarte Gefühle liegen auch im Rad nebeneinander.',
+'Wörter mit ⓘ haben einen kleinen Hinweis, z. B. zu falschen Freunden.',
+'Die Kompassnadel unten rechts öffnet Zoom (+, −, zurücksetzen). Am Handy geht auch Zwei-Finger-Zoom.',
+'Der Knopf <b>SE / EN / DE</b> oben rechts wechselt die Sprache. Wer den Titel antippt, bekommt ein Herz.']],
+['Die Infokarte',[
+'Das <b>i</b> unten links blendet die Karte ein und aus.',
+'🔊 liest ein Wort vor. Unter dem Wort stehen ähnliche Wörter.',
+'› rechts öffnet einen Beispielsatz.',
+'Der Größer/Kleiner-Knopf zeigt nur die aktive Sprache, dafür mit kurzer Erklärung und Link zu Duden, SAOL oder Cambridge.',
+'Wischen nach links oder rechts springt zum Nachbarwort.',
+'☆ merkt ein Wort für später.']],
+['Quiz',[
+'Drei Modi: Multiple Choice, Karten und Schreiben. Sprachen und Auswahl stellst du oben ein, auch „★ Meine Wörter“.',
+'💬 zeigt einen Beispielsatz mit Lücke. Bei einer falschen Antwort kommt er von selbst.',
+'Bei den Karten: antippen zum Umdrehen, nach rechts wischen = gewusst, nach links = nochmal.',
+'🎧 liest automatisch vor, der Strich klappt das Quiz zum Knopf ein, die Pfeile machen Vollbild.',
+'Am Ende kannst du gezielt nur die falschen Wörter üben.']],
+['Merkliste',[
+'Im Menü unter „Merkliste“: sortieren nach Rad, A–Z oder Neueste.',
+'„Alle vorlesen“ liest die Liste nacheinander vor, gut zum Lernen nebenbei.',
+'Tippen auf ein Wort springt im Rad dorthin.']],
+['Menü-Schalter',[
+'<b>Nur Beispielsätze:</b> Die Karte zeigt nur den Satz in der aktiven Sprache, sonst nichts.',
+'<b>Spaßstimmen:</b> Vorlesen mit den schrägen Systemstimmen, falls dein Gerät welche hat.',
+'<b>Mehr Kontrast</b> für bessere Unterscheidbarkeit der Farben, <b>Nachtmodus</b> für die Augen.']],
+['App & offline',[
+'Über „Zum Home-Bildschirm“ wird das Rad zur App. Nach dem ersten Besuch funktioniert es auch ohne Internet.',
+'Merkliste und Einstellungen bleiben nur auf deinem Gerät. Niemand sonst sieht sie.',
+'Gibt es eine neue Version, erscheint oben „Neue Version · Neu laden“.']],
+['Easter Eggs',[
+'Dreh das Rad zweimal kräftig hintereinander. Je wilder, desto schwindliger wird ihm.',
+'Halte den Finger still aufs Rad: Es dreht sich und sucht dir dein Gefühl des Tages aus.',
+'Mit Spaßstimmen: lange auf einen Lautsprecher drücken. Dann wird gesungen. Mehr oder weniger.']]]},
+sv:{t:'Så funkar det',s:[
+['Hjulet',[
+'Snurra: svep, scrolla eller använd piltangenterna. Hjulet stannar på ett ord, och ordet vid <b>pilen till höger</b> är valt.',
+'Tryck på ett ord för att välja det direkt.',
+'I mitten de åtta grundkänslorna, längre ut allt finare nyanser. Känslor som liknar varandra ligger bredvid varandra.',
+'Ord med ⓘ har en liten kommentar, till exempel om falska vänner.',
+'Kompassnålen nere till höger öppnar zoom (+, −, återställ). På mobilen kan du också nypa för att zooma.',
+'Knappen <b>SE / EN / DE</b> uppe till höger byter språk. Tryck på rubriken så får du ett hjärta.']],
+['Infokortet',[
+'<b>i</b> nere till vänster visar och döljer kortet.',
+'🔊 läser upp ett ord. Under ordet står liknande ord.',
+'› till höger öppnar en exempelmening.',
+'Knappen för större/mindre visar bara det aktiva språket, med en kort förklaring och länk till SAOL, Duden eller Cambridge.',
+'Svep åt vänster eller höger för att hoppa till nästa ord.',
+'☆ sparar ett ord till senare.']],
+['Quiz',[
+'Tre lägen: flerval, kort och skriva. Språk och urval ställer du in högst upp, även ”★ Mina ord”.',
+'💬 visar en exempelmening med en lucka. Om du svarar fel visas den automatiskt.',
+'Kort: tryck för att vända, svep åt höger = kunde det, åt vänster = igen.',
+'🎧 läser upp automatiskt, strecket gör quizet till en knapp och pilarna ger helskärm.',
+'I slutet kan du öva bara på orden du svarade fel på.']],
+['Sparade ord',[
+'I menyn under ”Sparade ord”: sortera efter hjulet, A–Ö eller senaste.',
+'”Läs upp alla” läser listan i tur och ordning – bra för att plugga i bakgrunden.',
+'Tryck på ett ord för att hoppa dit i hjulet.']],
+['Reglage i menyn',[
+'<b>Bara exempelmeningar:</b> kortet visar bara meningen på det aktiva språket, inget annat.',
+'<b>Roliga röster:</b> uppläsning med enhetens udda röster, om den har några.',
+'<b>Mer kontrast</b> gör färgerna lättare att skilja åt, <b>Nattläge</b> är skonsamt för ögonen.']],
+['App och offline',[
+'Med ”Lägg till på hemskärmen” blir hjulet en app. Efter första besöket funkar det även utan internet.',
+'Sparade ord och inställningar finns bara på din enhet. Ingen annan ser dem.',
+'När det finns en ny version visas ”Ny version · Ladda om” högst upp.']],
+['Easter eggs',[
+'Snurra hjulet hårt två gånger i rad. Ju vildare, desto yrare blir det.',
+'Håll fingret stilla på hjulet: det snurrar och väljer dagens känsla åt dig.',
+'Med roliga röster: håll inne en högtalare. Då blir det sång. Typ.']]]},
+en:{t:'How it works',s:[
+['The wheel',[
+'Spin it: swipe, scroll or use the arrow keys. The wheel clicks into place, and the word at the <b>arrow on the right</b> is selected.',
+'Tap a word to select it directly.',
+'The eight core emotions sit in the middle, finer shades further out. Similar feelings sit next to each other.',
+'Words with ⓘ have a short note, for example about false friends.',
+'The compass needle at the bottom right opens zoom (+, −, reset). On a phone you can also pinch.',
+'The <b>SE / EN / DE</b> button at the top right switches language. Tap the title and you get a heart.']],
+['The info card',[
+'The <b>i</b> at the bottom left shows and hides the card.',
+'🔊 reads a word aloud. Similar words are listed underneath.',
+'› on the right opens an example sentence.',
+'The expand/shrink button shows only the active language, with a short explanation and a link to Cambridge, Duden or SAOL.',
+'Swipe left or right to jump to the next word.',
+'☆ saves a word for later.']],
+['Quiz',[
+'Three modes: multiple choice, cards and typing. Set languages and word range at the top, including “★ My words”.',
+'💬 shows an example sentence with a gap. Answer wrong and it appears on its own.',
+'Cards: tap to flip, swipe right = got it, swipe left = again.',
+'🎧 reads aloud automatically, the bar shrinks the quiz to a button, the arrows go full screen.',
+'At the end you can practise just the words you got wrong.']],
+['Saved words',[
+'In the menu under “Saved words”: sort by wheel, A–Z or newest.',
+'“Read all aloud” reads the list one by one – handy for learning on the side.',
+'Tap a word to jump to it on the wheel.']],
+['Menu switches',[
+'<b>Example sentences only:</b> the card shows just the sentence in the active language, nothing else.',
+'<b>Fun voices:</b> read aloud with your device’s quirky voices, if it has any.',
+'<b>More contrast</b> makes colours easier to tell apart, <b>Night mode</b> is easy on the eyes.']],
+['App and offline',[
+'Use “Add to Home Screen” to turn the wheel into an app. After the first visit it works without internet.',
+'Saved words and settings stay on your device. Nobody else sees them.',
+'When there’s a new version, “New version · Reload” appears at the top.']],
+['Easter eggs',[
+'Spin the wheel hard twice in a row. The wilder you spin, the dizzier it gets.',
+'Hold your finger still on the wheel: it spins and picks your feeling of the day.',
+'With fun voices on: press and hold a speaker. Singing ensues. Sort of.']]]}};
+const helpEl=document.getElementById('help');
+function renderHelp(){const h=HELP[lang],c=PAL[pal].c;helpEl.setAttribute('aria-label',h.t);helpEl.innerHTML=`<div class="fin"><div class="top"><b>${esc(h.t)}</b><button id="hlx" aria-label="${esc(UI[lang].x)}">×</button></div>${h.s.map(([t,items],i)=>`<h3 style="--c:${c[[0,6,3,1,5,7,2][i]%8]}">${esc(t)}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div>`}
+function openHelp(){renderHelp();helpEl.hidden=false;helpEl.scrollTop=0;document.getElementById('hlx').focus({preventScroll:true})}
+function closeHelp(){helpEl.hidden=true}
+helpEl.addEventListener('click',e=>{if(e.target.closest('#hlx'))closeHelp()});
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 function grade(v){const s=segs[cur],t=L[Q.to],a=s.w[t].toLowerCase(),x=v.trim().toLowerCase().replace(/\s+/g,' '),syn=((SYN[s.w[0]]||[])[t]||[]).map(y=>y.replace(/ \(.*\)$/,'').toLowerCase());
  if(x===a)return'ok';if(syn.includes(x))return'syn';if(norm(x)===norm(a)||(a.length>=5&&lev(x,a)<=1))return'almost';return'no'}
