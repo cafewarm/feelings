@@ -43,12 +43,18 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #dz{display:flex;align-items:center;justify-content:center;padding:0;width:44px}
 #dz .sw{width:24px;height:24px}
 .sw{display:inline-block;width:20px;height:20px;border-radius:50%;flex:none}
+.sw.bar{width:4px;height:1.05em;border-radius:2px;align-self:center}
 #pop{position:absolute;right:66px;top:10px;max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--pop);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 12px 32px rgb(0 0 0/.18);display:grid;gap:2px;width:min(260px,calc(100vw - 24px))}
 #pop[hidden]{display:none}
 #pop button{border:0;background:none;border-radius:10px;display:flex;align-items:center;gap:10px;text-align:start;width:100%}
 #pop button:hover{background:var(--btn)}
 #pop button[aria-checked=true]{background:var(--btn);font-weight:700}
-#pop .lic{margin:6px 10px 4px;font-size:12px;line-height:1.5;color:var(--mut)}
+#pop .lic{margin:4px 10px 2px;font-size:12px;line-height:1.5;color:var(--mut)}
+#pop .licb{min-height:28px;min-width:28px;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:15px;display:grid;place-items:center}
+#pop .licx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+#pop .licx>div{overflow:hidden;opacity:0;transition:opacity .25s}
+#pop .lic.open .licx{grid-template-rows:1fr}
+#pop .lic.open .licx>div{opacity:1}
 #pop .lic a{color:inherit}
 #pop hr{border:0;border-top:1px solid var(--line);margin:4px 6px;width:auto}
 #pop .tg{justify-content:space-between}
@@ -75,6 +81,8 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #zoom button{padding:0;font-size:20px;background:var(--pop);box-shadow:0 2px 8px rgb(0 0 0/.08);display:grid;place-items:center}
 #zb{display:grid;gap:6px}#zb[hidden]{display:none}
 #zm[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+#zm .needle{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+#zm[aria-expanded=true] .needle{transform:rotate(-90deg)}
 #ib{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2;padding:0;width:44px;display:grid;place-items:center;background:var(--pop);box-shadow:0 2px 8px rgb(0 0 0/.08)}
 #ib[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .say{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;min-height:32px;min-width:32px;padding:0;border:0;background:none;color:var(--mut);vertical-align:-6px;margin-left:4px;display:inline-grid;place-items:center}
@@ -83,9 +91,9 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #res{display:grid;gap:2px}
 #res small{color:var(--mut);font-size:13px;margin-left:auto;text-align:end}
 #res p{margin:4px 10px;color:var(--mut);font-size:14px}
-#quiz{position:absolute;left:12px;bottom:calc(68px + env(safe-area-inset-bottom));width:min(460px,calc(100% - 82px));max-height:calc(100% - 130px);overflow:auto;z-index:3;background:var(--pop);border:1px solid var(--line);border-radius:18px;padding:12px 16px 16px;box-shadow:0 10px 30px rgb(0 0 0/.16)}
+#quiz{position:absolute;left:12px;right:12px;margin:0 auto;bottom:calc(68px + env(safe-area-inset-bottom));width:auto;max-width:640px;height:min(400px,calc(100% - 190px));overflow:auto;transition:height .3s ease;z-index:3;background:var(--pop);border:1px solid var(--line);border-radius:18px;padding:12px 16px 16px;box-shadow:0 10px 30px rgb(0 0 0/.16)}
 #quiz[hidden]{display:none}
-#qtab{position:absolute;left:12px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:2;padding:0;width:44px;display:grid;place-items:center;background:var(--pop);box-shadow:0 2px 8px rgb(0 0 0/.08)}
+#qtab{position:fixed;right:64px;top:calc(10px + env(safe-area-inset-top));z-index:4;height:44px;padding:0;width:44px;display:grid;place-items:center;background:var(--pop);box-shadow:0 2px 8px rgb(0 0 0/.08)}
 #qtab[hidden]{display:none}
 #stage.qmin #card{bottom:calc(124px + env(safe-area-inset-bottom))}
 #quiz .top{display:flex;align-items:center;gap:10px}
@@ -111,21 +119,27 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 #quiz.full .qcard{padding:10px 0}
 .qsw{margin:10px 0 0;color:var(--mut);font-size:13px;text-align:center;opacity:.8}
 #wob{transform-box:fill-box;transform-origin:50% 50%}
-#w.dizzy #wob{animation:dizzy 2.4s cubic-bezier(.36,.07,.19,.97)}
-@keyframes dizzy{0%,100%{transform:none;filter:none}
-10%{transform:translate(-14px,6px) rotate(-9deg) scale(.95,1.05) skewX(6deg);filter:blur(3px) hue-rotate(70deg) saturate(1.6)}
-22%{transform:translate(16px,-8px) rotate(10deg) scale(1.07,.93) skewX(-8deg);filter:blur(4px) hue-rotate(-90deg) saturate(1.8)}
-36%{transform:translate(-12px,10px) rotate(-7deg) scale(.93,1.06) skewY(5deg);filter:blur(3px) hue-rotate(120deg)}
-50%{transform:translate(10px,-6px) rotate(6deg) scale(1.05,.96) skewY(-4deg);filter:blur(2px) hue-rotate(-60deg)}
-64%{transform:translate(-7px,4px) rotate(-4deg) scale(.97,1.03);filter:blur(1.5px) hue-rotate(30deg)}
-78%{transform:translate(4px,-2px) rotate(2deg);filter:blur(.8px)}
-90%{transform:translate(-2px,1px) rotate(-1deg)}}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;max-width:calc(100% - 32px);padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--pop);color:var(--ink);box-shadow:0 4px 16px rgb(0 0 0/.15);font-size:15px;text-align:center}
 #toast[hidden]{display:none}
 #qfs[aria-pressed=true]{background:var(--btn);color:var(--ink);border-color:var(--line)}
 #qfs .i-min,#quiz.full #qfs .i-max{display:none}
 #quiz.full #qfs .i-min{display:inline}
-#quiz.full{position:fixed;inset:0;width:auto;max-height:none;z-index:15;border:0;border-radius:0;box-shadow:none;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+#quiz.so:not(.full){height:min(520px,calc(100% - 150px))}
+#quiz:not(.full) .qbody{padding:2px 0 0}
+#quiz:not(.full) .qset{margin:8px 0 6px}
+#quiz:not(.full) .qsum{margin:6px 0 0}
+#quiz:not(.full) .qword{margin-bottom:8px}
+#quiz:not(.full) .qhint{margin:-2px 0 8px}
+#quiz:not(.full) .qfb{margin-top:8px}
+#quiz:not(.full) .qact{margin-top:8px}
+#quiz:not(.full) .qopts button{min-height:44px}
+#quiz:not(.full) .qin{min-height:100%}
+#quiz:not(.full) .qbody{flex:1;display:flex;flex-direction:column;justify-content:center;padding:2px 0 0}
+#quiz:not(.full) .qask,#quiz:not(.full) .qfb,#quiz:not(.full) .qhint,#quiz:not(.full) .qsw{text-align:center}
+#quiz:not(.full) .qword,#quiz:not(.full) .qans,#quiz:not(.full) .qact,#quiz:not(.full) .chars{justify-content:center}
+#quiz:not(.full) .qyou{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+#quiz:not(.full) #qi{text-align:center}
+#quiz.full{position:fixed;inset:0;width:auto;max-height:none;height:auto;max-width:none;margin:0;z-index:15;border:0;border-radius:0;box-shadow:none;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
 .qin{display:flex;flex-direction:column}
 #quiz.full .qin{max-width:600px;min-height:100%;margin:0 auto}
 #quiz.full .top b{font-size:18px}
@@ -248,7 +262,7 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 </style>
 <div id="stage">
 <svg id="w" tabindex="0" role="img" aria-label="Känslohjul"></svg>
-<div id="zoom"><div id="zb" hidden><button id="zi" aria-label="Hineinzoomen">+</button><button id="zo" aria-label="Herauszoomen">−</button><button id="zr" aria-label="Ansicht zurücksetzen">⟲</button></div><button id="zm" aria-expanded="false" aria-controls="zb" aria-label="Zoom"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><g transform="rotate(45 12 12)" stroke-width="1.8" stroke-linejoin="round"><path d="M12 1.5 16.2 12H7.8z" fill="currentColor"/><path d="M7.8 12h8.4L12 22.5z"/></g></svg></button></div>
+<div id="zoom"><div id="zb" hidden><button id="zi" aria-label="Hineinzoomen">+</button><button id="zo" aria-label="Herauszoomen">−</button><button id="zr" aria-label="Ansicht zurücksetzen">⟲</button></div><button id="zm" aria-expanded="false" aria-controls="zb" aria-label="Zoom"><svg class="needle" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><g transform="rotate(45 12 12)" stroke-width="1.8" stroke-linejoin="round"><path d="M12 1.5 16.2 12H7.8z" fill="currentColor"/><path d="M7.8 12h8.4L12 22.5z"/></g></svg></button></div>
 <button id="ib" aria-pressed="false" aria-label="Informationen anzeigen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>
 <div id="quiz" hidden aria-live="polite"></div>
 <div id="toast" role="status" hidden></div>
@@ -265,9 +279,9 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:4px 0 0;font-weight:70
 {
 const L={de:0,sv:1,en:2},ORDER=['sv','en','de'],CODE={sv:'SE',en:'EN',de:'DE'},BCP={sv:'sv-SE',en:'en-GB',de:'de-DE'};
 const UI={
-sv:{t:'Känslohjul',none:'saknar direkt motsvarighet',ctr:'tryck',d:'Utseende',syn:'Synonymer',rad:'Texten följer hjulet',night:'Nattläge',ex:'Exempelmening',back:'Tillbaka',one:'Visa bara ett språk',exo:'Bara exempelmeningar',dizzy:'Oj, jag blir yr!',content:'Innehåll',favs:'Sparade ord',save:'Spara ord',unsave:'Ta bort från sparade',mine:'Mina ord',favEmpty:'Inga sparade ord än. Tryck på ☆ i infokortet för att spara ett ord.',favQuiz:'Quiz med de här orden',sWheel:'Hjulet',sAz:'A–Ö',sNew:'Senaste',readAll:'Läs upp alla',stopRead:'Stopp',fate:'Idag är du:',nosing:'Den här enheten har ingen sångröst.',fun:'Roliga röster',all:'Visa alla språk',cb:'Mer kontrast (färgblindhet)',lg:'Språk',zi:'Zooma in',zo:'Zooma ut',zr:'Återställ vyn',x:'Stäng',fs:'Helskärm',pal:'Färgpalett',zm:'Zoomkontroller',lg:'Byt språk',ib:'Visa information',q:'Sök på svenska, engelska eller tyska',nores:'Inga träffar',say:'Lyssna'},
-en:{t:'Emotion wheel',none:'no direct equivalent',ctr:'tap',d:'Appearance',syn:'Synonyms',rad:'Text turns with the wheel',night:'Night mode',ex:'Example sentence',back:'Back',one:'Show one language only',exo:'Example sentences only',dizzy:'Whoa, I’m getting dizzy!',content:'Content',favs:'Saved words',save:'Save word',unsave:'Remove from saved',mine:'My words',favEmpty:'No saved words yet. Tap ☆ on the info card to save a word.',favQuiz:'Quiz these words',sWheel:'Wheel',sAz:'A–Z',sNew:'Newest',readAll:'Read all aloud',stopRead:'Stop',fate:'Today you’re feeling:',nosing:'No singing voice on this device.',fun:'Fun voices',all:'Show all languages',cb:'More contrast (colour blindness)',lg:'Language',zi:'Zoom in',zo:'Zoom out',zr:'Reset view',x:'Close',fs:'Full screen',pal:'Colour palette',zm:'Zoom controls',lg:'Change language',ib:'Show information',q:'Search in Swedish, English or German',nores:'No matches',say:'Listen'},
-de:{t:'Gefühlsrad',none:'keine direkte Entsprechung',ctr:'tippen',d:'Design',syn:'Synonyme',rad:'Schrift dreht sich mit',night:'Nachtmodus',ex:'Beispielsatz',back:'Zurück',one:'Nur eine Sprache zeigen',exo:'Nur Beispielsätze',dizzy:'Hui, mir wird schwindelig!',content:'Inhalte',favs:'Merkliste',save:'Wort merken',unsave:'Von der Merkliste entfernen',mine:'Meine Wörter',favEmpty:'Noch keine Wörter gemerkt. Tippe in der Infokarte auf ☆, um ein Wort zu merken.',favQuiz:'Quiz mit diesen Wörtern',sWheel:'Rad',sAz:'A–Z',sNew:'Neueste',readAll:'Alle vorlesen',stopRead:'Stopp',fate:'Heute bist du:',nosing:'Auf diesem Gerät gibt es keine Singstimme.',fun:'Spaßstimmen',all:'Alle Sprachen zeigen',cb:'Mehr Kontrast (Farbenblindheit)',lg:'Sprache',zi:'Hineinzoomen',zo:'Herauszoomen',zr:'Ansicht zurücksetzen',x:'Schließen',fs:'Vollbild',pal:'Farbpalette',zm:'Zoom-Steuerung',lg:'Sprache wechseln',ib:'Informationen anzeigen',q:'Auf Schwedisch, Englisch oder Deutsch suchen',nores:'Keine Treffer',say:'Anhören'}};
+sv:{t:'Känslohjul',none:'saknar direkt motsvarighet',ctr:'tryck',d:'Utseende',syn:'Synonymer',rad:'Texten följer hjulet',night:'Nattläge',ex:'Exempelmening',back:'Tillbaka',one:'Visa bara ett språk',exo:'Bara exempelmeningar',dizzy:'Oj, jag blir yr!',funOk:n=>`${n} roliga röster hittades.`,funNone:'Den här enheten erbjuder inga roliga röster på svenska i webbläsaren.',content:'Innehåll',favs:'Sparade ord',save:'Spara ord',unsave:'Ta bort från sparade',mine:'Mina ord',favEmpty:'Inga sparade ord än. Tryck på ☆ i infokortet för att spara ett ord.',favQuiz:'Quiz med de här orden',sWheel:'Hjulet',sAz:'A–Ö',sNew:'Senaste',readAll:'Läs upp alla',stopRead:'Stopp',fate:'Idag är du:',nosing:'Den här enheten har ingen sångröst.',fun:'Roliga röster',all:'Visa alla språk',cb:'Mer kontrast (färgblindhet)',lg:'Språk',zi:'Zooma in',zo:'Zooma ut',zr:'Återställ vyn',x:'Stäng',fs:'Helskärm',pal:'Färgpalett',zm:'Zoomkontroller',lg:'Byt språk',ib:'Visa information',q:'Sök på svenska, engelska eller tyska',nores:'Inga träffar',say:'Lyssna'},
+en:{t:'Emotion wheel',none:'no direct equivalent',ctr:'tap',d:'Appearance',syn:'Synonyms',rad:'Text turns with the wheel',night:'Night mode',ex:'Example sentence',back:'Back',one:'Show one language only',exo:'Example sentences only',dizzy:'Whoa, I’m getting dizzy!',funOk:n=>`${n} fun voices found.`,funNone:'This device offers no English fun voices to the browser.',content:'Content',favs:'Saved words',save:'Save word',unsave:'Remove from saved',mine:'My words',favEmpty:'No saved words yet. Tap ☆ on the info card to save a word.',favQuiz:'Quiz these words',sWheel:'Wheel',sAz:'A–Z',sNew:'Newest',readAll:'Read all aloud',stopRead:'Stop',fate:'Today you’re feeling:',nosing:'No singing voice on this device.',fun:'Fun voices',all:'Show all languages',cb:'More contrast (colour blindness)',lg:'Language',zi:'Zoom in',zo:'Zoom out',zr:'Reset view',x:'Close',fs:'Full screen',pal:'Colour palette',zm:'Zoom controls',lg:'Change language',ib:'Show information',q:'Search in Swedish, English or German',nores:'No matches',say:'Listen'},
+de:{t:'Gefühlsrad',none:'keine direkte Entsprechung',ctr:'tippen',d:'Design',syn:'Synonyme',rad:'Schrift dreht sich mit',night:'Nachtmodus',ex:'Beispielsatz',back:'Zurück',one:'Nur eine Sprache zeigen',exo:'Nur Beispielsätze',dizzy:'Hui, mir wird schwindelig!',funOk:n=>`${n} Spaßstimmen gefunden.`,funNone:'Dieses Gerät stellt dem Browser keine deutschen Spaßstimmen bereit.',content:'Inhalte',favs:'Merkliste',save:'Wort merken',unsave:'Von der Merkliste entfernen',mine:'Meine Wörter',favEmpty:'Noch keine Wörter gemerkt. Tippe in der Infokarte auf ☆, um ein Wort zu merken.',favQuiz:'Quiz mit diesen Wörtern',sWheel:'Rad',sAz:'A–Z',sNew:'Neueste',readAll:'Alle vorlesen',stopRead:'Stopp',fate:'Heute bist du:',nosing:'Auf diesem Gerät gibt es keine Singstimme.',fun:'Spaßstimmen',all:'Alle Sprachen zeigen',cb:'Mehr Kontrast (Farbenblindheit)',lg:'Sprache',zi:'Hineinzoomen',zo:'Herauszoomen',zr:'Ansicht zurücksetzen',x:'Schließen',fs:'Vollbild',pal:'Farbpalette',zm:'Zoom-Steuerung',lg:'Sprache wechseln',ib:'Informationen anzeigen',q:'Auf Schwedisch, Englisch oder Deutsch suchen',nores:'Keine Treffer',say:'Anhören'}};
 
 const CATS=[
 ['Freude','glädje','joy',[
@@ -788,7 +802,10 @@ const radial=true;
 let z=Z0(),rot=-segs.find(s=>s.r===1&&s.ci===0).c,open=null;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-function fit(){const b=svg.getBoundingClientRect();if(!b.width)return;const ar=b.height/b.width,H=Math.max(S,S*ar)/z,W=H/ar,x=Math.max(-W/2,S/2-W);svg.setAttribute('viewBox',`${x.toFixed(1)} ${(-H/2).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`)}
+let offY=0,offT=0,offRaf=0;
+function fit(){const b=svg.getBoundingClientRect();if(!b.width)return;const ar=b.height/b.width,H=Math.max(S,S*ar)/z,W=H/ar,x=Math.max(-W/2,S/2-W),dy=offY*H/b.height;svg.setAttribute('viewBox',`${x.toFixed(1)} ${(-H/2-dy).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`)}
+function wheelTarget(){const q=document.getElementById('quiz');if(!q||!(typeof quizOpen!=='undefined'&&quizOpen&&!qmin)||q.classList.contains('full'))return 0;const b=svg.getBoundingClientRect(),h=document.querySelector('h1'),top=Math.max(b.top,h?h.getBoundingClientRect().bottom:b.top),qt=b.bottom-(parseFloat(getComputedStyle(q).bottom)||0)-q.offsetHeight;return Math.min(0,(top+qt)/2-(b.top+b.height/2))}
+function moveWheel(){const to=wheelTarget(),from=offY;cancelAnimationFrame(offRaf);if(Math.abs(to-from)<1||reduce){offY=to;fit();return}const t0=performance.now(),D=420;const st=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;offY=from+(to-from)*e;fit();if(k<1)offRaf=requestAnimationFrame(st)};offRaf=requestAnimationFrame(st)}
 function draw(){rotG.setAttribute('transform',`rotate(${rot.toFixed(3)})`);egg(rot);
  for(const o of labels){o.g.setAttribute('transform',`translate(${o.x} ${o.y}) rotate(${(radial?o.s.c:-rot).toFixed(3)})`);
   if(o.s.r>1){const d=Math.abs((((o.s.c+rot)%360)+540)%360-180);o.g.setAttribute('opacity',d<=28?1:d>=80?.12:(1-(d-28)/52*.88).toFixed(2))}}}
@@ -801,7 +818,7 @@ function paint(){const p=PAL[pal];document.documentElement.toggleAttribute('data
  pop.querySelectorAll('button[data-p]').forEach((b,i)=>b.setAttribute('aria-checked',i===pal))}
 const swatch=p=>`conic-gradient(${p.c.map((c,j)=>`${c} ${j*45}deg ${(j+1)*45}deg`).join(',')})`;
 function words(){const k=L[lang];for(const o of labels){const w=o.s.w[k];o.t.textContent=w;if(w&&INFO[o.s.w[0]]){const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.textContent=' ⓘ';ts.setAttribute('font-size','.75em');ts.setAttribute('fill-opacity','.55');o.t.appendChild(ts)}}}
-function menu(){const u=UI[lang];pop.innerHTML=`<input id="q" type="search" autocomplete="off" placeholder="${esc(u.q)}" aria-label="${esc(u.q)}"><div id="res"></div><button class="qbtn" data-quiz="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>${esc(u.quiz)}</button><button class="qbtn" data-favs="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>${esc(u.favs)}${favs.size?` <span class="cnt">${favs.size}</span>`:''}</button><hr><button class="tg" role="menuitemcheckbox" data-t="exo" aria-checked="${exOnly}">${esc(u.exo)}<i></i></button>${canSay?`<button class="tg" role="menuitemcheckbox" data-t="fun" aria-checked="${funV}">${esc(u.fun)}<i></i></button>`:''}<button class="tg" role="menuitemcheckbox" data-t="cb" aria-checked="${cb}">${esc(u.cb)}<i></i></button><button class="tg" role="menuitemcheckbox" data-t="night" aria-checked="${night}">${esc(u.night)}<i></i></button><p class="lic">© cafewarm · Code: <a href="https://github.com/cafewarm/feelings/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · ${esc(u.content)}: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br><a href="https://github.com/cafewarm/feelings" target="_blank" rel="noopener">GitHub</a></p>`}
+function menu(){const u=UI[lang];pop.innerHTML=`<input id="q" type="search" autocomplete="off" placeholder="${esc(u.q)}" aria-label="${esc(u.q)}"><div id="res"></div><button class="qbtn" data-quiz="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>${esc(u.quiz)}</button><button class="qbtn" data-favs="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>${esc(u.favs)}${favs.size?` <span class="cnt">${favs.size}</span>`:''}</button><hr><button class="tg" role="menuitemcheckbox" data-t="exo" aria-checked="${exOnly}">${esc(u.exo)}<i></i></button>${canSay?`<button class="tg" role="menuitemcheckbox" data-t="fun" aria-checked="${funV}">${esc(u.fun)}<i></i></button>`:''}<button class="tg" role="menuitemcheckbox" data-t="cb" aria-checked="${cb}">${esc(u.cb)}<i></i></button><button class="tg" role="menuitemcheckbox" data-t="night" aria-checked="${night}">${esc(u.night)}<i></i></button><div class="lic"><button class="licb" aria-expanded="false" aria-controls="licx" aria-label="Lizenz">©</button><div class="licx" id="licx"><div>© cafewarm · Code: <a href="https://github.com/cafewarm/feelings/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · ${esc(u.content)}: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br><a href="https://github.com/cafewarm/feelings" target="_blank" rel="noopener">GitHub</a></div></div></div>`}
 function setLang(l){lang=l;if(typeof favl!=='undefined'&&!favl.hidden)setTimeout(renderFavs);store.set('gr-lang',l);document.documentElement.lang=l;const u=UI[l];
  document.getElementById('ttl').textContent=u.t;document.title=u.t;svg.setAttribute('aria-label',u.t);
  dz.setAttribute('aria-label',u.d);dz.title=u.d;pop.setAttribute('aria-label',u.pal);
@@ -838,9 +855,10 @@ const FUN=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Or
 function loadV(){try{VS=speechSynthesis.getVoices()}catch(e){}}
 if(canSay){loadV();try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}}
 const isFun=v=>FUN.test(v.name)||/eloquence|speech\.synthesis\.voice/i.test(v.voiceURI||'');
+function funOf(l){if(!VS.length)loadV();return VS.filter(v=>isFun(v)&&(v.lang||'').replace('_','-').toLowerCase().startsWith(l))}
 function pickV(l){if(!VS.length)loadV();const b=BCP[l],ln=v=>(v.lang||'').replace('_','-');
  let c=VS.filter(v=>ln(v)===b);if(!c.length)c=VS.filter(v=>ln(v).toLowerCase().startsWith(l));if(!c.length)return null;
- if(funV){const f=c.filter(isFun);if(f.length)return f[Math.floor(Math.random()*f.length)]}
+ if(funV){const f=funOf(l);if(f.length)return f[Math.floor(Math.random()*f.length)]}
  const n=c.filter(v=>!isFun(v));if(!n.length)return null;
  const sc=v=>{const t=v.name+' '+(v.voiceURI||'');return(/premium/i.test(t)?40:0)+(/enhanced|erweitert|förbättrad/i.test(t)?30:0)+(/siri/i.test(t)?25:0)+(/natural|neural/i.test(t)?20:0)+(GOOD[l].test(v.name)?15:0)+(/google/i.test(t)?8:0)+(v.localService?2:0)+(v.default?1:0)};
  return n.sort((a,b)=>sc(b)-sc(a))[0]}
@@ -862,7 +880,7 @@ ib.addEventListener('click',()=>{if(qVis()){minQuiz();setInfo(true)}else setInfo
 
 let raf=null;
 const dbg=/[?&]debug/.test(location.search)?document.body.appendChild(Object.assign(document.createElement('div'),{style:'position:fixed;left:8px;bottom:8px;z-index:9;font:12px/1.3 monospace;background:#000c;color:#fff;padding:6px 8px;border-radius:8px'})):null;
-if(dbg)dbg.textContent='v15 · debug';
+if(dbg){dbg.textContent='v17 · debug';const vl=()=>{try{const V=speechSynthesis.getVoices();dbg.style.maxHeight='60vh';dbg.style.overflow='auto';dbg.style.whiteSpace='pre';dbg.textContent='v17 · '+V.length+' voices\n'+V.filter(v=>/^(de|sv|en)/i.test(v.lang)).map(v=>v.lang+' | '+v.name+' | '+v.voiceURI).join('\n')}catch(e){}};setTimeout(vl,800);try{speechSynthesis.addEventListener('voiceschanged',vl)}catch(e){}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
 function turnTo(target,D=420){stop();const from=rot,t0=performance.now();if(reduce)D=1;
  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;rot=from+(target-from)*e;draw();raf=k<1?requestAnimationFrame(step):null};raf=requestAnimationFrame(step)}
@@ -873,8 +891,8 @@ function snap(){let bi=-1,bn=1e9;segs.forEach((s,i)=>{if(s.r===3){const n=Math.a
 let lpT=0,fortuneOn=false;
 function fortune(){stop();const c=segs.map((s,i)=>i).filter(i=>segs[i].r===3&&segs[i].w[L[lang]]),i=c[Math.random()*c.length|0];
  try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
- const from=rot,target=rot-off(segs[i])-360*(4+(Math.random()*3|0)),D=reduce?1:4600,t0=performance.now();fortuneOn=true;
- const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**4;rot=from+(target-from)*e;draw();if(k<1)raf=requestAnimationFrame(step);else{raf=null;fortuneOn=false;select(i);toast(UI[lang].fate+' '+segs[i].w[L[lang]])}};raf=requestAnimationFrame(step)}
+ const from=rot,target=rot-off(segs[i])-360*(4+(Math.random()*3|0)),D=reduce?1:2300,t0=performance.now();fortuneOn=true;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**4;rot=from+(target-from)*e;draw();if(k<1)raf=requestAnimationFrame(step);else{raf=null;fortuneOn=false;select(i)}};raf=requestAnimationFrame(step)}
 const pts=new Map();let st=null,last=null,lt=0,vel=0,pinch=null,smp=[];
 const ang=e=>{const m=svg.getScreenCTM();return Math.atan2(e.clientY-m.f,e.clientX-m.e)*180/Math.PI};
 const dist=()=>{const[p,q]=[...pts.values()];return Math.hypot(p.x-q.x,p.y-q.y)};
@@ -894,8 +912,8 @@ function end(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);svg.clas
  if(pts.size===0&&st){const quick=performance.now()-st.t<500;
   if(st.far<6&&quick){const el=st.el;if(el.id==='ctr')setLang(ORDER[(ORDER.indexOf(lang)+1)%3]);else if(el.dataset&&el.dataset.i!==undefined)pick(+el.dataset.i)}
   else{const now=performance.now();vel=0;if(smp.length>1){const s0=smp[0];vel=Math.max(-2.5,Math.min(2.5,(rot-s0.r)/Math.max(16,lt-s0.t)))}
-   if(dbg)dbg.textContent=`v15 · ${e.type}/${e.pointerType} · gap ${Math.round(now-lt)}ms · n ${smp.length} · v ${vel.toFixed(3)} · rm ${reduce?1:0}`;
-   if(now-lt<250&&smp.length>1&&Math.abs(vel)>.01){let tp=now;const spin=t=>{const dt=Math.min(50,Math.max(0,t-tp));tp=t;rot+=vel*dt;vel*=Math.pow(.965,dt/16);draw();if(Math.abs(vel)>.012)raf=requestAnimationFrame(spin);else{raf=null;snap()}};raf=requestAnimationFrame(spin)}
+   if(dbg)dbg.textContent=`v17 · ${e.type}/${e.pointerType} · gap ${Math.round(now-lt)}ms · n ${smp.length} · v ${vel.toFixed(3)} · rm ${reduce?1:0}`;
+   if(now-lt<250&&smp.length>1&&Math.abs(vel)>.01){eggFling(Math.abs(vel),now);let tp=now;const spin=t=>{const dt=Math.min(50,Math.max(0,t-tp));tp=t;rot+=vel*dt;vel*=Math.pow(.965,dt/16);draw();if(Math.abs(vel)>.012)raf=requestAnimationFrame(spin);else{raf=null;snap()}};raf=requestAnimationFrame(spin)}
    else snap()}
   st=null}}
 svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
@@ -909,10 +927,13 @@ svg.addEventListener('keydown',e=>{const m={ArrowDown:U,ArrowRight:U,ArrowUp:-U,
  if(m){e.preventDefault();rot+=m;draw();snap()}else if(e.key==='+'||e.key==='='){z=Math.min(6,z*1.25);fit()}else if(e.key==='-'){z=Math.max(.8,z/1.25);fit()}
  else if(e.key==='Enter'||e.key==='i'){setInfo(!infoOn)}});
 
-function closePop(){pop.hidden=true;dz.setAttribute('aria-expanded','false')}
-dz.addEventListener('click',e=>{e.stopPropagation();const o=pop.hidden;pop.hidden=!o;dz.setAttribute('aria-expanded',String(o));if(o)pop.querySelector('[data-p][aria-checked=true]')?.focus()});
-pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s!==undefined){closePop();pick(+b.dataset.s);return}if(b.dataset.quiz){closePop();openQuiz();return}if(b.dataset.favs){closePop();openFavs();return}
- if(b.dataset.t==='fun'){funV=!funV;store.set('gr-fun',funV?'1':'0');b.setAttribute('aria-checked',funV);return}
+let guard=null;
+function guardOn(){if(guard)return;guard={q:typeof quizOpen!=='undefined'&&quizOpen&&!qmin&&!qz.classList.contains('full'),c:!card.hidden};if(guard.q)setMin(true);if(guard.c)card.hidden=true}
+function guardOff(){if(!guard||!pop.hidden||!zb.hidden)return;const g=guard;guard=null;if(g.q&&quizOpen&&qmin)setMin(false);if(g.c&&!qVis()&&open!==null)card.hidden=false}
+function closePop(){pop.hidden=true;dz.setAttribute('aria-expanded','false');guardOff()}
+dz.addEventListener('click',e=>{e.stopPropagation();const o=pop.hidden;if(o)guardOn();pop.hidden=!o;dz.setAttribute('aria-expanded',String(o));if(!o)guardOff();if(o)pop.querySelector('[data-p][aria-checked=true]')?.focus()});
+pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('licb')){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));b.parentNode.classList.toggle('open',o);return}if(b.dataset.s!==undefined){closePop();pick(+b.dataset.s);return}if(b.dataset.quiz){closePop();openQuiz();return}if(b.dataset.favs){closePop();openFavs();return}
+ if(b.dataset.t==='fun'){funV=!funV;store.set('gr-fun',funV?'1':'0');b.setAttribute('aria-checked',funV);if(funV){const n=funOf(lang).length,u=UI[lang];toast(n?u.funOk(n):u.funNone)}return}
  if(b.dataset.t==='exo'){exOnly=!exOnly;store.set('gr-exo',exOnly?'1':'0');b.setAttribute('aria-checked',exOnly);if(open!==null)show(open);return}
  if(b.dataset.t==='cb'){cb=!cb;pal=cb?1:0;store.set('gr-cb',cb?'1':'0');b.setAttribute('aria-checked',cb);paint();if(open!==null)show(open);if(quizOpen)renderQuiz();return}
  if(b.dataset.t==='night'){night=!night;store.set('gr-night',night?'1':'0');b.setAttribute('aria-checked',night);paint();return}});
@@ -921,17 +942,17 @@ const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 pop.addEventListener('input',e=>{if(e.target.id!=='q')return;const q=norm(e.target.value.trim()),res=document.getElementById('res');if(!q){res.innerHTML='';return}
  const k=L[lang],hits=[];segs.forEach((s,i)=>{let best=9,mw='';s.w.slice(0,3).forEach(w=>{if(!w)return;const n=norm(w),p=n.startsWith(q)?0:n.includes(q)?1:9;if(p<best){best=p;mw=w}});if(best<9)hits.push({i,best,mw,r:s.r})});
  hits.sort((a,b)=>a.best-b.best||a.r-b.r);
- res.innerHTML=hits.slice(0,8).map(h=>{const s=segs[h.i],cur=s.w[k]||h.mw;return`<button data-s="${h.i}"><span class="sw" style="background:${PAL[pal].c[s.ci]};width:12px;height:12px"></span>${esc(cur)}${cur!==h.mw?`<small>${esc(h.mw)}</small>`:''}</button>`}).join('')||`<p>${esc(UI[lang].nores)}</p>`});
+ res.innerHTML=hits.slice(0,8).map(h=>{const s=segs[h.i],cur=s.w[k]||h.mw;return`<button data-s="${h.i}"><span class="sw bar" style="background:${PAL[pal].c[s.ci]}"></span>${esc(cur)}${cur!==h.mw?`<small>${esc(h.mw)}</small>`:''}</button>`}).join('')||`<p>${esc(UI[lang].nores)}</p>`});
 pop.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'){const b=document.querySelector('#res button');if(b)b.click()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!favl.hidden){closeFavs();return}if(e.key==='Escape'){if(!pop.hidden){closePop();dz.focus()}else if(qVis()){if(qfull)setFull(false);else closeQuiz()}else if(infoOn)setInfo(false)}});
 const zm=document.getElementById('zm'),zb=document.getElementById('zb');
 document.getElementById('lg').addEventListener('click',()=>{closePop();setLang(ORDER[(ORDER.indexOf(lang)+1)%3])});
-zm.addEventListener('click',()=>{const o=zb.hidden;zb.hidden=!o;zm.setAttribute('aria-expanded',String(o))});
+zm.addEventListener('click',()=>{const o=zb.hidden;if(o)guardOn();zb.hidden=!o;zm.setAttribute('aria-expanded',String(o));if(!o)guardOff()});
 document.getElementById('zi').onclick=()=>{z=Math.min(6,z*1.35);fit()};
 document.getElementById('zo').onclick=()=>{z=Math.max(.8,z/1.35);fit()};
 document.getElementById('zr').onclick=()=>{z=Z0();fit();turnTo(-segs.find(s=>s.r===1&&s.ci===0).c)};
 
-const fitObs=new ResizeObserver(fit);fitObs.observe(svg);
+const fitObs=new ResizeObserver(()=>{offY=wheelTarget();fit()});fitObs.observe(svg);
 new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
 
@@ -957,21 +978,21 @@ const IC_HP=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
  IC_FS=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-min" d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/><path class="i-max" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`,
  IC_SL=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>`,
  IC_UP=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>`,
- IC_BULB=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>`;
+ IC_BULB=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h.01M12 9h.01M16 9h.01"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12z"/></svg>`;
 function exOf(s){const e=EX[s.w[0]];return e?e[L[Q.to]]:null}
 function hintBtn(s){return exOf(s)&&!ans&&!flipped&&!hint?`<button class="qhb" id="qhb" aria-label="${esc(UI[lang].hint)}" title="${esc(UI[lang].hint)}">${IC_BULB}</button>`:''}
-function hintTxt(s){const e=exOf(s);if(!e)return'';const done=ans||flipped;if(!hint&&!done)return'';if(!hint&&done)return'';return`<p class="qhint" lang="${BCP[Q.to]}">${done?esc(e).replace(/\*([^*]+)\*/g,'<b>$1</b>'):esc(e).replace(/\*([^*]+)\*/g,'<span class="gap">___</span>')}</p>`}
-function renderQuiz(){const u=UI[lang],k=L[lang],langs=ORDER.map(l=>[l,CODE[l]]);
+function hintTxt(s){const e=exOf(s);if(!e)return'';const done=ans||flipped;if(!hint&&!(done&&ans&&ans.ok===false))return'';return`<p class="qhint" lang="${BCP[Q.to]}">${done?esc(e).replace(/\*([^*]+)\*/g,'<b>$1</b>'):esc(e).replace(/\*([^*]+)\*/g,'<span class="gap">___</span>')}</p>`}
+function renderQuiz(){if(autoColl&&(ans||flipped)){setOpen=false;autoColl=false}if(qz.classList.contains('so')!==setOpen){qz.classList.toggle('so',setOpen);if(!qz.hidden)setTimeout(moveWheel,320)}const u=UI[lang],k=L[lang],langs=ORDER.map(l=>[l,CODE[l]]);
  const dd=(id,v,list)=>`<select id="${id}">${list.map(([val,lab])=>`<option value="${val}"${String(val)===String(v)?' selected':''}>${esc(lab)}</option>`).join('')}</select>`;
  let body='';
  if(cur===null)body=`<p class="qfb">${esc(u.done)}</p><div class="qact">${wrong.size?`<button id="qwr">${esc(u.wrongOnly)} (${wrong.size})</button>`:''}<button id="qre" class="pri">${esc(u.restart)}</button></div>`;
  else{const s=segs[cur],w=s.w[L[Q.from]],a=s.w[L[Q.to]];
-  body=`<p class="qask">${esc(u.ask(LN[lang][Q.to]))}</p><div class="qword"><span class="sw" style="background:${PAL[pal].c[s.ci]};width:12px;height:12px"></span>${esc(w)}${sayBtn(w,Q.from)}${hintBtn(s)}<button class="qfav" id="qfv" aria-pressed="${favs.has(s.w[0])}" aria-label="${esc(favs.has(s.w[0])?u.unsave:u.save)}" title="${esc(favs.has(s.w[0])?u.unsave:u.save)}">${STAR}</button></div>${hintTxt(s)}`;
+  body=`<p class="qask">${esc(u.ask(LN[lang][Q.to]))}</p><div class="qword"><span class="sw bar" style="background:${PAL[pal].c[s.ci]}"></span>${esc(w)}${sayBtn(w,Q.from)}${hintBtn(s)}<button class="qfav" id="qfv" aria-pressed="${favs.has(s.w[0])}" aria-label="${esc(favs.has(s.w[0])?u.unsave:u.save)}" title="${esc(favs.has(s.w[0])?u.unsave:u.save)}">${STAR}</button></div>${hintTxt(s)}`;
   if(Q.mode==='mc'){body+=`<div class="qopts">${opts.map(i=>{const t=segs[i].w[L[Q.to]],c=ans?(i===cur?'ok':i===ans.pick?'no':''):'';return`<button data-o="${i}" class="${c}"${ans?' disabled':''}>${esc(t)}${c==='ok'?' ✓':c==='no'?' ✗':''}</button>`}).join('')}</div>`;
    if(ans)body+=`<p class="qfb">${esc(ans.ok?u.right:u.wrong+' '+a)}${sayBtn(a,Q.to)}</p><div class="qact"><button id="qnx" class="pri">${esc(u.next)}</button></div>`}
   else if(Q.mode==='write'){
-   if(!ans){const ch={sv:['å','ä','ö'],de:['ä','ö','ü','ß'],en:[]}[Q.to];
-    body+=`<form id="qw"><input id="qi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${BCP[Q.to]}" placeholder="${esc(u.ph)}" aria-label="${esc(u.ph)}">${ch.length?`<div class="chars">${ch.map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join('')}</div>`:''}<div class="qact"><button type="button" id="qgv">${esc(u.give)}</button><button type="submit" class="pri">${esc(u.check)}</button></div></form>`}
+   if(!ans){
+    body+=`<form id="qw"><input id="qi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${BCP[Q.to]}" placeholder="${esc(u.ph)}" aria-label="${esc(u.ph)}"><div class="qact"><button type="button" id="qgv">${esc(u.give)}</button><button type="submit" class="pri">${esc(u.check)}</button></div></form>`}
    else{const m={ok:u.right,syn:u.synOk+' '+a,almost:u.almost+' '+a,no:u.wrong+' '+a,give:u.ansIs+' '+a}[ans.k];
     body+=`<p class="qfb">${ans.ok?'✓ ':'✗ '}${esc(m)}${sayBtn(a,Q.to)}</p>${ans.val&&ans.k!=='ok'?`<p class="qyou">${esc(u.you)} ${esc(ans.val)}</p>`:''}<div class="qact"><button id="qnx" class="pri">${esc(u.next)}</button></div>`}}
   else if(!flipped)body=`<div class="qcard" id="qcd">${body}</div><div class="qact"><button id="qfl" class="pri">${esc(u.flip)}</button></div>`;
@@ -987,8 +1008,11 @@ let heart=store.get('gr-heart')==='1';
 function setHeart(h){heart=h;store.set('gr-heart',h?'1':'0');document.getElementById('ttl').hidden=h;document.getElementById('heart').style.display=h?'block':'none';document.getElementById('ttb').setAttribute('aria-pressed',String(h))}
 document.getElementById('ttb').addEventListener('click',()=>setHeart(!heart));
 function qVis(){return quizOpen&&!qmin}
-function setFull(f){qfull=f;store.set('gr-qfull',f?'1':'0');qz.classList.toggle('full',f);const b=document.getElementById('qfs');if(b)b.setAttribute('aria-pressed',String(f))}
-function setMin(m){qmin=m;qtab.hidden=!(quizOpen&&m);stage.classList.toggle('qmin',quizOpen&&m);qz.hidden=!qVis()}
+function setFull(f){qfull=f;store.set('gr-qfull',f?'1':'0');qz.classList.toggle('full',f);moveWheel();const b=document.getElementById('qfs');if(b)b.setAttribute('aria-pressed',String(f))}
+function setMin(m){qmin=m;qtab.hidden=!(quizOpen&&m);stage.classList.toggle('qmin',quizOpen&&m);qShow(qVis())}
+let qAnim=null;function qShow(v){if(qAnim){qAnim.cancel();qAnim=null}const full=qz.classList.contains('full');
+ if(v){const was=qz.hidden;qz.hidden=false;if(was&&!reduce&&qz.animate)qAnim=qz.animate([{transform:full?'scale(.98)':'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:full?200:320,easing:'cubic-bezier(.2,.8,.2,1)'});moveWheel()}
+ else{if(qz.hidden){moveWheel();return}if(reduce||!qz.animate){qz.hidden=true;moveWheel();return}qAnim=qz.animate([{transform:'none',opacity:1},{transform:full?'scale(.98)':'translateY(40px)',opacity:0}],{duration:full?160:260,easing:'cubic-bezier(.4,0,.8,.4)'});qAnim.onfinish=()=>{qz.hidden=true;qAnim=null};moveWheel()}}
 function openQuiz(){quizOpen=true;qz.classList.toggle('full',qfull);setMin(false);card.hidden=true;open=null;if(!started)newDeck();else renderQuiz()}
 function minQuiz(){setMin(true)}
 function closeQuiz(){quizOpen=false;setMin(false);if(infoOn&&sel!==null)show(sel)}
@@ -1022,11 +1046,20 @@ function cardAns(ok){score.n++;if(ok)score.ok++;else{wrong.add(cur);deck.splice(
   else{c.style.transition='transform .2s';c.style.transform='';c.dataset.dir=''}};
  qz.addEventListener('pointerup',end);qz.addEventListener('pointercancel',end)}
 /* ---------- easter eggs ---------- */
-let eggHist=[],eggLast=null,eggCool=0;
+let eggHist=[],eggLast=null,eggCool=0,eggFl=[];
+function eggFling(v,t){if(v<.3)return;eggFl=eggFl.filter(x=>t-x[0]<1500);eggFl.push([t,v]);if(eggFl.length>=2&&t>eggCool){const avg=eggFl.reduce((a,x)=>a+x[1],0)/eggFl.length;eggFl=[];eggHist=[];dizzy(Math.min(1,Math.max(0,(avg-.3)/1.8)),t)}}
 function egg(r){const t=performance.now();if(fortuneOn){eggLast=r;eggHist=[];return}if(eggLast!==null){const d=Math.abs(r-eggLast);if(d<90)eggHist.push([t,d])}eggLast=r;
- while(eggHist.length&&t-eggHist[0][0]>2000)eggHist.shift();
- if(t>eggCool&&eggHist.reduce((a,x)=>a+x[1],0)>1440){eggCool=t+12000;eggHist=[];
-  toast('🌀 '+UI[lang].dizzy);if(!matchMedia('(prefers-reduced-motion:reduce)').matches){svg.classList.remove('dizzy');void svg.getBoundingClientRect();svg.classList.add('dizzy');setTimeout(()=>svg.classList.remove('dizzy'),2500)}}}
+ while(eggHist.length&&t-eggHist[0][0]>1500)eggHist.shift();
+ const sum=eggHist.reduce((a,x)=>a+x[1],0);
+ if(t>eggCool&&sum>720){const span=Math.max(250,t-eggHist[0][0]),speed=sum/span*1000;eggHist=[];dizzy(Math.min(1,Math.max(0,(speed-480)/1400)),t)}}
+function dizzy(k,t){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const g=document.getElementById('wob');if(!g||!g.animate)return;
+ const amp=1+1.2*k,D=2200+1800*k,sg=Math.random()<.5?-1:1,ph=Math.random()*6.28,ell=.45+Math.random()*.5,hue=sg*(160+200*k+Math.random()*60),n=16,tr=[],fl=[];
+ eggCool=t+D+500;
+ for(let i=0;i<=n;i++){const p=i/n,env=i===0||i===n?0:Math.sin(Math.PI*Math.min(1,p*2.2))*Math.pow(1-p,.9),a=amp*env,w=ph+p*Math.PI*(3+k*2)*sg;
+  tr.push({offset:p,transform:`translate(${(Math.cos(w)*26*a).toFixed(1)}px,${(Math.sin(w)*26*a*ell).toFixed(1)}px) rotate(${(Math.sin(w*1.3)*6*a).toFixed(2)}deg) scale(${(1+Math.sin(w*.7)*.03*a).toFixed(3)})`});
+  fl.push({offset:p,filter:`hue-rotate(${(hue*Math.sin(Math.PI*p)).toFixed(0)}deg) saturate(${(1+1.6*env*amp).toFixed(2)}) contrast(${(1+.25*env).toFixed(2)}) brightness(${(1+.18*Math.sin(w*2)*env).toFixed(2)}) blur(${(.9*env*amp).toFixed(2)}px)`})}
+ g.getAnimations().forEach(x=>x.cancel());svg.getAnimations().forEach(x=>x.cancel());
+ g.animate(tr,{duration:D,easing:'linear'});svg.animate(fl,{duration:D,easing:'linear'})}
 /* long-press a speaker with fun voices on: sing */
 {let t=0,b=null,fired=false;
  document.addEventListener('pointerdown',e=>{const x=e.target.closest('.say');if(!x||!funV||!canSay)return;b=x;fired=false;clearTimeout(t);t=setTimeout(()=>{fired=true;sing(b.dataset.w)},550)},true);
@@ -1049,7 +1082,7 @@ function renderFavs(){const u=UI[lang],k=L[lang],list=favList();
  const oth=s=>ORDER.filter(l=>l!==lang&&s.w[L[l]]).map(l=>s.w[L[l]]).join(' · ');
  favl.innerHTML=`<div class="fin"><div class="top"><b>${esc(u.favs)}</b><span class="n">${favs.size}</span><button id="flx" aria-label="${esc(u.x)}">×</button></div>
  ${list.length?`<div class="fbar"><div class="seg">${[['wheel',u.sWheel],['az',u.sAz],['new',u.sNew]].map(([m,l])=>`<button data-fs="${m}" aria-pressed="${fsort===m}">${esc(l)}</button>`).join('')}</div>${canSay?`<button id="fra" aria-pressed="${!!reading}">${reading?IC_STOP:IC_PLAY}${esc(reading?u.stopRead:u.readAll)}</button>`:''}</div>
- <ul>${list.map(i=>{const s=segs[i],on=favs.has(s.w[0]);return`<li${reading&&reading.cur===i?' class="rd"':''}><button class="fw" data-i="${i}"><span class="sw" style="background:${PAL[pal].c[s.ci]};width:12px;height:12px"></span><b>${esc(s.w[k]||s.w[0])}</b><small>${esc(oth(s))}</small></button><button class="unf${on?'':' off'}" data-k="${esc(s.w[0])}" aria-pressed="${on}" aria-label="${esc(on?u.unsave:u.save)}">${STAR}</button></li>`}).join('')}</ul>${favs.size>=2?`<div class="fact"><button id="flq" class="pri">${esc(u.favQuiz)}</button></div>`:''}`:`<p class="empty">${esc(u.favEmpty)}</p>`}</div>`}
+ <ul>${list.map(i=>{const s=segs[i],on=favs.has(s.w[0]);return`<li${reading&&reading.cur===i?' class="rd"':''}><button class="fw" data-i="${i}"><span class="sw bar" style="background:${PAL[pal].c[s.ci]}"></span><b>${esc(s.w[k]||s.w[0])}</b><small>${esc(oth(s))}</small></button><button class="unf${on?'':' off'}" data-k="${esc(s.w[0])}" aria-pressed="${on}" aria-label="${esc(on?u.unsave:u.save)}">${STAR}</button></li>`}).join('')}</ul>${favs.size>=2?`<div class="fact"><button id="flq" class="pri">${esc(u.favQuiz)}</button></div>`:''}`:`<p class="empty">${esc(u.favEmpty)}</p>`}</div>`}
 const IC_PLAY='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',IC_STOP='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
 function stopRead(){if(!reading)return;clearTimeout(reading.t);reading=null;try{speechSynthesis.cancel()}catch(e){}if(!favl.hidden)renderFavs()}
 function readAll(){const l=lang,q=favList().filter(i=>favs.has(segs[i].w[0])&&segs[i].w[L[l]]);if(!q.length)return;reading={q,n:0,cur:null,t:0};
