@@ -1,5 +1,5 @@
 // Version bei jeder Änderung an index.html erhöhen → Nutzer sehen „Neue Version – neu laden“.
-const VERSION = 'v15';
+const VERSION = 'v16';
 const CACHE = 'gefuehlsrad-' + VERSION;
 const CORE = ['./', './index.html', './manifest.json', './icon.svg'];
 
@@ -19,6 +19,8 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
+  // Beta-Version unter /beta/ hat ihren eigenen Service Worker
+  if (u.origin === location.origin && u.pathname.startsWith(new URL('./beta/', self.registration.scope).pathname)) return;
   // Seite: aus dem Cache (sofort, offline), ohne Query-Parameter wie ?debug
   if (r.mode === 'navigate') {
     e.respondWith(caches.match('./', {cacheName: CACHE}).then(h => h || fetch(r)));
